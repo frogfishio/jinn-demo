@@ -35,6 +35,7 @@ case $mode in
 esac
 
 mkdir -p "$build"
+echo "== $("$sdk/bin/jinnc" --version)"
 
 # 1. The page and the Core components it uses, compiled to C.
 rm -rf "$gen"

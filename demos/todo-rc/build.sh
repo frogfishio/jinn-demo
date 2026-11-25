@@ -35,6 +35,7 @@ case $mode in
 esac
 
 mkdir -p "$build"
+echo "== $("$sdk/bin/jinnc" --version)"
 
 # 1. The page and its own components (found in ./components next to the page)
 #    compiled to C. It uses no Core components; --components is passed anyway,

@@ -24,6 +24,7 @@
 
 #include "jinn.h"
 #include "jinn_rt.h"
+#include "jinn_sdk.h"
 #include "todo.h"
 
 #define WIDTH 480
@@ -384,6 +385,11 @@ int main(int argc, char **argv) {
   int ok;
   if (argc != 3) die("usage: todo-rc <out-dir> <font.ttf>");
   if (jinn_abi_version() != JINN_ABI_VERSION) die("ABI mismatch");
+  /* Header and library must come from the same SDK build (jinn_sdk.h). */
+  if (!strstr(jinn_sdk_identity_json(), "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
+      !strstr(jinn_sdk_identity_json(), "\"public_version\":\"" JINN_SDK_VERSION "\""))
+    die("library and header are from different SDK builds");
+  printf("jinn SDK %s (build %.12s)\n", JINN_SDK_VERSION, JINN_SDK_BUILD_ID);
   memset(&s, 0, sizeof s);
   s.out = argv[1];
   mkdir(s.out, 0777);

@@ -22,6 +22,7 @@
 #include <sys/stat.h>
 
 #include "jinn.h"
+#include "jinn_sdk.h"
 
 #define WIDTH 480
 #define HEIGHT 640
@@ -447,6 +448,11 @@ int main(int argc, char **argv) {
   a->out = argv[3];
   if (jinn_abi_version() != JINN_ABI_VERSION)
     die("ABI mismatch: header %d, library %u", JINN_ABI_VERSION, jinn_abi_version());
+  /* Header and library must come from the same SDK build (jinn_sdk.h). */
+  if (!strstr(jinn_sdk_identity_json(), "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
+      !strstr(jinn_sdk_identity_json(), "\"public_version\":\"" JINN_SDK_VERSION "\""))
+    die("SDK identity mismatch: library is %s", jinn_sdk_identity_json());
+  printf("jinn SDK %s (build %.12s)\n", JINN_SDK_VERSION, JINN_SDK_BUILD_ID);
   printf("jinn %s (ABI %u)\n", jinn_version_string(), jinn_abi_version());
 
   /* The host reads files; jinn never touches the filesystem. */

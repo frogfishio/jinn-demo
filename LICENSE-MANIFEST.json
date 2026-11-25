@@ -11,7 +11,7 @@
     },
     {
       "path": "FRICTION.md",
-      "sha256": "0a6e07b562a4e19360617e73752e98ff430f4a5b186a0b27b5138ac3cb0d1011",
+      "sha256": "c94f1f48717f04cab9aaa454913f32e7ea0aa15d4a2d7584348f2110afcbc213",
       "marking": "in-file"
     },
     {
@@ -22,12 +22,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "c6a615532fbe798b0891b9f4c51b1eaabc2b276b6654a968523f5db15bb03166",
+      "sha256": "af8d91c0cb17c4cd74aa82d31fd5cd34291243e5959d4482cb408fde1c54385e",
       "marking": "in-file"
     },
     {
       "path": "check.sh",
-      "sha256": "2a854de4ae33d0704441127c2b441ef6648fc1b8041d51e95754b8b108ef5d94",
+      "sha256": "d43a1ecf6bf593fcd38a8b33413be690b223b0150361c0ac89910509a7529ac3",
       "marking": "in-file"
     },
     {
@@ -42,12 +42,12 @@
     },
     {
       "path": "demos/components/build.sh",
-      "sha256": "81866e3c7daa5ef463dfeea7966f33291d594ca8e7fd2b80cc315c8935d753af",
+      "sha256": "a5987a29be92691be17b02d65a30ea513e25bc5bbed430ce1d73daa2c5788c50",
       "marking": "in-file"
     },
     {
       "path": "demos/components/check.c",
-      "sha256": "0e1abb0ddbd90d8d4c99b716417487574f754a6893fa0a7722576b943244b8a5",
+      "sha256": "44f958a6ca8c92dce2745f9f75e02e0ebd9cfeebc179ab77fd0f0288be2c878e",
       "marking": "in-file"
     },
     {
@@ -92,12 +92,12 @@
     },
     {
       "path": "demos/hello-c/build.sh",
-      "sha256": "a380085ca40855b43bfbca3013fdc4ee1c060b888867a74ae59948436ee62639",
+      "sha256": "1a3514904f8c0effd151f06e06db4d2d6272703aab38a783d6faca7ed4a74ff5",
       "marking": "in-file"
     },
     {
       "path": "demos/hello-c/main.c",
-      "sha256": "d24d2b11d4e0bfe98e8e764d970c7089297c0e6569712f46f6deb0fc5f2ed5b5",
+      "sha256": "3f69bfa6890bcd4ec729792af1b6116c9488feabd2ad66bb681e60595d819d83",
       "marking": "in-file"
     },
     {
@@ -112,7 +112,7 @@
     },
     {
       "path": "demos/todo-c/main.c",
-      "sha256": "ea2245a530c620ca4e1dd86b6f87a184f62f6ca0d4a1f1cccf7b455dfea62595",
+      "sha256": "6f22089c24983d644cd3217a79781c153ae991c2706474cc7f310f7cc38f3da8",
       "marking": "in-file"
     },
     {
@@ -127,7 +127,7 @@
     },
     {
       "path": "demos/todo-rc/build.sh",
-      "sha256": "bea308275f88ab64ee996950f05228e8d128645888805df939308f232b405be7",
+      "sha256": "2ab3f670fd46327de84fd06dffde759d9e328fad58e16af627486a83dd3f262b",
       "marking": "in-file"
     },
     {
@@ -147,7 +147,7 @@
     },
     {
       "path": "demos/todo-rc/main.c",
-      "sha256": "25ace9a37802c3f589639b93e6c18bb360ed288ec30613e717d338a3bbbfc255",
+      "sha256": "f62ef081f3c7646c2c05d3000cde293e0e3abbcc5de84909a920389919f361a3",
       "marking": "in-file"
     },
     {

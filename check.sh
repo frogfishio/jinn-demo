@@ -79,7 +79,9 @@ fi
 grep -nE '(^|/)(build|gen)/|[.](ppm|o|a|dylib)$' "$tmp/files" | sed 's/^/generated or build output: /' >> "$tmp/hits"
 # No file may be a byte-identical copy of anything in the SDK (component
 # templates, schemas, stylesheets, fonts, headers, samples).
-find "$sdk" -type f -size +0 -exec shasum -a 256 {} + | awk '{print $1}' | sort -u > "$tmp/sdk-hashes"
+# (The SDK's LICENSES/MIT.txt is the standard MIT text, which is also this
+# repository's LICENSE, so it is left out of the comparison.)
+find "$sdk" -type f -size +0 ! -path "$sdk/LICENSES/*" -exec shasum -a 256 {} + | awk '{print $1}' | sort -u > "$tmp/sdk-hashes"
 while IFS= read -r f; do
   [ -s "$f" ] || continue
   h=$(shasum -a 256 "$f" | awk '{print $1}')

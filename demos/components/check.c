@@ -23,6 +23,7 @@
 
 #include "jinn.h"
 #include "jinn_kit.h" /* jinn_kit_load_fonts, jinn_kit_write_ppm */
+#include "jinn_sdk.h" /* SDK version and build identity */
 #include "jinn_rt.h"  /* jinn_json_parse and friends, jinn_buf */
 
 #define WIDTH 400
@@ -139,6 +140,11 @@ int main(int argc, char **argv) {
     fprintf(stderr, "usage: components-check <build-dir> <fonts-dir> <frame.ppm>\n");
     return 2;
   }
+  /* Header and library must come from the same SDK build (jinn_sdk.h). */
+  if (!strstr(jinn_sdk_identity_json(), "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
+      !strstr(jinn_sdk_identity_json(), "\"public_version\":\"" JINN_SDK_VERSION "\""))
+    die("library and header are from different SDK builds");
+  printf("jinn SDK %s (build %.12s)\n", JINN_SDK_VERSION, JINN_SDK_BUILD_ID);
   snprintf(path, sizeof path, "%s/app.xhtml", argv[1]);
   src = read_file(path, &src_len);
   snprintf(path, sizeof path, "%s/app.manifest.json", argv[1]);

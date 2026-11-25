@@ -35,6 +35,7 @@ case $mode in
 esac
 
 mkdir -p "$build"
+echo "== $("$sdk/bin/jinnc" --version)"
 
 # 1. Static output: no --target means static. The page's own components/
 #    directory is searched automatically; this page uses no Core components.

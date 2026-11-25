@@ -12,8 +12,8 @@ compiler and its resource bundle), located by one environment variable,
 `JINN_SDK_DIR`. Nothing here contains or reproduces any part of jinn itself.
 
 > **Pre-release.** These demos build against an SDK preview that has not been
-> published yet. Until it is, they cannot be built outside the machine they
-> were written on. The SDK and these demos are **macOS on Apple silicon
+> published yet. Until it is, they cannot be built outside the machines that
+> have a local build of it. The SDK and these demos are **macOS on Apple silicon
 > (arm64) only** for now, and everything runs headless: no window is opened;
 > each program scripts its input, renders offscreen and checks the result.
 
@@ -32,7 +32,14 @@ Read them in that order: each builds on the one before.
 
 - macOS 14 or later on Apple silicon, with Xcode's command-line tools (`cc`).
 - The jinn SDK for macOS arm64, unpacked anywhere. `JINN_SDK_DIR` is the
-  directory that holds `bin/jinnc`, `sdk/include` and `sdk/lib`.
+  archive's top folder (`jinn-sdk-<version>-macos-arm64/`), the one that holds
+  `bin/jinnc`, `sdk/include`, `sdk/lib` and the SDK's own `README.md`.
+  `build.sh` scripts print the compiler's `--version`, and every program checks
+  that the library it loaded has the identity (`JINN_SDK_VERSION` and
+  `JINN_SDK_BUILD_ID` in `jinn_sdk.h`) of the headers it was built with.
+  `pkg-config` is optional: the build scripts spell the link lines out, and
+  the SDK's `sdk/lib/pkgconfig/jinn.pc` / `jinn-static.pc` give the same flags
+  (`PKG_CONFIG_PATH="$JINN_SDK_DIR/sdk/lib/pkgconfig"`).
 - `python3` (standard library only) for the repository check.
 
 ## Build and run
