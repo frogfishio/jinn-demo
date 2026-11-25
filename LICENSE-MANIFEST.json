@@ -1,0 +1,169 @@
+{
+  "licence": "MIT",
+  "licence_file": "LICENSE",
+  "copyright": "Copyright (C) Alexander R. Croft",
+  "scope": "Only the files listed here are covered by the MIT License in LICENSE. The jinn SDK (libraries, headers, compiler, component resources, fonts) is not part of this repository and is not covered.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "99ca9c836fd90ef418c25d35037ca6ffe9eb8eedcf77be1dc5a1984fa3553756",
+      "marking": "in-file"
+    },
+    {
+      "path": "FRICTION.md",
+      "sha256": "0a6e07b562a4e19360617e73752e98ff430f4a5b186a0b27b5138ac3cb0d1011",
+      "marking": "in-file"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "d6478f4d19439fa54559528a1af0053c9ed1b847a09954396df616d3226df9b0",
+      "marking": "manifest",
+      "reason": "the licence text itself"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c6a615532fbe798b0891b9f4c51b1eaabc2b276b6654a968523f5db15bb03166",
+      "marking": "in-file"
+    },
+    {
+      "path": "check.sh",
+      "sha256": "2a854de4ae33d0704441127c2b441ef6648fc1b8041d51e95754b8b108ef5d94",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/README.md",
+      "sha256": "9862778f42baf2c1e6a45f58a4dd116af3275ddd78bde1be1c5b1e785f330767",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/app.xhtml",
+      "sha256": "336355393731491c7fb6cc3ac01a8e89118a0d12e5eebb776f3d3dcbf8c4868e",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/build.sh",
+      "sha256": "81866e3c7daa5ef463dfeea7966f33291d594ca8e7fd2b80cc315c8935d753af",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/check.c",
+      "sha256": "0e1abb0ddbd90d8d4c99b716417487574f754a6893fa0a7722576b943244b8a5",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/components/icon-button/icon-button.c",
+      "sha256": "bc3dc38ce83091cc2376166fa0415d6e9cf68d263bd3fa3078fd086989b1d2f1",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/components/icon-button/icon-button.css",
+      "sha256": "91406052d74d77000aadd5cb3ec49f626904e2edee2d286e7478d617682c05bd",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/components/icon-button/icon-button.xhtml",
+      "sha256": "c4dba0a57a1b0b58a667b441b18e11cd4b21353c5bca029f891c4cc691e29380",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/components/todo-item/todo-item.css",
+      "sha256": "77f8924f970f0894a49ba1567a7cce3796a17a61a429f8385917edd3d0ddff62",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/components/todo-item/todo-item.xhtml",
+      "sha256": "c83a48d1f0e6b510859cec70cd7edd796269c0d28abea2f7a4a441566ffbcd38",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/components/partials/header.xhtml",
+      "sha256": "5033a799e8374e93dae64c4c3b1910d34d2309e25e77c5e5fdf6a35963d5b6b0",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/hello-c/README.md",
+      "sha256": "dd0319fcfab0db3c5f2be302cc29f278ab104e8131ac89ad6f4f71159146f4f0",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/hello-c/app.xhtml",
+      "sha256": "64bad7b9b628b6fd0db19be93c143c558f8e519e047dc6debea908aaf54821f7",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/hello-c/build.sh",
+      "sha256": "a380085ca40855b43bfbca3013fdc4ee1c060b888867a74ae59948436ee62639",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/hello-c/main.c",
+      "sha256": "d24d2b11d4e0bfe98e8e764d970c7089297c0e6569712f46f6deb0fc5f2ed5b5",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-c/README.md",
+      "sha256": "7ac486ae3ee37b3946539278ad3dd27bc9d65e52d279c27c222741dbdd004db4",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-c/build.sh",
+      "sha256": "fddb1bf84497cc42c85d5f9856e09992931c6760f0bd1a1a1e8f11f6161dbc2c",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-c/main.c",
+      "sha256": "ea2245a530c620ca4e1dd86b6f87a184f62f6ca0d4a1f1cccf7b455dfea62595",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-c/todo.xhtml",
+      "sha256": "c32d6af446e62cfecc3a4e607f9fa2233fdfff009a0867d237069798bea36a66",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-rc/README.md",
+      "sha256": "314a46837cb0e4f768f10ecfba839ec01602bb22cc142f140e68e3fdcf901e7b",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-rc/build.sh",
+      "sha256": "bea308275f88ab64ee996950f05228e8d128645888805df939308f232b405be7",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-rc/components/app-header/app-header.xhtml",
+      "sha256": "0e8ff4f12e6f3d966162ca88bd325370fefdcd5d67f52eb711abfc7fcbedbb02",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-rc/components/todo-row/todo-row.css",
+      "sha256": "dc95f5c827c11b2c4408daceb8ba9b82388384aefc45c9682db1ecc5530934a8",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-rc/components/todo-row/todo-row.xhtml",
+      "sha256": "4d9756b4f7b5376c5be3edabb2729585f3e11120329ec43ec783825abe737ba0",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-rc/main.c",
+      "sha256": "25ace9a37802c3f589639b93e6c18bb360ed288ec30613e717d338a3bbbfc255",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-rc/todo.css",
+      "sha256": "c3940715cc4a6cd850d48f51067db3d739c66f2990e1a03995d4151f07cd7756",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/todo-rc/todo.xhtml",
+      "sha256": "b1a1d9f1e24f6f438458a391d840b4ef526f63c5702a0d101c9283dfd2f97532",
+      "marking": "in-file"
+    },
+    {
+      "path": "tools/license_manifest.py",
+      "sha256": "0c8029fce5745ac2f856d0286d5cf83c78fee2168e350d363d574df69f9b34ff",
+      "marking": "in-file"
+    }
+  ]
+}

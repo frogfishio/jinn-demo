@@ -1,0 +1,9 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<li xmlns:j="jinn:build:1" class="item" j:class-done="done">
+  @prop title: text
+  @prop done: bool = false
+  @emit toggle
+  <span>{{ title }}</span>
+  <button type="button" j:on-activate="toggle">@if (done) {undo} @else {done}</button>
+</li>

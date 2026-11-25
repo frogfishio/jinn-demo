@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# Everything a build writes: generated C, static output, binaries, frames.
+build/
+.DS_Store
