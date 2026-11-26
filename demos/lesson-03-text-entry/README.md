@@ -1,0 +1,64 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+# Lesson 3: Make yourself at home
+
+A field's draft and an accepted value are different things. Edit a display name freely; it is accepted only once it has at least two characters.
+
+This is the C version of the tutorial lesson of the same name. The page
+(`app.xhtml`) is compiled to C by `jinnc`; the C program (`main.c`) supplies the
+handlers the page declares and drives a headless session. There is no window.
+
+## What it teaches
+
+- The field is bound to the draft (`value="{{ name }}"`); `accepted` is separate state that changes only when `accept` runs.
+- One handler can serve two events: `j:on-commit="accept"` on the field (Enter, or leaving the field) and `j:on-press="accept"` on the button.
+- Validation is application code: `app_on_accept` trims the draft, counts characters (as UTF-8 code points) and either sets `error` (the field shows it) or clears it and accepts.
+- Strings passed to setters are copied; strings returned borrow the page until the next setter on that field.
+
+## The session
+
+`main.c` types one character and presses **Use this name** (rejected), keeps typing "da Lovelace" and presses the button (accepted), then types " Jr" and accepts with Enter. It renders offscreen at 900x500 and writes a few
+frames (`build/out-dynamic/NN-<step>.ppm`, binary PPM). A failed check is
+printed as `FAIL: ...` and the exit status is 1.
+
+| File | What it is |
+| --- | --- |
+| `app.xhtml` | The page: the field, the button, the draft line and the welcome line. |
+| `app.css` | The page's own style. |
+| `main.c` | The handlers, the harness (the same in every lesson) and the scripted session with its checks. |
+| `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes. |
+
+## Build and run
+
+```sh
+export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
+sh build.sh            # both link modes; or: sh build.sh dynamic | static
+```
+
+The Core components, fonts and stylesheet are read in place from the SDK. The
+generated C goes to `build/gen/` and is rebuilt on every run; do not check it
+in. The script also compiles the generated C as C++17 (syntax only), and for
+`both` checks that the dynamic and static runs wrote the same transcript and
+the same frames.
+
+## Expected output
+
+The transcript lists each input, the events it produced (raw pointer events
+are left out), and the frames written, and ends with the summary:
+
+```
+== lesson-03-...: build/lesson-03-...-dynamic
+jinn SDK 1.0.0-preview.1 (build ...)
+...
+17 frames rendered, 3 written; 18 checks, 0 failed; all checks passed
+...
+lesson-03-text-entry: dynamic and static runs produced identical frames and transcripts
+```
+
+## Things to know
+
+- Clicking the button first moves focus out of the field, which commits it: the transcript shows `blur` (handled: `commit` runs `accept`) and then the button's `activate`, so `accept` runs twice for one click. It is idempotent here; a handler that is not should act on one of the two.
+- `jinn_renderer_feed_text` commits text at the caret of the focused field; the second click puts the caret at the end of the short text, so typing continues the draft.
+- The harness at the top of `main.c` (`settle`, `click`, `snapshot`, ...) is
+  the same in every lesson so each file stands alone; the lesson itself is the
+  handlers at the top and `main` at the bottom.

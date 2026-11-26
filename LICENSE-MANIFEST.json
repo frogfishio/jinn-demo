@@ -11,7 +11,7 @@
     },
     {
       "path": "FRICTION.md",
-      "sha256": "c94f1f48717f04cab9aaa454913f32e7ea0aa15d4a2d7584348f2110afcbc213",
+      "sha256": "c318ea1878a4f1dd6917bdee87df3e90cfe38235581c18e8d77a0a3a5d09dfcb",
       "marking": "in-file"
     },
     {
@@ -22,12 +22,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "af8d91c0cb17c4cd74aa82d31fd5cd34291243e5959d4482cb408fde1c54385e",
+      "sha256": "cc01d2e4c9359093dc9bc45b3910aca12cf92d06c661abe235a4bbdea443bec9",
       "marking": "in-file"
     },
     {
       "path": "check.sh",
-      "sha256": "d43a1ecf6bf593fcd38a8b33413be690b223b0150361c0ac89910509a7529ac3",
+      "sha256": "a25904c564a660c5ef9e5253d06872fa1ad9cbbba5696b724400871238150855",
       "marking": "in-file"
     },
     {
@@ -98,6 +98,331 @@
     {
       "path": "demos/hello-c/main.c",
       "sha256": "3f69bfa6890bcd4ec729792af1b6116c9488feabd2ad66bb681e60595d819d83",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-01-first-app/README.md",
+      "sha256": "a62551734691a24ff00387b1b6145ad9d0578eea6f80cac4d9c67ae03367b14f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-01-first-app/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-01-first-app/app.xhtml",
+      "sha256": "0dd13aa9083204e4c12989a50bfd89e6dd82d32e3c8079c7ba2320591a10a702",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-01-first-app/build.sh",
+      "sha256": "d8702408f8e32e8ae988e6a63038d1fde04c39f464f49660d609cc33140481a8",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-01-first-app/main.c",
+      "sha256": "a48c7b6c250bf182ef6d1e73e205da5f41fd30d10f9f6df1a9e3ccff33efe0b2",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-02-actions/README.md",
+      "sha256": "350ee4371ab1c594e4b7524f8b049a1e6972e8e1c04f917c21799a6b4f7b06df",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-02-actions/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-02-actions/app.xhtml",
+      "sha256": "1837c30835ce29c7471b4d3a9c727a3b029c7bfd1d3ed071b53f378ee369b775",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-02-actions/build.sh",
+      "sha256": "68958f5ec580c27ca3077b8c494f87739a59007b0c2e7aaa452abf8ce43b0fe4",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-02-actions/main.c",
+      "sha256": "500c8f1df73ac3d1502ea2ab147f1df461a039557c22c7b925f38e36e7fce431",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-03-text-entry/README.md",
+      "sha256": "fabce9242bc277bc26b96683e2a799c3b1d82675afc58799244d371f6875bf3a",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-03-text-entry/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-03-text-entry/app.xhtml",
+      "sha256": "e21dc1bf89dab60834174e25cf85a6bf7299fc49a35b97ea4d74171fb2729f54",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-03-text-entry/build.sh",
+      "sha256": "9949e214e7c543e165efb614eb21acc5197cb10da5e4d13f091d4ab8b2a079db",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-03-text-entry/main.c",
+      "sha256": "acdfa040912b3521e127f19e1d4cfbd43619812d38f4639d9c56af9f0855c93e",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-04-choices/README.md",
+      "sha256": "d3ebe00937ec4d23bf4a085a2340dc5226925d0a6ed96d4bb26bfcfd14320a17",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-04-choices/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-04-choices/app.xhtml",
+      "sha256": "3cb7f6974244abaa7e4b96217f9644a540fa408edd0c97a059be5acf9fe3f753",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-04-choices/build.sh",
+      "sha256": "be27981d8d1c12899663f9a5fca16f2a9ed782616f5d24aa61ce27a0d65ee59e",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-04-choices/main.c",
+      "sha256": "f230b5c5cd4e09efac06504e76dfdb77dccc4d56923a595827eafbaa01898cf2",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-05-keyed-lists/README.md",
+      "sha256": "99206da1b388f0067d00be0dc3f8dcf1f1b0c93ee42aa03a429c80c952ecf570",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-05-keyed-lists/app.css",
+      "sha256": "e9e7f02c51d353b63cc2b6704bb336ecbf2162561b877e4b160b1aa9131c6295",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-05-keyed-lists/app.xhtml",
+      "sha256": "5d185d940bb6e52286dcdda20d24765808c760bbd54054320b9eb359e76d663f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-05-keyed-lists/build.sh",
+      "sha256": "85dfaf9de99c663ad9cb711a5c40f4ef527c60979a13fe52a8d3f5a7460aa637",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-05-keyed-lists/main.c",
+      "sha256": "f4856a110ecfd103adf6f1537831ad1dbbc9e331b577b6095e30f342f99f6ac0",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-06-tabs/README.md",
+      "sha256": "9e136a58524cdbf5a480fc532383c543ee136d7132ae5f7f25fc00abbffdff7e",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-06-tabs/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-06-tabs/app.xhtml",
+      "sha256": "de2f10f94c88546ea5ae9399915e42b9e29e87e0300a3d0c3ad0206b7df1b9a8",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-06-tabs/build.sh",
+      "sha256": "e95e06e7b2c00080e6474164b9b9b54cd671010315c74facd7a5d5b5a8c694e5",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-06-tabs/main.c",
+      "sha256": "66c0090d10cdf7c27ff6fd0f8431f4575508ddf7be8cc961c939c51eb19c0e18",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-07-dialogs/README.md",
+      "sha256": "61341fa24d34b02f823a0d873006daeee2f81b8ba180ce69125317dcb507547b",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-07-dialogs/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-07-dialogs/app.xhtml",
+      "sha256": "2e5889bbe8b439e56e5c86dd3cdfbd4072d622ed32cfb85db1035ee56bf22021",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-07-dialogs/build.sh",
+      "sha256": "7c78f30aee17c7d43ef6e977b46e844503efadd45847d7fd6b7c574e8b4aaacd",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-07-dialogs/main.c",
+      "sha256": "0fb28797bd9b004bb1a92dacd9d5e82c1a63cd0a91228be543af835ff252304b",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-08-numbers/README.md",
+      "sha256": "6d2e87000985726ea91259c95b662a5e2ac20e484484b0f7282721ba25da4abc",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-08-numbers/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-08-numbers/app.xhtml",
+      "sha256": "00de9893c0376d0c26649029f473df02bc87a9e93bec160a543f53a8b65bdd9c",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-08-numbers/build.sh",
+      "sha256": "538b86b86cc67cd49be3ed3556148d84b97dc9447afb82686e4d147ac314fc1f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-08-numbers/main.c",
+      "sha256": "a0f6c96ac6dc2d469afc101b80376bf5b32b74d0939ca10de6ca03363a03f3c1",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-09-sliders/README.md",
+      "sha256": "ba9445e2e06c3159cd43175e716696d6a159423966ec19f5e74188d4bea302f8",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-09-sliders/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-09-sliders/app.xhtml",
+      "sha256": "542961b83f9d63b403d6e8246de9c456b6d5731a6a038e894cefd25bbd2aefbc",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-09-sliders/build.sh",
+      "sha256": "1256e8c830fb88c485a638c5675bce19938bde8ef6bc3d2437b859da6e6fb621",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-09-sliders/main.c",
+      "sha256": "5a7211823a858a063fd4dee81a7c57dc9985548b1d0abd3e573a528b9a44eb83",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-10-calendar/README.md",
+      "sha256": "fa3cae7bb9e6a077fb4d40f566dbf89cf47e667c457d8035b7fb7141114bfca8",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-10-calendar/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-10-calendar/app.xhtml",
+      "sha256": "d291b5bd4c977e231d83cda14f63db1d836c7b7f9a52406e26f2447bc23cbe90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-10-calendar/build.sh",
+      "sha256": "b74d5da08a7a326b5e10191a5b7468a5184db4659dc497fbc44cb94f67a8ed93",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-10-calendar/main.c",
+      "sha256": "3a2a4d1b3d9af4cdfceae25fb6e33a0a3f65400a0292fd882f811835ffe0c41b",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-11-suggestions/README.md",
+      "sha256": "6fcbe189819327654cab5a61dfddf8c5b05350c9506c1453feb26556b53ba99b",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-11-suggestions/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-11-suggestions/app.xhtml",
+      "sha256": "4517d72cd5aa4b78664bbcf2069230235b3e0770677faa8fe50912795d1296d1",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-11-suggestions/build.sh",
+      "sha256": "62aa0a6123333d3117306ac7c3a55bc400d95c7866bc107989b0b6567a89820d",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-11-suggestions/main.c",
+      "sha256": "df6d73af7c213d21243a9be77df4db7df2d5f9461a649d81996e5cc19ccac795",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-12-workspace/README.md",
+      "sha256": "08092b0a592928193a47be0c445ec3698c9194de7df513cc38f83b79e018b9b5",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-12-workspace/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-12-workspace/app.xhtml",
+      "sha256": "df461452e1027ec1aa7e78c6adaf33c13e1ed11acae61c9f6f9b38327ed8f594",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-12-workspace/build.sh",
+      "sha256": "b08bff12b3ee3bfd85e5079a03e53d6f9c73a4070e722fb420f16645480cd522",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-12-workspace/main.c",
+      "sha256": "bc6bb00aff95d6559fd8787f13df09e6882c19688bd58c80c8ad6022dd7b745c",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-13-theme-switching/README.md",
+      "sha256": "31e52f2201c0b7a70824874a0effda677277da7d8145c553cb2bad1eda4e3af9",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-13-theme-switching/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-13-theme-switching/app.xhtml",
+      "sha256": "021b691abd059bbbfbaf82c2d5cb096fd0c05a3a03f5b4a6f6926a9599cd8c97",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-13-theme-switching/build.sh",
+      "sha256": "14faf8b7d9bef062ef51ca3bad0258a8665b7f1b9f5734c1290bd5efad5d7cdb",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-13-theme-switching/main.c",
+      "sha256": "9f04913f10249763e33c080131a3fa16f908886fb262b90187b1f754b8d204a3",
       "marking": "in-file"
     },
     {

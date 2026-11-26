@@ -26,7 +26,37 @@ compiler and its resource bundle), located by one environment variable,
 | [`demos/components`](demos/components) | The template language compiled to static output: includes, components with props and slots, scoped component CSS. |
 | [`demos/todo-rc`](demos/todo-rc) | `todo-c`'s app as compiled components: page state, two-way binding, a keyed list of components, component events, one patch per flush. |
 
-Read them in that order: each builds on the one before.
+Read the four demos above in that order: each builds on the one before.
+
+## The lessons
+
+The tutorial lessons, in C. Each is one screen built from Core components
+(lesson 5 from plain elements), a handful of handlers and a scripted headless
+session with checks; read them in order.
+
+| Lesson | Shows |
+| --- | --- |
+| [`demos/lesson-01-first-app`](demos/lesson-01-first-app) | A text field, a button and a line of text: state, two-way binding, a handler, the input-events-flush-render loop. |
+| [`demos/lesson-02-actions`](demos/lesson-02-actions) | Two buttons with two handlers changing state through the generated setters. |
+| [`demos/lesson-03-text-entry`](demos/lesson-03-text-entry) | A draft versus an accepted value: `commit` and press into one validating handler. |
+| [`demos/lesson-04-choices`](demos/lesson-04-choices) | A checkbox and a switch bound to booleans; defaults restored by writing state. |
+| [`demos/lesson-05-keyed-lists`](demos/lesson-05-keyed-lists) | A keyed list of records, a form's `submit`, rows that keep their identity. |
+| [`demos/lesson-06-tabs`](demos/lesson-06-tabs) | Tabs and panels whose fields keep their drafts; the application accepts the selection. |
+| [`demos/lesson-07-dialogs`](demos/lesson-07-dialogs) | A modal confirmation dialog: open from state, Escape emits `close`, actions slot. |
+| [`demos/lesson-08-numbers`](demos/lesson-08-numbers) | An exact decimal draft: `kit-number-field` with the numeric controller (`jinn_kit_numeric.h`): validate, accept, step. |
+| [`demos/lesson-09-sliders`](demos/lesson-09-sliders) | A stepped slider and a readout on one value, with the slider controller and the range pair. |
+| [`demos/lesson-10-calendar`](demos/lesson-10-calendar) | A calendar with the temporal models (`jinn_kit_temporal.h`): browse, zoom, keyboard, choose a day; date and time models on their own. |
+| [`demos/lesson-11-suggestions`](demos/lesson-11-suggestions) | An autocomplete over a catalogue with the suggestions controller (`jinn_kit_suggestions.h`). |
+| [`demos/lesson-12-workspace`](demos/lesson-12-workspace) | Three resizable, collapsible panes with the workspace model (`jinn_kit_workspace.h`). |
+| [`demos/lesson-13-theme-switching`](demos/lesson-13-theme-switching) | Light and dark from application state (`data-scheme`) and the host's `jinn_kit_apply_theme`. |
+
+The lessons are numbered as in the tutorial series. Lessons 8 to 12 are the
+only programs here that use the Kit controller headers (`jinn_kit_numeric.h`,
+`jinn_kit_temporal.h`, `jinn_kit_suggestions.h`, `jinn_kit_workspace.h`):
+the component draws and reports input, the controller is the behaviour, and the
+application connects them. Lessons 10 and 11 need row types that the SDK
+ships as schema files; their `build.sh` links the SDK's schema directory into
+the ignored `build/` directory so the page can include them (nothing is copied).
 
 ## Requirements
 

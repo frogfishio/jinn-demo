@@ -1,0 +1,22 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  {{-- build.sh links build/sdk-types to the SDK's schema directory; the row
+       type kit-autocomplete takes (kit_suggestion) comes from it, not from a
+       copy here. --}}
+  @include("build/sdk-types/suggestions.xhtml")
+  @state draft: text = ""
+  @state showing: bool = false
+  @state rows: list of kit_suggestion
+  @state active: text = ""
+  @state active_id: text = ""
+  @state empty: bool = false
+  @state selected: text = "Nothing chosen yet"
+  <h1>Find a favourite fruit</h1>
+  <p class="intro">Type a little, explore a few choices, then accept one.</p>
+  <div class="surface stack">
+    <kit-autocomplete id="fruit" label="Fruit" value="{{ draft }}" open="{{ showing }}" choices="{{ rows }}" active="{{ active }}" active_id="{{ active_id }}" empty="{{ empty }}" helper="Try typing ap" j:on-change="edit" j:on-navigate="navigate" j:on-select="choose" j:on-close="dismiss"/>
+    <p id="readout" class="readout">Accepted choice: {{ selected }}</p>
+  </div>
+</main>

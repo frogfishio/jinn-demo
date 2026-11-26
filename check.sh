@@ -99,7 +99,12 @@ fi
 
 # ---- 3. every demo, dynamic and static ---------------------------------------
 if [ $build = 1 ]; then
-  for d in demos/todo-c demos/hello-c demos/components demos/todo-rc; do
+  for d in demos/todo-c demos/hello-c demos/components demos/todo-rc \
+           demos/lesson-01-first-app demos/lesson-02-actions demos/lesson-03-text-entry \
+           demos/lesson-04-choices demos/lesson-05-keyed-lists demos/lesson-06-tabs \
+           demos/lesson-07-dialogs demos/lesson-08-numbers demos/lesson-09-sliders \
+           demos/lesson-10-calendar demos/lesson-11-suggestions demos/lesson-12-workspace \
+           demos/lesson-13-theme-switching; do
     echo "== $d"
     if JINN_SDK_DIR="$sdk" sh "$d/build.sh" both > "$tmp/log" 2>&1; then
       tail -n 1 "$tmp/log"

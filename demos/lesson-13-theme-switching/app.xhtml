@@ -1,0 +1,17 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="material" data-scheme="{{ scheme }}">
+  @style("app.css")
+  @state dark: bool = false
+  @state scheme: text = "light"
+  @state name: text = "Ada"
+  @state notifications: bool = true
+  <h1>The same app, a different look</h1>
+  <p class="intro">Switch appearance while your settings and text stay with you.</p>
+  <div class="surface stack">
+    <kit-text-field id="name" label="Name" value="{{ name }}"/>
+    <div id="notifications-control"><kit-switch label="Notifications" checked="{{ notifications }}"/></div>
+    <kit-button id="appearance" j:on-press="toggle">Switch light / dark</kit-button>
+    <p id="readout" class="readout">{{ name }} / dark appearance: {{ dark }}</p>
+  </div>
+</main>

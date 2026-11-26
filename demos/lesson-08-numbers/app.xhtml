@@ -1,0 +1,18 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state amount: text = "10.00"
+  @state accepted: text = "10.00"
+  @state current: text = "10.00"
+  @state error: text = ""
+  @state can_decrease: bool = true
+  @state can_increase: bool = true
+  <h1>A price with a proper draft</h1>
+  <p class="intro">Edit an exact decimal amount, then accept it explicitly.</p>
+  <div class="surface stack">
+    <kit-number-field id="amount" label="Price" value="{{ amount }}" minimum="0.00" maximum="100.00" current="{{ current }}" helper="0.00 to 100.00 in steps of 0.25" error="{{ error }}" can_decrease="{{ can_decrease }}" can_increase="{{ can_increase }}" j:on-change="edit" j:on-commit="commit" j:on-step="step"/>
+    <kit-button id="accept" variant="primary" j:on-press="commit">Accept price</kit-button>
+    <p id="readout" class="readout">Accepted price: {{ accepted }}</p>
+  </div>
+</main>
