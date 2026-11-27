@@ -41,11 +41,8 @@ mkdir -p "$build"
 echo "== $("$sdk/bin/jinnc" --version)"
 
 # 1. The page and the Core components it uses, compiled to C. The page's
-# @include is relative to the page, so the SDK's schema directory is linked into
-# build/ (never copied) for it to find the row types kit-calendar takes.
+# @include("jinn:core/...") reads the SDK's schema file from --components.
 rm -rf "$gen"
-rm -f "$build/sdk-types"
-ln -s "$sdk/sdk/share/jinn" "$build/sdk-types"
 "$sdk/bin/jinnc" build "$here/app.xhtml" --target c --out "$gen" \
   --components "$sdk/sdk/share/jinn/components" >/dev/null
 

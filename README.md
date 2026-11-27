@@ -54,9 +54,9 @@ The lessons are numbered as in the tutorial series. Lessons 8 to 12 are the
 only programs here that use the Kit controller headers (`jinn_kit_numeric.h`,
 `jinn_kit_temporal.h`, `jinn_kit_suggestions.h`, `jinn_kit_workspace.h`):
 the component draws and reports input, the controller is the behaviour, and the
-application connects them. Lessons 10 and 11 need row types that the SDK
-ships as schema files; their `build.sh` links the SDK's schema directory into
-the ignored `build/` directory so the page can include them (nothing is copied).
+application connects them. Lessons 10 and 11 need row types that the SDK ships as schema files; their
+pages include them with `@include("jinn:core/temporal")` and
+`@include("jinn:core/suggestions")` (nothing is copied).
 
 ## Requirements
 

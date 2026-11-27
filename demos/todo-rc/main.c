@@ -376,6 +376,25 @@ static uint8_t *read_file(const char *path, size_t *len) {
   return buf;
 }
 
+/* Whether the library is from the same SDK build as the headers: the public
+ * version, the build id and every ABI number of the identity (jinn_sdk.h). */
+#define IDENTITY_STR2(x) #x
+#define IDENTITY_STR(x) IDENTITY_STR2(x)
+static int sdk_identity_matches(void) {
+  const char *id = jinn_sdk_identity_json();
+  int abi = 0;
+  if (!strstr(id, "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
+      !strstr(id, "\"public_version\":\"" JINN_SDK_VERSION "\""))
+    return 0;
+#define IDENTITY_ABI(NAME)                                                    \
+  if (strstr(id, "\"" #NAME "\":" IDENTITY_STR(NAME) ",") ||                  \
+      strstr(id, "\"" #NAME "\":" IDENTITY_STR(NAME) "}"))                    \
+    abi++;
+  JINN_SDK_FOR_EACH_ABI(IDENTITY_ABI)
+#undef IDENTITY_ABI
+  return abi == JINN_SDK_ABI_COUNT;
+}
+
 int main(int argc, char **argv) {
   Session s;
   uint8_t *font;
@@ -386,8 +405,7 @@ int main(int argc, char **argv) {
   if (argc != 3) die("usage: todo-rc <out-dir> <font.ttf>");
   if (jinn_abi_version() != JINN_ABI_VERSION) die("ABI mismatch");
   /* Header and library must come from the same SDK build (jinn_sdk.h). */
-  if (!strstr(jinn_sdk_identity_json(), "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
-      !strstr(jinn_sdk_identity_json(), "\"public_version\":\"" JINN_SDK_VERSION "\""))
+  if (!sdk_identity_matches())
     die("library and header are from different SDK builds");
   printf("jinn SDK %s (build %.12s)\n", JINN_SDK_VERSION, JINN_SDK_BUILD_ID);
   memset(&s, 0, sizeof s);

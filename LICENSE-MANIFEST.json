@@ -11,7 +11,7 @@
     },
     {
       "path": "FRICTION.md",
-      "sha256": "c318ea1878a4f1dd6917bdee87df3e90cfe38235581c18e8d77a0a3a5d09dfcb",
+      "sha256": "a5484fb42c69af7981f96fa4a3a3467e7d109bfb25d0c38b8a819279a64d32f7",
       "marking": "in-file"
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "cc01d2e4c9359093dc9bc45b3910aca12cf92d06c661abe235a4bbdea443bec9",
+      "sha256": "0c8dc2d5d7dce38138b0d826e5f95e6f3db72c7486c60d5a291599aec2236fc3",
       "marking": "in-file"
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "path": "demos/components/check.c",
-      "sha256": "44f958a6ca8c92dce2745f9f75e02e0ebd9cfeebc179ab77fd0f0288be2c878e",
+      "sha256": "b8ec411428b417ddf5e543763516c393583adc4ef363f419b35205f48334627c",
       "marking": "in-file"
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "path": "demos/hello-c/main.c",
-      "sha256": "3f69bfa6890bcd4ec729792af1b6116c9488feabd2ad66bb681e60595d819d83",
+      "sha256": "1a300d02529c00468fa9452e73ad94ed9862e046fca37e9690d33a05814ab14b",
       "marking": "in-file"
     },
     {
@@ -122,7 +122,7 @@
     },
     {
       "path": "demos/lesson-01-first-app/main.c",
-      "sha256": "a48c7b6c250bf182ef6d1e73e205da5f41fd30d10f9f6df1a9e3ccff33efe0b2",
+      "sha256": "a2523fd1a986d349bebed33af0d29569d79dfe615e28450ec3ebb6232da2dc96",
       "marking": "in-file"
     },
     {
@@ -147,7 +147,7 @@
     },
     {
       "path": "demos/lesson-02-actions/main.c",
-      "sha256": "500c8f1df73ac3d1502ea2ab147f1df461a039557c22c7b925f38e36e7fce431",
+      "sha256": "95c1604fb9c33cf7f53a4e7a6e5e6172f173e5cb141f82b382c945f12eccc098",
       "marking": "in-file"
     },
     {
@@ -172,7 +172,7 @@
     },
     {
       "path": "demos/lesson-03-text-entry/main.c",
-      "sha256": "acdfa040912b3521e127f19e1d4cfbd43619812d38f4639d9c56af9f0855c93e",
+      "sha256": "695448a6e3600ee50625e3652ff6f2e9f21c04d9e7047717aa72d90ea57c6c3a",
       "marking": "in-file"
     },
     {
@@ -197,7 +197,7 @@
     },
     {
       "path": "demos/lesson-04-choices/main.c",
-      "sha256": "f230b5c5cd4e09efac06504e76dfdb77dccc4d56923a595827eafbaa01898cf2",
+      "sha256": "4bb64c55d8954d79949a7af2e4114cf1985c15f424b794f51d140e20239c5e01",
       "marking": "in-file"
     },
     {
@@ -222,7 +222,7 @@
     },
     {
       "path": "demos/lesson-05-keyed-lists/main.c",
-      "sha256": "f4856a110ecfd103adf6f1537831ad1dbbc9e331b577b6095e30f342f99f6ac0",
+      "sha256": "038de4122c5141eedf26ada76557735ee0f5af3d3978d87773514d06fcc7a4cf",
       "marking": "in-file"
     },
     {
@@ -247,7 +247,7 @@
     },
     {
       "path": "demos/lesson-06-tabs/main.c",
-      "sha256": "66c0090d10cdf7c27ff6fd0f8431f4575508ddf7be8cc961c939c51eb19c0e18",
+      "sha256": "460e0d0a3747ffaeeb5c27cd950578ce433f623eb459ad24a7a265a9fe829002",
       "marking": "in-file"
     },
     {
@@ -272,7 +272,7 @@
     },
     {
       "path": "demos/lesson-07-dialogs/main.c",
-      "sha256": "0fb28797bd9b004bb1a92dacd9d5e82c1a63cd0a91228be543af835ff252304b",
+      "sha256": "ec462aa07e846e40e7da472f4415e675756bdbd173e0a420fc82d24ab854df70",
       "marking": "in-file"
     },
     {
@@ -297,7 +297,7 @@
     },
     {
       "path": "demos/lesson-08-numbers/main.c",
-      "sha256": "a0f6c96ac6dc2d469afc101b80376bf5b32b74d0939ca10de6ca03363a03f3c1",
+      "sha256": "9339db922081af2a61c81a30f33a193815c32830b1d5c99253fc8e0c6fdd31e8",
       "marking": "in-file"
     },
     {
@@ -322,12 +322,12 @@
     },
     {
       "path": "demos/lesson-09-sliders/main.c",
-      "sha256": "5a7211823a858a063fd4dee81a7c57dc9985548b1d0abd3e573a528b9a44eb83",
+      "sha256": "238a092d70356d7d8fa0d68ae9a8d58ab06453dfaa4e21ac4a96ad64db730580",
       "marking": "in-file"
     },
     {
       "path": "demos/lesson-10-calendar/README.md",
-      "sha256": "fa3cae7bb9e6a077fb4d40f566dbf89cf47e667c457d8035b7fb7141114bfca8",
+      "sha256": "124572df96d0fd49f0ece33737410c15939689e3f00ae6fee9006d87b8f7be96",
       "marking": "in-file"
     },
     {
@@ -337,22 +337,22 @@
     },
     {
       "path": "demos/lesson-10-calendar/app.xhtml",
-      "sha256": "d291b5bd4c977e231d83cda14f63db1d836c7b7f9a52406e26f2447bc23cbe90",
+      "sha256": "d4831f76176791c3a8da732ee260a6800ccfe2b8eb752e7b9687f517d6aceedb",
       "marking": "in-file"
     },
     {
       "path": "demos/lesson-10-calendar/build.sh",
-      "sha256": "b74d5da08a7a326b5e10191a5b7468a5184db4659dc497fbc44cb94f67a8ed93",
+      "sha256": "3896bce2ea58263ef18e3ae9fb237ebb50c106ee78e29245a33ee26e5127086e",
       "marking": "in-file"
     },
     {
       "path": "demos/lesson-10-calendar/main.c",
-      "sha256": "3a2a4d1b3d9af4cdfceae25fb6e33a0a3f65400a0292fd882f811835ffe0c41b",
+      "sha256": "3dcc20f25295f7f571d430f616bd770f05c98912c271904dbda7be4804e3404d",
       "marking": "in-file"
     },
     {
       "path": "demos/lesson-11-suggestions/README.md",
-      "sha256": "6fcbe189819327654cab5a61dfddf8c5b05350c9506c1453feb26556b53ba99b",
+      "sha256": "94c925968b0503e2eea77d73b91cda39b54eb6f4a6a2f35f386ed4f186d56d37",
       "marking": "in-file"
     },
     {
@@ -362,17 +362,17 @@
     },
     {
       "path": "demos/lesson-11-suggestions/app.xhtml",
-      "sha256": "4517d72cd5aa4b78664bbcf2069230235b3e0770677faa8fe50912795d1296d1",
+      "sha256": "dc158e11e124ff514481b8437442fa79292def5e5a3666717504e34aa0bc2217",
       "marking": "in-file"
     },
     {
       "path": "demos/lesson-11-suggestions/build.sh",
-      "sha256": "62aa0a6123333d3117306ac7c3a55bc400d95c7866bc107989b0b6567a89820d",
+      "sha256": "2ff9a3d1693e6aa21d0361a74526376c56da92ed48eac9ccddc335e6a387b843",
       "marking": "in-file"
     },
     {
       "path": "demos/lesson-11-suggestions/main.c",
-      "sha256": "df6d73af7c213d21243a9be77df4db7df2d5f9461a649d81996e5cc19ccac795",
+      "sha256": "614167eae388bf4dca67b777b52bc6b2af2370f715efb1b6f1104513c39728c9",
       "marking": "in-file"
     },
     {
@@ -397,7 +397,7 @@
     },
     {
       "path": "demos/lesson-12-workspace/main.c",
-      "sha256": "bc6bb00aff95d6559fd8787f13df09e6882c19688bd58c80c8ad6022dd7b745c",
+      "sha256": "52fe48f614ece28ecb503371385c7606f4968cb598bac7308dd173f3d25fa048",
       "marking": "in-file"
     },
     {
@@ -422,7 +422,7 @@
     },
     {
       "path": "demos/lesson-13-theme-switching/main.c",
-      "sha256": "9f04913f10249763e33c080131a3fa16f908886fb262b90187b1f754b8d204a3",
+      "sha256": "ac21d20ae7f936e6caca70c9c6091c623099393d7bdee292a4121301ab61791f",
       "marking": "in-file"
     },
     {
@@ -437,7 +437,7 @@
     },
     {
       "path": "demos/todo-c/main.c",
-      "sha256": "6f22089c24983d644cd3217a79781c153ae991c2706474cc7f310f7cc38f3da8",
+      "sha256": "2bbf9e7a3d2b502cb723e5cebf07204f85c842ab48ec708c0d7a297f147f32d1",
       "marking": "in-file"
     },
     {
@@ -472,7 +472,7 @@
     },
     {
       "path": "demos/todo-rc/main.c",
-      "sha256": "f62ef081f3c7646c2c05d3000cde293e0e3abbcc5de84909a920389919f361a3",
+      "sha256": "fcb1e864d2ce7e5a8c0b430f8f94f65212ff6d1de31c5dfdf7438edae649c5a6",
       "marking": "in-file"
     },
     {

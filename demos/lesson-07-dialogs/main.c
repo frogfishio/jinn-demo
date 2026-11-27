@@ -186,6 +186,25 @@ static void snapshot(Lesson *L, const char *name) {
   printf("frame: %ux%u -> %02d-%s.ppm\n", frame.width, frame.height, L->shots, name);
 }
 
+/* Whether the library is from the same SDK build as the headers: the public
+ * version, the build id and every ABI number of the identity (jinn_sdk.h). */
+#define IDENTITY_STR2(x) #x
+#define IDENTITY_STR(x) IDENTITY_STR2(x)
+static int sdk_identity_matches(void) {
+  const char *id = jinn_sdk_identity_json();
+  int abi = 0;
+  if (!strstr(id, "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
+      !strstr(id, "\"public_version\":\"" JINN_SDK_VERSION "\""))
+    return 0;
+#define IDENTITY_ABI(NAME)                                                    \
+  if (strstr(id, "\"" #NAME "\":" IDENTITY_STR(NAME) ",") ||                  \
+      strstr(id, "\"" #NAME "\":" IDENTITY_STR(NAME) "}"))                    \
+    abi++;
+  JINN_SDK_FOR_EACH_ABI(IDENTITY_ABI)
+#undef IDENTITY_ABI
+  return abi == JINN_SDK_ABI_COUNT;
+}
+
 /* The program's start: check the library against the headers, register the
  * fonts and Kit icons, build the page (`seed` may fill its state first; `user`
  * is what the handlers receive), mount it, install the Kit stylesheet and apply the theme. */
@@ -194,8 +213,7 @@ static void boot(Lesson *L, const char *fonts, const char *out, const char *them
   int theme_ops = 0;
   if (jinn_abi_version() != JINN_ABI_VERSION) die("library and header ABI differ");
   /* Header and library must come from the same SDK build (jinn_sdk.h). */
-  if (!strstr(jinn_sdk_identity_json(), "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
-      !strstr(jinn_sdk_identity_json(), "\"public_version\":\"" JINN_SDK_VERSION "\""))
+  if (!sdk_identity_matches())
     die("library and header are from different SDK builds");
   printf("jinn SDK %s (build %.12s)\n", JINN_SDK_VERSION, JINN_SDK_BUILD_ID);
 
@@ -213,7 +231,8 @@ static void boot(Lesson *L, const char *fonts, const char *out, const char *them
   if (seed) seed(L->page, user);
   app_mount(L->page, 0, 0);
   /* Send the mount without rendering: the page's rules use the Kit's colour
-   * variables, which exist only once the stylesheet is in the document. */
+   * variables, which exist only once the stylesheet is installed and the theme
+   * applied (the order in jinn_kit.h: mount, flush, style, theme, then render). */
   if (app_flush(L->page, L->doc, NULL) != JINN_STATUS_OK) die(app_flush_error(L->page));
 
   ok(jinn_kit_install_style(L->doc, app_root(L->page), jinn_ids_next(&L->ids),

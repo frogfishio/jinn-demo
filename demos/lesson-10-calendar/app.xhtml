@@ -2,10 +2,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 <main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
   @style("app.css")
-  {{-- build.sh links build/sdk-types to the SDK's schema directory; the row
-       types kit-calendar takes (kit_calendar_week and friends) come from it,
-       not from a copy here. --}}
-  @include("build/sdk-types/temporal.xhtml")
+  @include("jinn:core/temporal")
   @state heading: text = ""
   @state mode: text = "days"
   @state heading_label: text = "Choose month"

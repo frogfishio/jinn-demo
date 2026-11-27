@@ -433,6 +433,25 @@ static int verify(App *a) {
   return ok;
 }
 
+/* Whether the library is from the same SDK build as the headers: the public
+ * version, the build id and every ABI number of the identity (jinn_sdk.h). */
+#define IDENTITY_STR2(x) #x
+#define IDENTITY_STR(x) IDENTITY_STR2(x)
+static int sdk_identity_matches(void) {
+  const char *id = jinn_sdk_identity_json();
+  int abi = 0;
+  if (!strstr(id, "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
+      !strstr(id, "\"public_version\":\"" JINN_SDK_VERSION "\""))
+    return 0;
+#define IDENTITY_ABI(NAME)                                                    \
+  if (strstr(id, "\"" #NAME "\":" IDENTITY_STR(NAME) ",") ||                  \
+      strstr(id, "\"" #NAME "\":" IDENTITY_STR(NAME) "}"))                    \
+    abi++;
+  JINN_SDK_FOR_EACH_ABI(IDENTITY_ABI)
+#undef IDENTITY_ABI
+  return abi == JINN_SDK_ABI_COUNT;
+}
+
 int main(int argc, char **argv) {
   App app;
   App *a = &app;
@@ -449,8 +468,7 @@ int main(int argc, char **argv) {
   if (jinn_abi_version() != JINN_ABI_VERSION)
     die("ABI mismatch: header %d, library %u", JINN_ABI_VERSION, jinn_abi_version());
   /* Header and library must come from the same SDK build (jinn_sdk.h). */
-  if (!strstr(jinn_sdk_identity_json(), "\"build_id\":\"" JINN_SDK_BUILD_ID "\"") ||
-      !strstr(jinn_sdk_identity_json(), "\"public_version\":\"" JINN_SDK_VERSION "\""))
+  if (!sdk_identity_matches())
     die("SDK identity mismatch: library is %s", jinn_sdk_identity_json());
   printf("jinn SDK %s (build %.12s)\n", JINN_SDK_VERSION, JINN_SDK_BUILD_ID);
   printf("jinn %s (ABI %u)\n", jinn_version_string(), jinn_abi_version());

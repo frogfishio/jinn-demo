@@ -16,7 +16,7 @@ controller is the behaviour, the component only draws and reports input.
 - The behaviour is one `jinn_kit_suggestions` (`init` ... `free`, once) and a catalogue of `jinn_kit_choice` (key, value, label, disabled). `jinn_kit_suggestions_edit` opens and filters, `_key` and `_choose` move the active row or report an explicit selection (`committed`), `_close` closes, `_reconcile` drops an active key that is gone, `_visible` says which choices are rows.
 - `project` copies the controller into the page: `query` into `draft`, `open` into `showing`, `active`, the active element id from `jinn_kit_suggestions_active_id` (malloc-owned) and one `kit_suggestion` per visible choice with the id from `jinn_kit_suggestion_id`.
 - Exploring (the arrows) accepts nothing; only an explicit selection sets `selected`. After one, the field holds the choice's value (`APL`), not its label.
-- The row type `kit_suggestion` is the SDK's. `build.sh` links the SDK's schema directory into `build/sdk-types` and the page includes `suggestions.xhtml` from it.
+- The row type `kit_suggestion` is the SDK's. `@include("jinn:core/suggestions")` reads it from the Core components directory that `build.sh` passes to `jinnc --components`.
 - The session also uses the controller on its own: a disabled choice is skipped and cannot be chosen, `_clone` is a deep copy, a combobox with custom values accepts `kiwi`, provided results are not filtered a second time.
 
 ## The session
@@ -31,7 +31,6 @@ printed as `FAIL: ...` and the exit status is 1.
 | `app.css` | The page's own style. |
 | `main.c` | The handlers, the harness (the same in every lesson) and the scripted session with its checks. |
 | `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes. |
-| `build/sdk-types` | Created by `build.sh` (a link, never checked in) to the SDK's schema directory, so the page can include the SDK's own row type. |
 
 ## Build and run
 
@@ -45,9 +44,6 @@ generated C goes to `build/gen/` and is rebuilt on every run; do not check it
 in. The script also compiles the generated C as C++17 (syntax only), and for
 `both` checks that the dynamic and static runs wrote the same transcript and
 the same frames.
-
-The page's `@include` is resolved relative to the page, so `build.sh` links
-`build/sdk-types` to `$JINN_SDK_DIR/sdk/share/jinn` before running `jinnc`.
 
 ## Expected output
 
