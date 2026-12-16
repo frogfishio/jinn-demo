@@ -734,9 +734,9 @@ date field, toolbar and accordion. What it did not carry is below.
     stylesheet that the application installs, and stops there). What an unknown
     name does is not stated; the gallery passes known ones only.
 
-## Found porting five task apps from the manual (jinnc 0.2.16)
+## Found porting six task apps from the manual (jinnc 0.2.16)
 
-Notebook, trip planner, workshop sign-up, home climate and phone support desk.
+Notebook, trip planner, workshop sign-up, home climate, phone support desk and guest check-in.
 Each item was found by an author who had the manual and the headers only.
 
 75. **A state field and a record type may not share a name in C.** `@state
@@ -798,6 +798,17 @@ Each item was found by an author who had the manual and the headers only.
     (item 59).
 91. **`<b>` is a deferred element.** It compiles with a `deferred_element`
     warning; a styled `<span>` replaces it.
+92. **`jinn_renderer_add_font` refuses a NULL `out_font_id`.** The call returns
+    `invalid_argument: out_font_id is NULL`, although `jinn.h` says the
+    parameter is "NULL or writable".
+93. **`jinn_renderer_add_font` rejects font collections.** The error is
+    `font_rejected`, "font collections are not supported"; the header does not
+    say so. The SDK ships no CJK or Arabic face and has no font discovery call,
+    and every macOS Japanese face is a `.ttc`, so a host must find a single-face
+    `.ttf` for Japanese on its own.
+94. **`kit-checkbox` shows no `checked` attribute in node JSON after a click**
+    (`kit-radio` does). The font report's per-usage key `missing_glyphs` is
+    only inferable from the header's prose; no example shows the JSON.
 
 ## `components.md`, component by component
 

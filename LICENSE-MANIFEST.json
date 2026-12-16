@@ -2,7 +2,7 @@
   "licence": "MIT",
   "licence_file": "LICENSE",
   "copyright": "Copyright (C) Alexander R. Croft",
-  "scope": "Only the files listed here are covered by the MIT License in LICENSE. The jinn SDK (libraries, headers, compiler, component resources, fonts) is not part of this repository and is not covered.",
+  "scope": "Only the files listed here are covered by the MIT License in LICENSE. The jinn SDK (libraries, headers, compiler, component resources, fonts) is not part of this repository and is not covered. Files in the \"third_party\" section are not covered by the MIT License; each carries the licence named in its entry.",
   "files": [
     {
       "path": ".gitignore",
@@ -11,7 +11,7 @@
     },
     {
       "path": "FRICTION.md",
-      "sha256": "0bb8eb58b33408ec4784a3e0f670eb657d0b36ef315255d222944fe6922cdcf2",
+      "sha256": "093366289262a0a7d78c11555b57ff4f9529e707ea06655322b3a3832b61c950",
       "marking": "in-file"
     },
     {
@@ -22,12 +22,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "a29d4c0ec73b4b6d2b78fbd59ac9a2d94d81f9f6562e1b2a421c471db13d5e63",
+      "sha256": "8466b6fc555a8ded3c011a10bc0f9467ea21ad0c2ad483dc72a5600906cbedd6",
       "marking": "in-file"
     },
     {
       "path": "check.sh",
-      "sha256": "cb85a55fa3d36c9b34de9ef59cfbd5ce2697c37ea7c1f1976d441339ddae6aef",
+      "sha256": "3ca42ea64619c342bcfb8bed0fb9bcacbab20ce0e902f396a7ea017d90e12541",
       "marking": "in-file"
     },
     {
@@ -128,6 +128,51 @@
     {
       "path": "demos/gallery/main.c",
       "sha256": "bd2ebf83ffdc4d316f3c455d54fe09611a3601997cdbe9224eb5983218165a3c",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/README.md",
+      "sha256": "ed5f7585e1095fdee537450564f13a57a51aacbcc068f0f945b082a52c021783",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/app.css",
+      "sha256": "d6150a5e06569b505452795553f9651ccfba368c81576bd40235c9ef312cd7ed",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/app.xhtml",
+      "sha256": "3ab1a2e440588cb6f926c5e053e583f9cd31805def942dcc14a64d0a36efb78f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/build.sh",
+      "sha256": "05534451dab8d3002666a84dbe2af67a250f4bbd971d12343760920708631d84",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/handlers.c",
+      "sha256": "c7a0d89d7adcd2a0f52b11a16ad4e32d716a8ecf773ceecb04f0b69a8095a08b",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/handlers.h",
+      "sha256": "00c71e7071c73abb6f4f21af62b637a1c972dcb6a1e90c9579fecceec47b9dcf",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/main.c",
+      "sha256": "cde7591fedefc60012450df83ac1e82f9eb85e55306ec5f0759d769ebccfb7ba",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/model.c",
+      "sha256": "72e07d99dff0e3ca98f96d9b4890decabd3897692a719bfaaa89ff1f01de17bc",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/guest-checkin/model.h",
+      "sha256": "4334d291f40a22182e364f7506e7f1a34385914acd7977995e82ba362bb513bd",
       "marking": "in-file"
     },
     {
@@ -787,8 +832,24 @@
     },
     {
       "path": "tools/license_manifest.py",
-      "sha256": "0c8029fce5745ac2f856d0286d5cf83c78fee2168e350d363d574df69f9b34ff",
+      "sha256": "3ce5bb62d953f6cd0655d8772a396ce8df9addf19186dc282cb3ccdad170da62",
       "marking": "in-file"
+    }
+  ],
+  "third_party": [
+    {
+      "path": "demos/guest-checkin/fonts/NotoSansArabic.ttf",
+      "sha256": "ee489b994b3e62def9874c918145e32b133b625abaf98cec60502bdb40102c56",
+      "licence": "OFL-1.1",
+      "licence_file": "demos/guest-checkin/fonts/OFL.txt",
+      "origin": "Noto Sans Arabic, The Noto Project Authors (https://github.com/notofonts/arabic)"
+    },
+    {
+      "path": "demos/guest-checkin/fonts/OFL.txt",
+      "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96",
+      "licence": "OFL-1.1",
+      "licence_file": "demos/guest-checkin/fonts/OFL.txt",
+      "origin": "SIL Open Font License 1.1, the licence text shipped with Noto Sans Arabic"
     }
   ]
 }

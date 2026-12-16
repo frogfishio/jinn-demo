@@ -45,18 +45,26 @@ if python3 tools/license_manifest.py verify; then pass "licence manifest"; else 
 # More patterns can be supplied in a file named by JINN_DEMO_PRIVATE_PATTERNS,
 # one "label<TAB>extended regex" per line (# lines and blank lines ignored).
 echo "== forbidden content"
+# "files" is the MIT-covered set; "files-all" adds the named third-party files
+# (tools/license_manifest.py), which keep their own licence. Every scan covers
+# both except the licence-identifier one: a third-party licence text legitimately
+# names another licence.
 python3 tools/license_manifest.py list > "$tmp/files" || exit 2
+python3 tools/license_manifest.py list --all > "$tmp/files-all" || exit 2
 : > "$tmp/hits"
-scan() { # scan <label> <extended regex>
+list="$tmp/files-all"
+scan() { # scan <label> <extended regex>; reads the file list named by $list
   while IFS= read -r f; do
     grep -nE -- "$2" "$f" 2>/dev/null | sed "s|^|$f:|" | while IFS= read -r hit; do
       printf '%s: %s\n' "$1" "$hit"
     done
-  done < "$tmp/files" >> "$tmp/hits"
+  done < "$list" >> "$tmp/hits"
 }
 scan "home directory path"          '/Use[r]s/|/hom[e]/[a-z]|C:\\Use[r]s'
 scan "scratch path"                 '/privat[e]/tmp|/var/folder[s]/'
+list="$tmp/files"
 scan "other licence identifier"     'LicenseRe[f]-|SPDX-License-Identifie[r]:[[:space:]]*([^M[:space:]]|M[^I]|MI[^T])'
+list="$tmp/files-all"
 scan "credential"                   'BEGIN [A-Z ]*PRIVAT[E] KEY|(api|secret)_?ke[y] *[:=]|passwor[d] *[:=]'
 if [ -n "${JINN_DEMO_PRIVATE_PATTERNS:-}" ]; then
   if [ ! -r "$JINN_DEMO_PRIVATE_PATTERNS" ]; then
@@ -76,7 +84,7 @@ else
   echo "additional content patterns: not supplied"
 fi
 # Generated output or build products must never be part of the tree.
-grep -nE '(^|/)(build|gen)/|[.](ppm|o|a|dylib)$' "$tmp/files" | sed 's/^/generated or build output: /' >> "$tmp/hits"
+grep -nE '(^|/)(build|gen)/|[.](ppm|o|a|dylib)$' "$tmp/files-all" | sed 's/^/generated or build output: /' >> "$tmp/hits"
 # No file may be a byte-identical copy of anything in the SDK (component
 # templates, schemas, stylesheets, fonts, headers, samples).
 # (The SDK's LICENSES/MIT.txt is the standard MIT text, which is also this
@@ -88,12 +96,12 @@ while IFS= read -r f; do
   if grep -qx "$h" "$tmp/sdk-hashes"; then
     echo "copy of an SDK file: $f" >> "$tmp/hits"
   fi
-done < "$tmp/files"
+done < "$tmp/files-all"
 if [ -s "$tmp/hits" ]; then
   cat "$tmp/hits" >&2
   fail "forbidden content ($(wc -l < "$tmp/hits" | tr -d ' ') hit(s))"
 else
-  echo "no forbidden content in $(wc -l < "$tmp/files" | tr -d ' ') files"
+  echo "no forbidden content in $(wc -l < "$tmp/files-all" | tr -d ' ') files"
   pass "forbidden content"
 fi
 
@@ -106,7 +114,8 @@ if [ $build = 1 ]; then
            demos/lesson-10-calendar demos/lesson-11-suggestions demos/lesson-12-workspace \
            demos/lesson-13-theme-switching demos/lesson-14-notes-app demos/forms \
            demos/render demos/gallery demos/notebook demos/trip-planner \
-           demos/workshop-signup demos/home-climate demos/phone-support-desk; do
+           demos/workshop-signup demos/home-climate demos/phone-support-desk \
+           demos/guest-checkin; do
     echo "== $d"
     if JINN_SDK_DIR="$sdk" sh "$d/build.sh" both > "$tmp/log" 2>&1; then
       tail -n 1 "$tmp/log"

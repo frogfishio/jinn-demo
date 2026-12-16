@@ -85,6 +85,7 @@ session that walks a user's journey and checks every step.
 | [`demos/workshop-signup`](demos/workshop-signup) | A workshop registration form: text fields, a select, radios, an optional select, a textarea and checkboxes, a live booking summary, errors that appear on the first attempt and stay live, a confirmation, and a phone layout. |
 | [`demos/home-climate`](demos/home-climate) | A heating task screen: a segmented room picker, switches, a slider, a two-thumb range, a number field and a stepper on the numeric controllers, with an overview and an energy estimate that follow every change, plus a narrow layout. |
 | [`demos/phone-support-desk`](demos/phone-support-desk) | A keyboard-only call-desk app: a tabbed call queue, a call form, a transfer menu, a confirmation dialog and function keys, driven by a session that checks focus after every key. |
+| [`demos/guest-checkin`](demos/guest-checkin) | A front desk in five scripts: names and notes typed in Japanese, Arabic, Greek, Cyrillic and Vietnamese, an interface that switches between five languages live (Arabic turns the page right to left), tabs, a list, a menu and a log. |
 
 ### Tools
 
@@ -148,7 +149,7 @@ it the check says "additional content patterns: not supplied" and goes on.
 The files in this repository that are listed in `LICENSE-MANIFEST.json` are
 licensed under the MIT License (`LICENSE`). Each carries
 `SPDX-License-Identifier: MIT`, except files that cannot hold a comment, which
-the manifest covers on its own. After changing or adding a file, run
+the manifest covers on its own (the one exception is below). After changing or adding a file, run
 `python3 tools/license_manifest.py generate`.
 
 **The MIT License here covers only these demo files.** It grants no right to
@@ -157,3 +158,14 @@ proprietary software, separately licensed under the Frogfish Community
 License; its fonts are under the SIL Open Font License. Building or running
 these demos means using the SDK under its own licence. "jinn" and "Frogfish"
 are trademarks of their owner; the MIT License grants no right to them.
+
+### Third-party files
+
+One file in this repository is not MIT: `demos/guest-checkin/fonts/NotoSansArabic.ttf`
+(Noto Sans Arabic, The Noto Project Authors), licensed under the SIL Open Font
+License 1.1. Its licence text is `demos/guest-checkin/fonts/OFL.txt`. The owner
+allowed this font in the repository on 16 December 2026 as a named third-party
+file under its own licence. It and its licence text are listed in the
+`third_party` section of `LICENSE-MANIFEST.json`, not under the MIT files, and
+`tools/license_manifest.py` allows exactly those two paths; any other file of a
+type without a marking rule fails `verify`.

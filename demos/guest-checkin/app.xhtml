@@ -1,0 +1,125 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page desk" data-theme="cupertino" data-scheme="light" dir="{{ dir }}" lang="{{ lang }}">
+ @style("app.css")
+ @type guest_row { id: text, name: text, origin: text, status: text }
+ @type room_row { id: text, label: text }
+ @type log_row { id: text, line: text }
+ @state dir: text = "ltr"
+ @state lang: text = "en"
+ @state title: text = ""
+ @state today: text = ""
+ @state language_label: text = ""
+ @state arrivals_label: text = ""
+ @state progress: text = ""
+ @state guests: list of guest_row
+ @state selected: text = ""
+ @state record_name: text = ""
+ @state tab: text = "passport"
+ @state tabs_label: text = ""
+ @state tab_passport: text = ""
+ @state tab_room: text = ""
+ @state tab_note: text = ""
+ @state name_label: text = ""
+ @state latin_label: text = ""
+ @state origin_label: text = ""
+ @state passport_label: text = ""
+ @state room_label: text = ""
+ @state room_help: text = ""
+ @state note_label: text = ""
+ @state note_help: text = ""
+ @state name: text = ""
+ @state latin: text = ""
+ @state origin: text = ""
+ @state note: text = ""
+ @state room: text = ""
+ @state rooms: list of room_row
+ @state passport: bool = false
+ @state problem: text = ""
+ @state check_label: text = ""
+ @state actions_label: text = ""
+ @state actions_open: bool = false
+ @state print_label: text = ""
+ @state walk_label: text = ""
+ @state no_show_label: text = ""
+ @state log_label: text = ""
+ @state log_empty: text = ""
+ @state log: list of log_row
+ <kit-header-bar title="{{ title }}" subtitle="{{ today }}" wrap="{{ true }}">
+  <div j:slot="end" class="desk__language">
+   <kit-select id="language" label="{{ language_label }}" label_hidden="{{ true }}" value="{{ lang }}" j:on-change="set_language">
+    <option value="en">English</option>
+    <option value="de">Deutsch</option>
+    <option value="ja">日本語</option>
+    <option value="ar">العربية</option>
+    <option value="vi">Tiếng Việt</option>
+   </kit-select>
+  </div>
+ </kit-header-bar>
+ <div class="desk__body">
+  <section class="desk__arrivals">
+   <div class="desk__heading">
+    <h2 id="arrivals-heading">{{ arrivals_label }}</h2>
+    <p id="progress" class="desk__muted">{{ progress }}</p>
+   </div>
+   <kit-list>
+    @for (g of guests) key (g.id) {
+    <kit-list-action id="{{ 'guest-' + g.id }}" value="{{ g.id }}" title="{{ g.name }}" subtitle="{{ g.origin }}" trailing="{{ g.status }}" highlighted="{{ selected == g.id }}" j:on-press="pick_guest"/>
+    }
+   </kit-list>
+  </section>
+  <section class="desk__record">
+   <h2 id="record-name">{{ record_name }}</h2>
+   <kit-tabs label="{{ tabs_label }}">
+    <kit-tab id="tab-passport" panel="panel-passport" value="passport" selected="{{ tab == 'passport' }}" j:on-select="choose_tab">{{ tab_passport }}</kit-tab>
+    <kit-tab id="tab-room" panel="panel-room" value="room" selected="{{ tab == 'room' }}" j:on-select="choose_tab">{{ tab_room }}</kit-tab>
+    <kit-tab id="tab-note" panel="panel-note" value="note" selected="{{ tab == 'note' }}" j:on-select="choose_tab">{{ tab_note }}</kit-tab>
+   </kit-tabs>
+   <kit-tab-panel id="panel-passport" tab="tab-passport" active="{{ tab == 'passport' }}">
+    <div class="desk__form">
+     <kit-text-field id="field-name" label="{{ name_label }}" value="{{ name }}" j:on-change="edit_name"/>
+     <kit-text-field id="field-latin" label="{{ latin_label }}" value="{{ latin }}" j:on-change="edit_latin"/>
+     <kit-text-field id="field-origin" label="{{ origin_label }}" value="{{ origin }}" j:on-change="edit_origin"/>
+     <kit-checkbox id="field-passport" label="{{ passport_label }}" checked="{{ passport }}" j:on-change="set_passport"/>
+    </div>
+   </kit-tab-panel>
+   <kit-tab-panel id="panel-room" tab="tab-room" active="{{ tab == 'room' }}">
+    <div class="desk__form">
+     <kit-select id="field-room" label="{{ room_label }}" helper="{{ room_help }}" value="{{ room }}" j:on-change="set_room">
+      @for (r of rooms) key (r.id) {
+      <option value="{{ r.id }}">{{ r.label }}</option>
+      }
+     </kit-select>
+    </div>
+   </kit-tab-panel>
+   <kit-tab-panel id="panel-note" tab="tab-note" active="{{ tab == 'note' }}">
+    <div class="desk__form">
+     <kit-textarea id="field-note" label="{{ note_label }}" helper="{{ note_help }}" rows="{{ 5 }}" value="{{ note }}" j:on-change="edit_note"/>
+    </div>
+   </kit-tab-panel>
+   @if (problem != "") {
+   <p id="problem" class="desk__problem" role="alert">{{ problem }}</p>
+   }
+   <div class="desk__actions">
+    <kit-button id="check-in" variant="primary" j:on-press="toggle_check_in">{{ check_label }}</kit-button>
+    <kit-menu-button id="actions" menu="actions-menu" expanded="{{ actions_open }}" j:on-open="open_actions">{{ actions_label }}</kit-menu-button>
+   </div>
+   <kit-menu id="actions-menu" anchor="actions" label="{{ actions_label }}" open="{{ actions_open }}" j:on-close="close_actions">
+    <kit-menu-item id="menu-print" value="print" j:on-select="run_action">{{ print_label }}</kit-menu-item>
+    <kit-menu-item id="menu-walk-in" value="walk-in" j:on-select="run_action">{{ walk_label }}</kit-menu-item>
+    <kit-menu-item id="menu-no-show" value="no-show" destructive="{{ true }}" j:on-select="run_action">{{ no_show_label }}</kit-menu-item>
+   </kit-menu>
+   <div class="desk__log">
+    <h3 id="log-heading">{{ log_label }}</h3>
+    @if (log.len == 0) {
+    <p id="log-empty" class="desk__muted">{{ log_empty }}</p>
+    }
+    <ul id="log">
+     @for (l of log) key (l.id) {
+     <li>{{ l.line }}</li>
+     }
+    </ul>
+   </div>
+  </section>
+ </div>
+</main>
