@@ -9,7 +9,7 @@ program (`main.c`).
 
 It shows the steps every component-based C program takes:
 
-- `jinnc build app.xhtml --target c --components "$JINN_SDK_DIR/sdk/share/jinn/components"`
+- `jinnc build app.xhtml --target c --components packages/@frogfish/jinn-sdk/sdk/share/jinn/components`
   turns the page and the Core components it uses (`kit-text-field`,
   `kit-button`) into `app.h` / `app.c`, read in place from the SDK;
 - the program defines the handler the page declares (`app_on_save`);
@@ -26,33 +26,39 @@ twice, renders each state offscreen and writes the final frame.
 | --- | --- |
 | `app.xhtml` | The page: two state fields, the two components and a summary line. |
 | `main.c` | The handler, the session and its checks. |
-| `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: runs `jinnc`, builds with `cc`, runs both link modes. |
 
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-The generated C goes to `build/gen/` and is rebuilt on every run; do not
-check it in (it embeds the absolute paths of the component templates it was
-made from). Use the `jinnc`, headers and library of the same SDK.
+`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+from the private Gritpack hub, profile `frogfish`) into `packages/` and
+verifies it; there is no fallback to any other SDK. `build` compiles the page
+with that SDK's `jinnc`, links `main.c` against its `libjinn.dylib` and
+`libjinn.a`, runs both programs and compares their frames. The generated C
+goes to `build/gen/` and is rebuilt on every run; do not check it in (it
+embeds the paths of the component templates it was made from).
 
 ## Expected output
 
 ```
-== hello-c (dynamic): .../build/hello-c-dynamic
+  jinnc: app.xhtml to C              pass
+  cc: dynamic libjinn                pass
 theme: cupertino / light (2 attribute ops)
 name: "Ada"
-frame: 400x300 written to .../build/hello-dynamic.ppm
+frame: 400x300 written to build/hello-dynamic.ppm
 saved 2 times; all checks passed
-== hello-c (static): ...
-...
-hello-c: dynamic and static frames are identical
+  hello-c (dynamic)                  pass
+  ...
+  Dynamic and static frames identical pass
+PASS: 6 passed, 0 failed, 0 could not be judged
 ```
 
-Exit status 0 means: the theme resolved, the summary line read "Saved 0 times",
+A program's exit status 0 means: the theme resolved, the summary line read "Saved 0 times",
 then "Saved 1 time Ada", then "Saved 2 times Ada" in the document, the field's
 text reached the page's `name` state through its binding, and no render
 reported a diagnostic. The final frames are `build/hello-dynamic.ppm` and
