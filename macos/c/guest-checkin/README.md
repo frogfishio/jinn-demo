@@ -62,7 +62,8 @@ scripts the input, renders offscreen and checks the result. There is no window.
 | `handlers.h`, `handlers.c` | `desk_project` (model to page state) and the page's handlers. The `Desk` is the `user` pointer given to `app_new`. |
 | `main.c` | The host: boot, the settle loop, helpers to click, type and read, and the scripted session with its checks. |
 | `fonts/` | `NotoSansArabic.ttf`, Noto Sans Arabic by The Noto Project Authors (https://github.com/notofonts/arabic), and `OFL.txt`, its licence (SIL Open Font License 1.1). This is the one third-party file in the repository and is not MIT; the manifest lists it under `third_party`. |
-| `build.sh` | Compile, build in both link modes, run, compare. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: runs `jinnc`, builds with `cc`, runs both link modes. |
 
 ## The session
 
@@ -84,16 +85,14 @@ scripts the input, renders offscreen and checks the result. There is no window.
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-The Core components, fonts and stylesheet are read in place from the SDK. The
-generated C goes to `build/gen/` and is rebuilt on every run. The script
+The Core components, fonts and stylesheet are read in place from the SDK that `bosun sync` installs under `packages/`. The
+generated C goes to `build/gen/` and is rebuilt on every run. The build
 compiles with `-std=c99 -Wall -Wextra -Werror -pedantic`, also compiles the
-generated C as C++17 (syntax only), runs the session, and for `both` checks
-that the dynamic and static runs wrote the same transcript and the same
-frames. The program takes `<fonts-dir> <out-dir> <arabic-font>`; `build.sh`
+generated C as C++17 (syntax only), runs the session, and checks
+that the dynamic and static runs wrote the same frames. The program takes `<fonts-dir> <out-dir> <arabic-font>`; `bosun.capt`
 passes them. The ten frames are written as PPM under `build/out-dynamic/` and
 `build/out-static/`.
 

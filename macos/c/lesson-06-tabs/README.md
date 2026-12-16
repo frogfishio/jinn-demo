@@ -26,20 +26,22 @@ printed as `FAIL: ...` and the exit status is 1.
 | `app.xhtml` | The page: tab list, two panels, the readout. |
 | `app.css` | The page's own style. |
 | `main.c` | The handlers, the harness (the same in every lesson) and the scripted session with its checks. |
-| `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: builds with `cc` and runs both link modes. |
 
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-The Core components, fonts and stylesheet are read in place from the SDK. The
-generated C goes to `build/gen/` and is rebuilt on every run; do not check it
-in. The script also compiles the generated C as C++17 (syntax only), and for
-`both` checks that the dynamic and static runs wrote the same transcript and
-the same frames.
+`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+from the private Gritpack hub, profile `frogfish`) into `packages/` and
+verifies it; there is no fallback to any other SDK. The Core components, fonts
+and stylesheet are read in place from that SDK. The generated C goes to
+`build/gen/` and is rebuilt on every run; do not check it in. `build` also
+compiles the generated C as C++17 (syntax only) and checks that the dynamic and
+static runs wrote the same frames.
 
 ## Expected output
 
@@ -52,7 +54,6 @@ jinn SDK 1.0.0-preview.1 (build ...)
 ...
 18 frames rendered, 3 written; 16 checks, 0 failed; all checks passed
 ...
-lesson-06-tabs: dynamic and static runs produced identical frames and transcripts
 ```
 
 ## Things to know

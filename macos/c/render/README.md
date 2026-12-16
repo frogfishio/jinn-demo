@@ -19,7 +19,7 @@ render <document> [--width W] [--height H] [--scale S] [--out frame.ppm]
 | `--width`, `--height` | The viewport in CSS px, 1 to 16384 (default 480 by 640). |
 | `--scale` | Device pixels per CSS px (default 1). The frame is `width*scale` by `height*scale` pixels; layout uses the CSS size. |
 | `--out` | The PPM to write (default `frame.ppm`). It is only written when the document loaded. |
-| `--fonts` | A directory holding `NotoSans-Regular.ttf` and `NotoSans-Bold.ttf`. By default `$JINN_SDK_DIR/sdk/share/jinn/fonts`. |
+| `--fonts` | A directory holding `NotoSans-Regular.ttf` and `NotoSans-Bold.ttf`. By default `$JINN_SDK_DIR/sdk/share/jinn/fonts`, so give it when `JINN_SDK_DIR` is not set. |
 | `--kit` | Install the Kit's icons and stylesheet and apply a theme, the way a Kit application does. |
 | `--theme`, `--scheme` | The Kit theme and scheme (`jinn_kit.h` lists them; default `auto`). Either implies `--kit`. |
 | `--strict` | Exit with status 3 when the render reported diagnostics. |
@@ -62,7 +62,7 @@ not written, 2 for a usage error and 3 for `--strict` with diagnostics.
 | `wrong-style.xhtml` | A document with one misspelt property (`colr`) and one value a property cannot have (`padding: lots`): it still renders, and the tool reports both. |
 | `page.xhtml` | A page of Core components (a text field, a switch, a button, a badge) with state, for the compiled-page mode. |
 
-## What `build.sh` checks
+## What the build checks
 
 It builds the tool once against the shared library and once against the static
 one, compiles `page.xhtml` with `jinnc`, and runs each build over the samples:
@@ -78,18 +78,23 @@ one, compiles `page.xhtml` with `jinnc`, and runs each build over the samples:
 - a document that does not parse exits with 1, names line 2 and the code
   `unknown_entity`, and writes no frame; a missing file exits with 1; no
   document, or a width of 0, exits with 2;
-- both builds print the same output and write byte-identical frames.
+- both builds write byte-identical frames.
+
+The Bosun build runs the six renders that write frames (`hello`, `hello2x`,
+`wrong`, `page-light`, `page-dark`, `page-nokit`) in both link modes and
+compares the frames with `cmp`. Checks that need output matching or an expected
+non-zero exit status (the diagnostics, `--strict`, the parse error, usage
+errors, the light-versus-dark difference) are not expressed in `bosun.capt`.
 
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh                      # both link modes; or: sh build.sh dynamic | static
-build/render-dynamic samples/hello.xhtml --out hello.ppm
-build/render-dynamic build/static/page.xhtml --theme cupertino --scheme dark --out page.ppm
+bosun sync build
+build/render-dynamic samples/hello.xhtml --fonts packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts --out hello.ppm
+build/render-dynamic build/static/page.xhtml --fonts packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts --theme cupertino --scheme dark --out page.ppm
 ```
 
-Everything the script writes goes to the ignored `build/` directory. To view a
+Everything the build writes goes to the ignored `build/` directory. To view a
 PPM, convert it: `sips -s format png frame.ppm --out frame.png` (a macOS tool,
 not part of the SDK).
 

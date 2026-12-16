@@ -28,19 +28,20 @@ item done. Every frame is written as a PPM image.
 | --- | --- |
 | `todo.xhtml` | The document: a heading, a form with a text field and a button, an empty list, a status line, and its stylesheet. |
 | `main.c` | The application: state, event handling, patch building, the scripted session and the final check. |
-| `build.sh` | Builds against the SDK with `cc`, runs the program, compares the two link modes. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: builds with `cc` and runs both link modes. |
 
 ## Build and run
 
-You need the jinn SDK for macOS on Apple silicon, unpacked anywhere, and
-Xcode's command-line tools (`cc`).
+You need Xcode's command-line tools (`cc`) and `bosun` and `gritpack` on your path.
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-`build.sh` compiles `main.c` with `-std=c99 -Wall -Wextra -Werror -pedantic`
+`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+from the private Gritpack hub, profile `frogfish`) into `packages/` and
+verifies it; there is no fallback to any other SDK. `build` compiles `main.c` with `-std=c99 -Wall -Wextra -Werror -pedantic`
 twice: once against `libjinn.dylib`, once against `libjinn.a` (which also
 needs `-framework CoreFoundation -liconv -lm`). It runs each binary with the
 SDK's `sdk/share/jinn/fonts/NotoSans-Regular.ttf` and checks that both runs
@@ -53,7 +54,6 @@ document, and ends with:
 
 ```
 ok: 2 items, 1 done, 7 frames in .../build/out-static
-todo-c: dynamic and static frames are identical
 ```
 
 Exit status 0 means the final document holds exactly "Buy milk" (marked done)

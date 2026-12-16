@@ -17,7 +17,8 @@ components/icon-button/icon-button.xhtml   template used inside todo-item
 components/icon-button/icon-button.css     :host, :host:hover, .glyph
 components/icon-button/icon-button.c       empty; only listed in the manifest
 check.c                                    loads, renders and checks the output
-build.sh                                   jinnc, then cc, then the check
+gritpack.toml, gritpack.lock               the jinn SDK this builds against
+bosun.capt                                 jinnc, then cc, then the check
 ```
 
 `jinnc` looks for components in a `components/` directory next to the page
@@ -27,11 +28,12 @@ components, so it needs nothing from the SDK at compile time but `jinnc`.
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes for the check; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-This runs `jinnc check app.xhtml` (compile without writing), then
+`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+from the private Gritpack hub, profile `frogfish`) into `packages/` and
+verifies it. `build` runs `jinnc check app.xhtml` (compile without writing), then
 `jinnc build app.xhtml --out build/static-output`, which writes
 `app.xhtml`, `app.css` and `app.manifest.json` there. Then it builds
 `check.c` against `libjinn.dylib` and `libjinn.a` and runs both.
@@ -46,7 +48,6 @@ the template language is gone:
   ok   no {{ }} left
 ...
 all checks passed
-components: dynamic and static frames are identical
 ```
 
 Exit status 0 means every check below passed and the document rendered with no

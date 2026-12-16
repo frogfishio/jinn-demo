@@ -29,14 +29,18 @@ answers two handlers.
 | `components/app-header/app-header.xhtml` | The header component. |
 | `components/todo-row/todo-row.xhtml`, `todo-row.css` | The row component and its scoped stylesheet. |
 | `main.c` | The two handlers, the session, the patch log and the final check. |
-| `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: builds with `cc` and runs both link modes. |
 
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
+
+`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+from the private Gritpack hub, profile `frogfish`) into `packages/` and
+verifies it; there is no fallback to any other SDK.
 
 `jinnc` writes `todo.h`/`todo.c`, `todo_row.h`/`todo_row.c`, `todo_types.h`
 (the `@type` record) and `components.h` to `build/gen/`. The generated code is
@@ -50,7 +54,6 @@ handler took it, and every patch (`patch 1 -> 2 (22 ops)`). It ends with:
 ```
 7 frames in .../build/out-static; status: "2 items, 1 done"
 all checks passed
-todo-rc: dynamic and static runs produced identical frames and patch logs
 ```
 
 Exit status 0 means the page's state holds "Buy milk" (done) and "Walk dog"

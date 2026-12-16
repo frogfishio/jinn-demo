@@ -53,7 +53,8 @@ keyboard focus indicator.
 | `model.h`, `model.c` | The morning's calls and the desk's rules, including where focus goes next. Plain C99. |
 | `handlers.h`, `handlers.c` | The handlers, `desk_project` and `desk_key`. |
 | `main.c` | The harness and the scripted session with its checks. |
-| `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: runs `jinnc`, builds with `cc`, runs both link modes. |
 
 ## The session
 
@@ -89,16 +90,15 @@ check is printed as `FAIL: ...` and the exit status is 1.
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-The Core components and fonts are read in place from the SDK. The generated C
-goes to `build/gen/` and is rebuilt on every run; do not check it in. The script
+The Core components, fonts and stylesheet are read in place from the SDK that `bosun sync` installs under `packages/`. The generated C
+goes to `build/gen/` and is rebuilt on every run; do not check it in. The build
 compiles the application's own files and the generated C with
 `-std=c99 -Wall -Wextra -Werror -pedantic`, also compiles the generated C as
-C++17 (syntax only), and for `both` checks that the dynamic and static runs wrote
-the same transcript and the same frames.
+C++17 (syntax only), and checks that the dynamic and static runs wrote
+the same frames.
 
 ## Expected output
 

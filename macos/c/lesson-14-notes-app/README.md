@@ -78,7 +78,8 @@ checks the result. There is no window.
 | `json.h`, `json.c` | The JSON reader and writer. Plain C99. |
 | `storage.h`, `storage.c` | The notebook file: load, validate, save. Plain C99. |
 | `main.c` | The harness (as in the other lessons, with a viewport that can change and a session that can be closed and opened again over the same file) and the scripted session with its checks. |
-| `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: runs `jinnc`, builds with `cc`, runs both link modes. |
 
 ## The session
 
@@ -108,16 +109,10 @@ touched. A failed check is printed as `FAIL: ...` and the exit status is 1.
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-The Core components, fonts and stylesheet are read in place from the SDK. The
-generated C goes to `build/gen/` and is rebuilt on every run; do not check it
-in. The script compiles the application's own files and the generated C with
-`-std=c99 -Wall -Wextra -Werror -pedantic`, also compiles the generated C as
-C++17 (syntax only), and for `both` checks that the dynamic and static runs
-wrote the same transcript and the same frames.
+`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`, from the private Gritpack hub, profile `frogfish`) into `packages/` and verifies it; there is no fallback to any other SDK. The Core components, fonts and stylesheet are read in place from that SDK. `build` compiles the page with its `jinnc`, checks the generated C as C++17 (syntax only), builds the program against `libjinn.dylib` and `libjinn.a`, runs both and compares their frames. The generated C goes to `build/gen/` and is rebuilt on every run; do not check it in.
 
 ## Expected output
 
@@ -126,7 +121,6 @@ focus and blur events are left out), the frames written, and ends with the
 summary:
 
 ```
-== lesson-14-notes-app: build/lesson-14-notes-app-dynamic
 jinn SDK 1.0.0-preview.1 (build ...)
 opened: cupertino / light, 3 notes, 1100x760
 > check the JSON reader, writer and notebook storage
@@ -136,7 +130,7 @@ opened: cupertino / dark, 4 notes, 1100x760
 ...
 169 frames rendered, 10 written, 6 sessions; 98 checks, 0 failed; all checks passed
 ...
-lesson-14-notes-app: dynamic and static runs produced identical frames and transcripts
+PASS: 19 passed, 0 failed, 0 could not be judged
 ```
 
 ## Where to read more

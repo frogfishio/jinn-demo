@@ -1,0 +1,13 @@
+lock_version = 4
+roots = ["@frogfish/jinn-sdk"]
+
+[[packages]]
+name = "@frogfish/jinn-sdk"
+version = "1.0.0-alpha.1"
+dialect = "native/sdk"
+target = "aarch64-apple-darwin"
+storage_id = "01M9ZRGE05E8HBW2FEE4P2KAEX"
+capsule_sha256 = "98b2ca43b9c19234c79eb43c5b0c494048a9d38e53ad017b01b38efe78015651"
+source = "registry"
+source_server = "https://gritpack.frogfish.io:443"
+dependencies = []

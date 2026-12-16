@@ -16,7 +16,7 @@ controller is the behaviour, the component only draws and reports input.
 - The behaviour is one `jinn_kit_suggestions` (`init` ... `free`, once) and a catalogue of `jinn_kit_choice` (key, value, label, disabled). `jinn_kit_suggestions_edit` opens and filters, `_key` and `_choose` move the active row or report an explicit selection (`committed`), `_close` closes, `_reconcile` drops an active key that is gone, `_visible` says which choices are rows.
 - `project` copies the controller into the page: `query` into `draft`, `open` into `showing`, `active`, the active element id from `jinn_kit_suggestions_active_id` (malloc-owned) and one `kit_suggestion` per visible choice with the id from `jinn_kit_suggestion_id`.
 - Exploring (the arrows) accepts nothing; only an explicit selection sets `selected`. After one, the field holds the choice's value (`APL`), not its label.
-- The row type `kit_suggestion` is the SDK's. `@include("jinn:core/suggestions")` reads it from the Core components directory that `build.sh` passes to `jinnc --components`.
+- The row type `kit_suggestion` is the SDK's. `@include("jinn:core/suggestions")` reads it from the Core components directory that the build passes to `jinnc --components`.
 - The session also uses the controller on its own: a disabled choice is skipped and cannot be chosen, `_clone` is a deep copy, a combobox with custom values accepts `kiwi`, provided results are not filtered a second time.
 
 ## The session
@@ -30,20 +30,16 @@ printed as `FAIL: ...` and the exit status is 1.
 | `app.xhtml` | The page. |
 | `app.css` | The page's own style. |
 | `main.c` | The handlers, the harness (the same in every lesson) and the scripted session with its checks. |
-| `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: runs `jinnc`, builds with `cc`, runs both link modes. |
 
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-The Core components, fonts and stylesheet are read in place from the SDK. The
-generated C goes to `build/gen/` and is rebuilt on every run; do not check it
-in. The script also compiles the generated C as C++17 (syntax only), and for
-`both` checks that the dynamic and static runs wrote the same transcript and
-the same frames.
+`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`, from the private Gritpack hub, profile `frogfish`) into `packages/` and verifies it; there is no fallback to any other SDK. The Core components, fonts and stylesheet are read in place from that SDK. `build` compiles the page with its `jinnc`, checks the generated C as C++17 (syntax only), builds the program against `libjinn.dylib` and `libjinn.a`, runs both and compares their frames. The generated C goes to `build/gen/` and is rebuilt on every run; do not check it in.
 
 ## Expected output
 
@@ -51,12 +47,11 @@ The transcript lists each input, the events it produced (raw pointer events
 are left out), and the frames written, and ends with the summary:
 
 ```
-== lesson-11-suggestions: build/lesson-11-suggestions-dynamic
 jinn SDK 1.0.0-preview.1 (build ...)
 ...
 N frames rendered, M written; K checks, 0 failed; all checks passed
 ...
-lesson-11-suggestions: dynamic and static runs produced identical frames and transcripts
+PASS: 13 passed, 0 failed, 0 could not be judged
 ```
 
 ## Things to know

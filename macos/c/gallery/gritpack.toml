@@ -1,0 +1,10 @@
+[package]
+name = "jinn-demo-gallery"
+version = "0.1.0"
+dialect = "c/c99"
+description = "jinn demo: gallery, a C example built with the jinn SDK"
+license = "MIT"
+files = []
+
+[dependencies]
+"@frogfish/jinn-sdk" = { version = "=1.0.0-alpha.1", dialect = "native/sdk", target = "aarch64-apple-darwin" }

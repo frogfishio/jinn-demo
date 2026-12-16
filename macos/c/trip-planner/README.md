@@ -42,7 +42,8 @@ is no window.
 | `app.css` | The layout: card grid, toolbar, and the phone rules. |
 | `handlers.h`, `handlers.c` | The `Trip` model, its four handlers and `trip_project`. |
 | `main.c` | The harness (as in the other app-sized examples) and the scripted session with its checks. |
-| `build.sh` | Compile the page with `jinnc`, build in both link modes, run, compare. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: runs `jinnc`, builds with `cc`, runs both link modes. |
 
 ## What the session does
 
@@ -68,15 +69,14 @@ is no window.
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-The Core components, fonts and stylesheet are read in place from the SDK. The
-generated C goes to `build/gen/` and is rebuilt on every run. The script
+The Core components, fonts and stylesheet are read in place from the SDK that `bosun sync` installs under `packages/`. The
+generated C goes to `build/gen/` and is rebuilt on every run. The build
 compiles with `-std=c99 -Wall -Wextra -Werror -pedantic`, also compiles the
-generated C as C++17 (syntax only), and for `both` checks that the dynamic and
-static runs wrote the same transcript and the same frames. A failed check is
+generated C as C++17 (syntax only), and checks that the dynamic and
+static runs wrote the same frames. A failed check is
 printed as `FAIL: ...` and the exit status is 1.
 
 ## Expected output

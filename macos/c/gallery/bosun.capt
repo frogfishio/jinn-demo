@@ -1,0 +1,124 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and run gallery.
+
+module Gallery::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen", "--profile", "frogfish" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to C with the SDK's jinnc, the generated C checked as C++17, then each
+;; link mode built and run; the program checks itself. A failed step skips
+;; everything that depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to C" program: "packages/@frogfish/jinn-sdk/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
+             "--components", "packages/@frogfish/jinn-sdk/sdk/share/jinn/components" ).
+  (page passed) ifTrue: [
+    cxxapp := run named: "c++17: syntax check app.c" program: "c++"
+      args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
+               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen", "build/gen/app.c" ).
+    cxxblock_breadcrumb := run named: "c++17: syntax check block_breadcrumb.c" program: "c++"
+      args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
+               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen", "build/gen/block_breadcrumb.c" ).
+    cxxblock_dropdown_button := run named: "c++17: syntax check block_dropdown_button.c" program: "c++"
+      args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
+               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen", "build/gen/block_dropdown_button.c" ).
+    cxxblock_split_button := run named: "c++17: syntax check block_split_button.c" program: "c++"
+      args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
+               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen", "build/gen/block_split_button.c" ).
+    mkDynamic := run named: "mkdir: build/out-dynamic" program: "mkdir"
+      args: #( "-p", "build/out-dynamic" ).
+    mkStatic := run named: "mkdir: build/out-static" program: "mkdir"
+      args: #( "-p", "build/out-static" ).
+    dynamic := run named: "cc: dynamic libjinn" program: "cc"
+      args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen",
+               "main.c", "build/gen/app.c", "build/gen/block_breadcrumb.c", "build/gen/block_dropdown_button.c", "build/gen/block_split_button.c", 
+               "-L", "packages/@frogfish/jinn-sdk/sdk/lib", "-ljinn",
+               "-Wl,-rpath,@executable_path/../packages/@frogfish/jinn-sdk/sdk/lib",
+               "-o", "build/gallery-dynamic" ).
+    (dynamic passed) ifTrue: [
+      ranDynamic := run named: "gallery (dynamic)" program: "build/gallery-dynamic"
+        args: #( "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "build/out-dynamic" ).
+      static := run named: "cc: static libjinn.a" program: "cc"
+        args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+                 "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen",
+                 "main.c", "build/gen/app.c", "build/gen/block_breadcrumb.c", "build/gen/block_dropdown_button.c", "build/gen/block_split_button.c", 
+                 "packages/@frogfish/jinn-sdk/sdk/lib/libjinn.a",
+                 "-framework", "CoreFoundation", "-liconv", "-lm",
+                 "-o", "build/gallery-static" ).
+      ((ranDynamic passed) and: (static passed)) ifTrue: [
+        ranStatic := run named: "gallery (static)" program: "build/gallery-static"
+          args: #( "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "build/out-static" ).
+        (ranStatic passed) ifTrue: [
+          same1 := run named: "Dynamic and static 01-actions-cupertino-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/01-actions-cupertino-light.ppm", "build/out-static/01-actions-cupertino-light.ppm" ).
+          same2 := run named: "Dynamic and static 02-text-cupertino-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/02-text-cupertino-light.ppm", "build/out-static/02-text-cupertino-light.ppm" ).
+          same3 := run named: "Dynamic and static 03-choices-cupertino-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/03-choices-cupertino-light.ppm", "build/out-static/03-choices-cupertino-light.ppm" ).
+          same4 := run named: "Dynamic and static 04-lists-cupertino-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/04-lists-cupertino-light.ppm", "build/out-static/04-lists-cupertino-light.ppm" ).
+          same5 := run named: "Dynamic and static 05-navigation-cupertino-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/05-navigation-cupertino-light.ppm", "build/out-static/05-navigation-cupertino-light.ppm" ).
+          same6 := run named: "Dynamic and static 06-feedback-cupertino-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/06-feedback-cupertino-light.ppm", "build/out-static/06-feedback-cupertino-light.ppm" ).
+          same7 := run named: "Dynamic and static 07-layout-cupertino-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/07-layout-cupertino-light.ppm", "build/out-static/07-layout-cupertino-light.ppm" ).
+          same8 := run named: "Dynamic and static 08-more-cupertino-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/08-more-cupertino-light.ppm", "build/out-static/08-more-cupertino-light.ppm" ).
+          same9 := run named: "Dynamic and static 09-choices-cupertino-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/09-choices-cupertino-dark.ppm", "build/out-static/09-choices-cupertino-dark.ppm" ).
+          same10 := run named: "Dynamic and static 10-choices-cupertino-glass-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/10-choices-cupertino-glass-light.ppm", "build/out-static/10-choices-cupertino-glass-light.ppm" ).
+          same11 := run named: "Dynamic and static 11-choices-cupertino-glass-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/11-choices-cupertino-glass-dark.ppm", "build/out-static/11-choices-cupertino-glass-dark.ppm" ).
+          same12 := run named: "Dynamic and static 12-choices-ios-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/12-choices-ios-light.ppm", "build/out-static/12-choices-ios-light.ppm" ).
+          same13 := run named: "Dynamic and static 13-choices-ios-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/13-choices-ios-dark.ppm", "build/out-static/13-choices-ios-dark.ppm" ).
+          same14 := run named: "Dynamic and static 14-choices-ios-glass-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/14-choices-ios-glass-light.ppm", "build/out-static/14-choices-ios-glass-light.ppm" ).
+          same15 := run named: "Dynamic and static 15-choices-ios-glass-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/15-choices-ios-glass-dark.ppm", "build/out-static/15-choices-ios-glass-dark.ppm" ).
+          same16 := run named: "Dynamic and static 16-choices-wish-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/16-choices-wish-light.ppm", "build/out-static/16-choices-wish-light.ppm" ).
+          same17 := run named: "Dynamic and static 17-choices-wish-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/17-choices-wish-dark.ppm", "build/out-static/17-choices-wish-dark.ppm" ).
+          same18 := run named: "Dynamic and static 18-choices-fluent-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/18-choices-fluent-light.ppm", "build/out-static/18-choices-fluent-light.ppm" ).
+          same19 := run named: "Dynamic and static 19-choices-fluent-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/19-choices-fluent-dark.ppm", "build/out-static/19-choices-fluent-dark.ppm" ).
+          same20 := run named: "Dynamic and static 20-choices-adwaita-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/20-choices-adwaita-light.ppm", "build/out-static/20-choices-adwaita-light.ppm" ).
+          same21 := run named: "Dynamic and static 21-choices-adwaita-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/21-choices-adwaita-dark.ppm", "build/out-static/21-choices-adwaita-dark.ppm" ).
+          same22 := run named: "Dynamic and static 22-choices-material-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/22-choices-material-light.ppm", "build/out-static/22-choices-material-light.ppm" ).
+          same23 := run named: "Dynamic and static 23-choices-material-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/23-choices-material-dark.ppm", "build/out-static/23-choices-material-dark.ppm" ).
+          same24 := run named: "Dynamic and static 24-text-after.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/24-text-after.ppm", "build/out-static/24-text-after.ppm" ).
+          same25 := run named: "Dynamic and static 25-choices-after.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/25-choices-after.ppm", "build/out-static/25-choices-after.ppm" ).
+          same26 := run named: "Dynamic and static 26-feedback-tooltip.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/26-feedback-tooltip.ppm", "build/out-static/26-feedback-tooltip.ppm" ).
+          same27 := run named: "Dynamic and static 27-feedback-dialog.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/27-feedback-dialog.ppm", "build/out-static/27-feedback-dialog.ppm" ).
+          same28 := run named: "Dynamic and static 28-more-popover.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/28-more-popover.ppm", "build/out-static/28-more-popover.ppm" ).
+        ].
+      ].
+    ].
+  ].
+  ret "See jinnc, compile, run and frame comparison verdicts".
+].

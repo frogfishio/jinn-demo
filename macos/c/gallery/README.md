@@ -143,16 +143,16 @@ helper, pending and error lines) and is not used on its own.
 | `app.xhtml` | The page: typed state, the header and tab strip, the eight sections. |
 | `app.css` | The page's own style (layout only; colours come from the Kit's variables). |
 | `main.c` | The application: handlers and controllers, the harness, the look tour and the interaction pass with its checks. |
-| `build.sh` | Runs `jinnc`, builds with `cc` against the SDK, runs both link modes and the README check. |
+| `gritpack.toml`, `gritpack.lock` | The exact jinn SDK this example builds against. |
+| `bosun.capt` | `sync`: installs that SDK; `build`: runs `jinnc`, builds with `cc`, runs both link modes. |
 
 ## Build and run
 
 ```sh
-export JINN_SDK_DIR=/path/to/jinn-sdk-1.0.0-preview.1-macos-arm64
-sh build.sh            # both link modes; or: sh build.sh dynamic | static
+bosun sync build
 ```
 
-The Core components, fonts and stylesheet are read in place from the SDK. The
+The Core components, fonts and stylesheet are read in place from the SDK that `bosun sync` installs under `packages/`. The
 generated C goes to `build/gen/` and is rebuilt on every run; do not check it in.
 A run takes about ten seconds per link mode.
 

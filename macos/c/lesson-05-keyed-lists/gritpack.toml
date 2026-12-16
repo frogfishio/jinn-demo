@@ -1,0 +1,10 @@
+[package]
+name = "jinn-demo-lesson-05-keyed-lists"
+version = "0.1.0"
+dialect = "c/c99"
+description = "jinn demo: lesson-05-keyed-lists"
+license = "MIT"
+files = []
+
+[dependencies]
+"@frogfish/jinn-sdk" = { version = "=1.0.0-alpha.1", dialect = "native/sdk", target = "aarch64-apple-darwin" }
