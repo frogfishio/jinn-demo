@@ -1,0 +1,521 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page gallery">
+  @style("app.css")
+  @include("jinn:core/native")
+  @include("jinn:core/suggestions")
+  @include("jinn:core/toolbar")
+
+  @state section: text = "actions"
+  @state look: text = ""
+
+  {{-- Buttons and actions --}}
+  @state presses: int = 0
+  @state saving: bool = false
+  @state chip_open: bool = true
+  @state chip_mine: bool = false
+  @state chip_urgent: bool = false
+  @state tools: list of kit_toolbar_item
+  @state tools_focus: text = ""
+  @state menu_open: bool = false
+  @state menu_wrap: bool = true
+  @state menu_zoom: text = "100"
+  @state dd_open: bool = false
+  @state dd_items: list of block_item
+  @state sp_open: bool = false
+  @state sp_items: list of block_item
+  @state act_last: text = "Nothing pressed yet."
+
+  {{-- Text entry --}}
+  @state name: text = ""
+  @state email: text = ""
+  @state email_error: text = ""
+  @state locked: text = "ada@example.com"
+  @state frozen: text = "Not editable"
+  @state bio: text = ""
+  @state amount: text = "10.00"
+  @state amount_current: text = "10.00"
+  @state amount_error: text = ""
+  @state amount_dec: bool = true
+  @state amount_inc: bool = true
+  @state due: text = ""
+  @state due_error: text = ""
+  @state fruit: text = ""
+  @state fruit_open: bool = false
+  @state fruit_rows: list of kit_suggestion
+  @state fruit_active: text = ""
+  @state fruit_active_id: text = ""
+  @state fruit_empty: bool = false
+  @state tea: text = ""
+  @state tea_open: bool = false
+  @state tea_rows: list of kit_suggestion
+  @state tea_active: text = ""
+  @state tea_active_id: text = ""
+  @state tea_empty: bool = false
+  @state txt_last: text = "Nothing entered yet."
+
+  {{-- Choices --}}
+  @state agree: bool = false
+  @state alerts: bool = true
+  @state plan: text = "team"
+  @state country: text = "se"
+  @state toppings: list of text
+  @state size: list of text
+  @state view: text = "week"
+  @state volume: text = "40"
+  @state low: text = "20"
+  @state high: text = "80"
+  @state seats: text = "2"
+  @state seats_dec: bool = true
+  @state seats_inc: bool = true
+  @state cho_last: text = "Nothing chosen yet."
+
+  {{-- Lists --}}
+  @state items: list of block_collection_row
+  @state feed: list of text
+  @state feed_ended: bool = false
+  @state lst_last: text = "Nothing picked yet."
+
+  {{-- Navigation --}}
+  @state sub: text = "overview"
+  @state place: text = "files"
+  @state path: list of block_item
+  @state path_current: text = "docs"
+  @state path_overflow: list of block_item
+  @state acc_1: bool = true
+  @state acc_2: bool = false
+  @state acc_3: bool = false
+  @state acc_focus: text = ""
+  @state steps: list of block_step
+  @state bottom: text = "home"
+  @state nav_last: text = "Nothing visited yet."
+
+  {{-- Feedback --}}
+  @state info_shown: bool = true
+  @state warn_shown: bool = true
+  @state progress: int = 20
+  @state dialog_open: bool = false
+  @state tip_open: bool = false
+  @state phase: text = "error"
+  @state state_heading: text = "Could not load"
+  @state state_text: text = "The server did not answer."
+  @state state_label: text = "Try again"
+  @state state_action: text = "retry"
+  @state fb_last: text = "Nothing happened yet."
+
+  {{-- Layout --}}
+  @state street: text = ""
+  @state pane_open: bool = true
+  @state shell_items: list of block_item
+  @state shell_active: text = "inbox"
+  @state lay_last: text = "Nothing toggled yet."
+
+  {{-- More blocks --}}
+  @state code: text = ""
+  @state code_error: text = ""
+  @state elapsed: text = "1:30:00"
+  @state elapsed_error: text = ""
+  @state phone: text = ""
+  @state phone_error: text = ""
+  @state rating: text = ""
+  @state rating_selected: bool = false
+  @state rating_text: text = "Unselected"
+  @state swatches: list of block_swatch
+  @state swatch: text = "blue"
+  @state pop_open: bool = false
+  @state drawer_open: bool = true
+  @state wiz_steps: list of block_item
+  @state wiz_active: text = "account"
+  @state wiz_back: bool = false
+  @state wiz_last: bool = false
+  @state wiz_done: bool = false
+  @state slide_heading: text = ""
+  @state slide_text: text = ""
+  @state slide_pos: text = ""
+  @state slide_prev: bool = false
+  @state slide_next: bool = true
+  @state mor_last: text = "Nothing tried yet."
+
+  <kit-header-bar title="Core component gallery" subtitle="{{ look }}">
+    <kit-badge j:slot="end" text="16 looks" tone="neutral"/>
+  </kit-header-bar>
+
+  <kit-tabs label="Gallery sections" class="sections">
+    <kit-tab id="tab-actions" panel="panel-actions" value="actions" selected="{{ section == 'actions' }}" j:on-select="pick_section">Actions</kit-tab>
+    <kit-tab id="tab-text" panel="panel-text" value="text" selected="{{ section == 'text' }}" j:on-select="pick_section">Text entry</kit-tab>
+    <kit-tab id="tab-choices" panel="panel-choices" value="choices" selected="{{ section == 'choices' }}" j:on-select="pick_section">Choices</kit-tab>
+    <kit-tab id="tab-lists" panel="panel-lists" value="lists" selected="{{ section == 'lists' }}" j:on-select="pick_section">Lists</kit-tab>
+    <kit-tab id="tab-navigation" panel="panel-navigation" value="navigation" selected="{{ section == 'navigation' }}" j:on-select="pick_section">Navigation</kit-tab>
+    <kit-tab id="tab-feedback" panel="panel-feedback" value="feedback" selected="{{ section == 'feedback' }}" j:on-select="pick_section">Feedback</kit-tab>
+    <kit-tab id="tab-layout" panel="panel-layout" value="layout" selected="{{ section == 'layout' }}" j:on-select="pick_section">Layout</kit-tab>
+    <kit-tab id="tab-more" panel="panel-more" value="more" selected="{{ section == 'more' }}" j:on-select="pick_section">More</kit-tab>
+  </kit-tabs>
+
+  {{-- ============================ Buttons and actions ============================ --}}
+  <div id="panel-actions" role="tabpanel" aria-labelledby="tab-actions" hidden="{{ section != 'actions' }}">
+    @if (section == 'actions') {
+    <div class="cols">
+      <div class="col">
+        <kit-card title="Buttons">
+          <div class="stack">
+            <div class="row">
+              <kit-button id="btn-primary" variant="primary" j:on-press="pressed('primary')">Primary</kit-button>
+              <kit-button id="btn-secondary" j:on-press="pressed('secondary')">Secondary</kit-button>
+              <kit-button id="btn-plain" variant="plain" j:on-press="pressed('plain')">Plain</kit-button>
+              <kit-button id="btn-destructive" variant="destructive" j:on-press="pressed('destructive')">Delete</kit-button>
+            </div>
+            <div class="row">
+              <kit-button id="btn-small" size="small" j:on-press="pressed('small')">Small</kit-button>
+              <kit-button id="btn-large" size="large" j:on-press="pressed('large')">Large</kit-button>
+              <kit-button id="btn-off" disabled="true" j:on-press="pressed('disabled')">Disabled</kit-button>
+              <kit-button id="btn-save" variant="primary" pending="{{ saving }}" j:on-press="save_toggle">Save</kit-button>
+              <kit-button id="btn-add" icon="+" label="Add an item" j:on-press="pressed('add')"/>
+            </div>
+          </div>
+        </kit-card>
+        <kit-card title="Chips and badges">
+          <div class="row" id="chips">
+            <kit-chip selected="{{ chip_open }}" j:on-press="toggle_chip('open')">Open</kit-chip>
+            <kit-chip selected="{{ chip_mine }}" j:on-press="toggle_chip('mine')">Mine</kit-chip>
+            <kit-chip selected="{{ chip_urgent }}" j:on-press="toggle_chip('urgent')">Urgent</kit-chip>
+            <kit-badge text="3"/>
+            <kit-badge text="new" tone="neutral"/>
+            <kit-badge text="12" tone="danger"/>
+          </div>
+        </kit-card>
+        <kit-card title="Toolbar">
+          <kit-toolbar id="tools" label="Text formatting" items="{{ tools }}" focus_target="{{ tools_focus }}" j:on-invoke="tool_invoke" j:on-remember="tool_remember" j:on-navigate="tool_navigate"/>
+        </kit-card>
+      </div>
+      <div class="col">
+        <kit-card title="Menus">
+          <div class="row">
+            <kit-menu-button id="menu-button" menu="edit-menu" expanded="{{ menu_open }}" j:on-open="menu_show">Edit</kit-menu-button>
+            <kit-menu id="edit-menu" anchor="menu-button" label="Edit" open="{{ menu_open }}" j:on-close="menu_hide">
+              <kit-menu-item id="menu-copy" value="copy" shortcut="Cmd+C" j:on-select="menu_pick">Copy</kit-menu-item>
+              <kit-menu-item id="menu-delete" value="delete" destructive="true" j:on-select="menu_pick">Delete</kit-menu-item>
+              <kit-menu-separator/>
+              <kit-menu-checkbox value="wrap" checked="{{ menu_wrap }}" j:on-change="menu_wrap_changed">Word wrap</kit-menu-checkbox>
+              <kit-menu-separator/>
+              <kit-menu-radio value="100" selected_value="{{ menu_zoom }}" j:on-select="menu_zoom_pick">Zoom 100%</kit-menu-radio>
+              <kit-menu-radio value="150" selected_value="{{ menu_zoom }}" j:on-select="menu_zoom_pick">Zoom 150%</kit-menu-radio>
+            </kit-menu>
+          </div>
+        </kit-card>
+        <kit-card title="Dropdown and split buttons">
+          <div class="row">
+            <block-dropdown-button id="dd" label="Export" items="{{ dd_items }}" open="{{ dd_open }}" j:on-more="dd_more" j:on-close="dd_close" j:on-invoke="dd_invoke(event.value)"/>
+            <block-split-button id="sp" label="Share" items="{{ sp_items }}" open="{{ sp_open }}" j:on-more="sp_more" j:on-close="sp_close" j:on-invoke="sp_invoke(event.value)" j:on-primary="sp_primary"/>
+          </div>
+        </kit-card>
+      </div>
+    </div>
+    <p id="act-readout" class="readout">{{ act_last }} Presses: {{ presses }}.</p>
+    }
+  </div>
+
+  {{-- ================================ Text entry ================================= --}}
+  <div id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden="{{ section != 'text' }}">
+    @if (section == 'text') {
+    <div class="cols">
+      <div class="col">
+        <kit-card title="Text fields">
+          <div class="stack">
+            <kit-text-field id="name" label="Name" value="{{ name }}" placeholder="Ada Lovelace" helper="Shown on your profile" j:on-change="name_edited"/>
+            <kit-text-field id="email" label="Email" kind="email" required="true" value="{{ email }}" error="{{ email_error }}" j:on-commit="email_done"/>
+            <kit-text-field id="locked" label="Account" value="{{ locked }}" readonly="true"/>
+            <kit-text-field id="frozen" label="Support code" value="{{ frozen }}" disabled="true"/>
+            <kit-textarea id="bio" label="About you" rows="3" value="{{ bio }}" helper="A sentence or two" j:on-change="bio_edited"/>
+          </div>
+        </kit-card>
+      </div>
+      <div class="col">
+        <kit-card title="Numbers and dates">
+          <div class="stack">
+            <kit-number-field id="amount" label="Amount" value="{{ amount }}" minimum="-5.00" maximum="10.00" current="{{ amount_current }}" helper="-5.00 to 10.00 in steps of 0.25" error="{{ amount_error }}" can_decrease="{{ amount_dec }}" can_increase="{{ amount_inc }}" j:on-change="amount_edit" j:on-commit="amount_commit" j:on-step="amount_step"/>
+            <kit-date-field id="due" label="Due date" value="{{ due }}" error="{{ due_error }}" helper="2024 to 2027, not 22 October 2026" j:on-change="due_edit" j:on-commit="due_commit"/>
+          </div>
+        </kit-card>
+        <kit-card title="Suggestions">
+          <div class="stack">
+            <kit-autocomplete id="fruit" label="Fruit" value="{{ fruit }}" open="{{ fruit_open }}" choices="{{ fruit_rows }}" active="{{ fruit_active }}" active_id="{{ fruit_active_id }}" empty="{{ fruit_empty }}" helper="Try typing ap" j:on-change="fruit_edit" j:on-navigate="fruit_navigate" j:on-select="fruit_choose" j:on-close="fruit_dismiss"/>
+            <div id="tea-box"><kit-combobox id="tea" label="Tea" value="{{ tea }}" open="{{ tea_open }}" choices="{{ tea_rows }}" active="{{ tea_active }}" active_id="{{ tea_active_id }}" empty="{{ tea_empty }}" j:on-change="tea_edit" j:on-navigate="tea_navigate" j:on-select="tea_choose" j:on-close="tea_dismiss" j:on-toggle="tea_toggle"/></div>
+          </div>
+        </kit-card>
+      </div>
+    </div>
+    <p id="txt-readout" class="readout">{{ txt_last }}</p>
+    }
+  </div>
+
+  {{-- ================================== Choices ================================== --}}
+  <div id="panel-choices" role="tabpanel" aria-labelledby="tab-choices" hidden="{{ section != 'choices' }}">
+    @if (section == 'choices') {
+    <div class="cols">
+      <div class="col">
+        <kit-card title="On and off">
+          <div class="stack">
+            <kit-checkbox id="agree" label="I agree to the terms" checked="{{ agree }}" j:on-change="agree_changed"/>
+            <div id="alerts-control"><kit-switch label="Alerts" checked="{{ alerts }}" j:on-change="alerts_changed"/></div>
+            <kit-radio-group label="Plan">
+              <kit-radio id="plan-solo" name="plan" value="solo" checked="{{ plan == 'solo' }}" j:on-select="pick_plan">Solo</kit-radio>
+              <kit-radio id="plan-team" name="plan" value="team" checked="{{ plan == 'team' }}" j:on-select="pick_plan">Team</kit-radio>
+              <kit-radio id="plan-org" name="plan" value="org" checked="{{ plan == 'org' }}" j:on-select="pick_plan">Organisation</kit-radio>
+            </kit-radio-group>
+            <div id="views"><kit-segmented label="View">
+              <kit-segment value="day" selected="{{ view == 'day' }}" j:on-select="pick_view">Day</kit-segment>
+              <kit-segment value="week" selected="{{ view == 'week' }}" j:on-select="pick_view">Week</kit-segment>
+              <kit-segment value="month" selected="{{ view == 'month' }}" j:on-select="pick_view">Month</kit-segment>
+            </kit-segmented></div>
+          </div>
+        </kit-card>
+        <kit-card title="Pick from a list">
+          <div class="stack">
+            <kit-select id="country" label="Country" value="{{ country }}" j:on-change="country_changed">
+              <option value="se">Sweden</option>
+              <option value="no">Norway</option>
+              <option value="fi">Finland</option>
+            </kit-select>
+            <kit-optional-select id="size" label="Size (optional)" values="{{ size }}" j:on-change="size_changed">
+              <option value="s">Small</option>
+              <option value="m">Medium</option>
+              <option value="l">Large</option>
+            </kit-optional-select>
+          </div>
+        </kit-card>
+      </div>
+      <div class="col">
+        <kit-card title="Several at once">
+          <kit-multi-select id="toppings" label="Toppings" size="4" values="{{ toppings }}" j:on-change="toppings_changed">
+            <option id="top-olive" value="olive">Olive</option>
+            <option id="top-basil" value="basil">Basil</option>
+            <option id="top-chilli" value="chilli">Chilli</option>
+            <option id="top-feta" value="feta">Feta</option>
+          </kit-multi-select>
+        </kit-card>
+        <kit-card title="Numbers">
+          <div class="stack">
+            <kit-slider id="volume" label="Volume" value="{{ volume }}" minimum="0" maximum="100" step="5" value_text="{{ volume + '%' }}" j:on-change="volume_changed"/>
+            <kit-range id="band" label="Band" lower="{{ low }}" upper="{{ high }}" minimum="0" maximum="100" step="5" lower_text="{{ low + '%' }}" upper_text="{{ high + '%' }}" j:on-lower_change="low_changed" j:on-upper_change="high_changed"/>
+            <kit-stepper id="seats" label="Seats" value="{{ seats }}" can_decrease="{{ seats_dec }}" can_increase="{{ seats_inc }}" j:on-step="seats_step"/>
+          </div>
+        </kit-card>
+      </div>
+    </div>
+    <p id="cho-readout" class="readout">{{ cho_last }}</p>
+    }
+  </div>
+
+  {{-- =================================== Lists =================================== --}}
+  <div id="panel-lists" role="tabpanel" aria-labelledby="tab-lists" hidden="{{ section != 'lists' }}">
+    @if (section == 'lists') {
+    <div class="cols">
+      <div class="col">
+        <kit-card title="Rows that act">
+          <kit-list navigation="vertical">
+            <kit-list-action id="row-inbox" value="inbox" title="Inbox" subtitle="3 unread" leading="I" trailing="3" j:on-press="row_pressed"/>
+            <kit-list-action id="row-sent" value="sent" title="Sent" subtitle="Last: yesterday" leading="S" j:on-press="row_pressed"/>
+            <kit-list-action id="row-archive" value="archive" title="Archive" leading="A" disabled="true" j:on-press="row_pressed"/>
+          </kit-list>
+        </kit-card>
+        <kit-card title="Passive rows">
+          <kit-list>
+            <kit-list-item title="Notifications" subtitle="Banners and sounds" leading="N">
+              <div id="note-control"><kit-switch label="" checked="{{ alerts }}" j:on-change="alerts_changed"/></div>
+            </kit-list-item>
+            <kit-list-item title="Storage" subtitle="2.1 GB of 5 GB" trailing="42%" leading="D" selected="true"/>
+          </kit-list>
+        </kit-card>
+      </div>
+      <div class="col">
+        <kit-card title="A selectable list">
+          <block-list-view id="projects" label="Projects" rows="{{ items }}" j:on-select="project_selected"/>
+        </kit-card>
+        <kit-card title="A feed that loads more">
+          <kit-list>
+            @for (entry of feed) key (entry) {
+              <kit-list-item title="{{ entry }}"/>
+            }
+          </kit-list>
+          <block-load-more id="more" label="Feed" ended="{{ feed_ended }}" j:on-more="feed_more"/>
+        </kit-card>
+      </div>
+    </div>
+    <p id="lst-readout" class="readout">{{ lst_last }}</p>
+    }
+  </div>
+
+  {{-- ================================ Navigation ================================= --}}
+  <div id="panel-navigation" role="tabpanel" aria-labelledby="tab-navigation" hidden="{{ section != 'navigation' }}">
+    @if (section == 'navigation') {
+    <div class="cols">
+      <div class="col">
+        <kit-card title="Tabs">
+          <kit-tabs label="Project views">
+            <kit-tab id="sub-tab-overview" panel="sub-panel-overview" value="overview" selected="{{ sub == 'overview' }}" j:on-select="pick_sub">Overview</kit-tab>
+            <kit-tab id="sub-tab-activity" panel="sub-panel-activity" value="activity" selected="{{ sub == 'activity' }}" j:on-select="pick_sub">Activity</kit-tab>
+          </kit-tabs>
+          <kit-tab-panel id="sub-panel-overview" tab="sub-tab-overview" active="{{ sub == 'overview' }}"><p>Summary of the project.</p></kit-tab-panel>
+          <kit-tab-panel id="sub-panel-activity" tab="sub-tab-activity" active="{{ sub == 'activity' }}"><p>Recent changes.</p></kit-tab-panel>
+        </kit-card>
+        <kit-card title="Breadcrumb">
+          <block-breadcrumb id="crumbs" items="{{ path }}" overflow="{{ path_overflow }}" current="{{ path_current }}" j:on-navigate="crumb_navigate(event.value)" j:on-more="crumb_more" j:on-close="crumb_close"/>
+        </kit-card>
+      </div>
+      <div class="col">
+        <kit-card title="Side navigation">
+          <div id="places"><kit-nav label="Places">
+            <kit-nav-item value="files" selected="{{ place == 'files' }}" j:on-select="pick_place">Files</kit-nav-item>
+            <kit-nav-item value="shared" selected="{{ place == 'shared' }}" j:on-select="pick_place">Shared</kit-nav-item>
+            <kit-nav-item value="trash" selected="{{ place == 'trash' }}" trailing="2" j:on-select="pick_place">Trash</kit-nav-item>
+          </kit-nav></div>
+        </kit-card>
+        <kit-card title="Accordion">
+          <kit-accordion id="acc" label="Help topics" focus_target="{{ acc_focus }}">
+            <kit-accordion-panel id="acc-1" panel_key="1" label="Getting started" expanded="{{ acc_1 }}" j:on-toggle="acc_toggle" j:on-navigate="acc_navigate"><p>Create a page and compile it.</p></kit-accordion-panel>
+            <kit-accordion-panel id="acc-2" panel_key="2" label="Components" expanded="{{ acc_2 }}" j:on-toggle="acc_toggle" j:on-navigate="acc_navigate"><p>Props, slots and events.</p></kit-accordion-panel>
+            <kit-accordion-panel id="acc-3" panel_key="3" label="Themes" expanded="{{ acc_3 }}" j:on-toggle="acc_toggle" j:on-navigate="acc_navigate"><p>Eight looks, light and dark.</p></kit-accordion-panel>
+          </kit-accordion>
+        </kit-card>
+        <kit-card title="Bottom navigation">
+          <block-bottom-navigation id="bottom-nav" label="Main" items="{{ shell_items }}" current="{{ bottom }}" j:on-select="bottom_select(event.value)"/>
+        </kit-card>
+      </div>
+    </div>
+    <p id="nav-readout" class="readout">{{ nav_last }}</p>
+    }
+  </div>
+
+  {{-- ================================= Feedback ================================== --}}
+  <div id="panel-feedback" role="tabpanel" aria-labelledby="tab-feedback" hidden="{{ section != 'feedback' }}">
+    @if (section == 'feedback') {
+    <div class="cols">
+      <div class="col">
+        <kit-card title="Alerts">
+          <div class="stack">
+            @if (info_shown) {<div id="alert-info"><kit-alert title="Heads up" dismissible="true" j:on-dismiss="dismiss_alert('info')">A new version is available.</kit-alert></div>}
+            <kit-alert tone="success">Your changes were saved.</kit-alert>
+            @if (warn_shown) {<div id="alert-warn"><kit-alert tone="warning" dismissible="true" j:on-dismiss="dismiss_alert('warning')">Storage is almost full.</kit-alert></div>}
+            <kit-alert tone="danger" title="Upload failed">The file is too large.</kit-alert>
+          </div>
+        </kit-card>
+        <kit-card title="Progress">
+          <div class="stack">
+            <kit-progress label="Upload" value="{{ progress }}"/>
+            <kit-status-bar id="status" message="Uploading, {{ progress }}% done" busy="{{ progress &lt; 100 }}" show_progress="true" progress_value="{{ progress }}"/>
+            <div class="row">
+              <kit-button id="step" j:on-press="progress_step">Next step</kit-button>
+              <block-loader id="loader"/>
+              <block-circular-progress id="spinner" label="Working"/>
+            </div>
+          </div>
+        </kit-card>
+      </div>
+      <div class="col">
+        <kit-card title="A state placeholder">
+          <block-content-state id="state" phase="{{ phase }}" heading="{{ state_heading }}" description="{{ state_text }}" primary_action="{{ state_action }}" primary_label="{{ state_label }}" j:on-invoke="state_invoke(event.action)"/>
+          <block-skeleton id="skeleton" compact="true"/>
+        </kit-card>
+        <kit-card title="Workflow">
+          <block-step-indicator id="steps" steps="{{ steps }}"/>
+        </kit-card>
+        <kit-card title="Dialog and tooltip">
+          <div class="row">
+            <kit-button id="open-dialog" j:on-press="dialog_show">Delete project…</kit-button>
+            <kit-button id="hint" description_id="hint-tip" j:on-press="tip_toggle">Hint</kit-button>
+            <kit-tooltip id="hint-tip" anchor="hint" open="{{ tip_open }}" text="Hints are shown when the application decides."/>
+          </div>
+          <kit-dialog id="confirm" title="Delete this project?" open="{{ dialog_open }}" j:on-close="dialog_dismiss">
+            <p>This cannot be undone.</p>
+            <kit-button id="confirm-cancel" j:slot="actions" j:on-press="dialog_dismiss">Cancel</kit-button>
+            <kit-button id="confirm-delete" j:slot="actions" variant="destructive" j:on-press="dialog_confirm">Delete</kit-button>
+          </kit-dialog>
+        </kit-card>
+      </div>
+    </div>
+    <p id="fb-readout" class="readout">{{ fb_last }}</p>
+    }
+  </div>
+
+  {{-- ================================== Layout =================================== --}}
+  <div id="panel-layout" role="tabpanel" aria-labelledby="tab-layout" hidden="{{ section != 'layout' }}">
+    @if (section == 'layout') {
+    <div class="cols">
+      <div class="col">
+        <kit-card title="Surfaces and dividers">
+          <div class="stack">
+            <kit-surface id="surface-light" scheme="light"><div class="dark-box">A light surface</div></kit-surface>
+            <kit-divider/>
+            <kit-surface id="surface-dark" scheme="dark"><div class="dark-box">A dark surface</div></kit-surface>
+          </div>
+        </kit-card>
+        <kit-card title="A field group">
+          <block-field-group id="group" label="Delivery" description="Where should we send it?">
+            <kit-text-field id="street" label="Street" value="{{ street }}"/>
+          </block-field-group>
+        </kit-card>
+      </div>
+      <div class="col">
+        <kit-card title="A collapsible panel">
+          <block-responsive-pane id="pane" label="Details" open="{{ pane_open }}" toggle_label="Show or hide details" j:on-toggle="pane_toggle">
+            <p>Details that the user can fold away.</p>
+          </block-responsive-pane>
+        </kit-card>
+        <kit-card title="An application frame">
+          <block-app-shell id="shell" heading="Mail" compact="true" items="{{ shell_items }}" active="{{ shell_active }}" status="{{ shell_active }} selected" j:on-select="shell_select">
+            <p>The content area.</p>
+          </block-app-shell>
+        </kit-card>
+      </div>
+    </div>
+    <p id="lay-readout" class="readout">{{ lay_last }}</p>
+    }
+  </div>
+
+  {{-- ================================ More blocks ================================ --}}
+  <div id="panel-more" role="tabpanel" aria-labelledby="tab-more" hidden="{{ section != 'more' }}">
+    @if (section == 'more') {
+    <div class="cols">
+      <div class="col">
+        <kit-card title="Formatted entry">
+          <div class="stack">
+            <block-otp-field id="code" label="Code from your phone" value="{{ code }}" maxlength="6" error="{{ code_error }}" helper="Six digits" j:on-commit="code_done"/>
+            <block-duration-field id="elapsed" label="Time spent" value="{{ elapsed }}" error="{{ elapsed_error }}" j:on-commit="elapsed_done"/>
+            <block-masked-field id="phone" label="Phone" value="{{ phone }}" maxlength="14" input_mode="tel" helper="Digits and spaces" error="{{ phone_error }}" j:on-commit="phone_done"/>
+          </div>
+        </kit-card>
+        <kit-card title="Rating, colour and people">
+          <div class="stack">
+            <block-rich-rating id="rating" label="Rate this release" value="{{ rating }}" value_text="{{ rating_text }}" selected="{{ rating_selected }}" j:on-change="rating_changed" j:on-clear="rating_cleared"/>
+            <block-color-palette id="palette" label="Accent colour" swatches="{{ swatches }}" selected="{{ swatch }}" j:on-select="swatch_picked"/>
+            <div class="row">
+              <block-avatar id="avatar-ada" name="Ada Lovelace" initials="AL"/>
+              <block-avatar id="avatar-grace" name="Grace Hopper" initials="GH" size="32"/>
+            </div>
+          </div>
+        </kit-card>
+      </div>
+      <div class="col">
+        <kit-card title="A guided flow">
+          <block-wizard id="wiz" heading="New project" steps="{{ wiz_steps }}" active="{{ wiz_active }}" can_back="{{ wiz_back }}" can_next="true" last="{{ wiz_last }}" complete="{{ wiz_done }}" compact="true" j:on-back="wiz_go(-1)" j:on-next="wiz_go(1)" j:on-finish="wiz_finish">
+            @if (wiz_active == 'account') {<p>Choose a name for the project.</p>}
+            @if (wiz_active == 'plan') {<p>Pick a plan.</p>}
+            @if (wiz_active == 'confirm') {<p>Check everything and finish.</p>}
+          </block-wizard>
+        </kit-card>
+        <kit-card title="Carousel, popover and drawer">
+          <div class="stack">
+            <block-carousel id="car" label="Highlights" heading="{{ slide_heading }}" description="{{ slide_text }}" position_text="{{ slide_pos }}" can_previous="{{ slide_prev }}" can_next="{{ slide_next }}" j:on-browse="slide_browse"/>
+            <div class="row">
+              <kit-button id="pop-button" j:on-press="pop_toggle">Info</kit-button>
+              <block-popover id="pop" anchor="pop-button" open="{{ pop_open }}" label="About this gallery" j:on-close="pop_close"><p>A popover is a light-dismiss surface for any content.</p></block-popover>
+            </div>
+            <block-drawer id="drawer" label="Folders" open="{{ drawer_open }}" j:on-toggle="drawer_toggle" j:on-close="drawer_close"><p>Inbox, Sent, Drafts</p></block-drawer>
+          </div>
+        </kit-card>
+      </div>
+    </div>
+    <p id="mor-readout" class="readout">{{ mor_last }}</p>
+    }
+  </div>
+</main>

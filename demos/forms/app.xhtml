@@ -1,0 +1,49 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page forms" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @include("jinn:core/forms")
+  @state name: text = ""
+  @state email: text = ""
+  @state topic: text = "question"
+  @state message: text = ""
+  @state send_copy: bool = false
+  @state account: text = "Local draft"
+  @state code: text = "Not available"
+  @state busy: bool = false
+  @state name_error: text = ""
+  @state email_error: text = ""
+  @state message_error: text = ""
+  @state summary_note: text = ""
+  @state issues: list of kit_validation_issue
+  @state save_help: text = "Save the draft. While it is saving, Cancel stays available."
+  @state status: text = "Edit your draft."
+  <h1>Contact the team</h1>
+  <p class="intro">A form with a field group, a validation summary and a save that can fail.</p>
+  <form id="contact-form" class="stack" aria-label="Contact request" j:on-submit="submit">
+    <kit-validation-summary id="summary" title="Please review your answers" message="{{ summary_note }}" issues="{{ issues }}" j:on-navigate="navigate(event.issue)"/>
+    <block-field-group id="about" label="About you" description="Used only to answer you. Nothing here leaves this program.">
+      <kit-text-field id="name" name="name" label="Name" value="{{ name }}" required="true" helper="How should we address you?" error="{{ name_error }}" j:on-change="edited"/>
+      <kit-text-field id="email" name="email" label="Email" kind="email" value="{{ email }}" required="true" helper="We reply to this address." error="{{ email_error }}" j:on-change="edited"/>
+      <kit-text-field id="account" name="account" label="Account" value="{{ account }}" readonly="true" helper="This value is read-only."/>
+      <kit-text-field id="code" name="code" label="Support code" value="{{ code }}" disabled="true" helper="This field is unavailable."/>
+    </block-field-group>
+    <block-field-group id="request" label="Your request" description="Pick a topic and say what you need.">
+      <kit-radio-group label="Topic">
+        <kit-radio id="topic-question" name="topic" value="question" checked="{{ topic == 'question' }}" j:on-select="pick_topic">A question</kit-radio>
+        <kit-radio id="topic-bug" name="topic" value="bug" checked="{{ topic == 'bug' }}" j:on-select="pick_topic">A problem</kit-radio>
+        <kit-radio id="topic-idea" name="topic" value="idea" checked="{{ topic == 'idea' }}" j:on-select="pick_topic">An idea</kit-radio>
+      </kit-radio-group>
+      <kit-textarea id="message" name="message" label="Message" rows="4" value="{{ message }}" required="true" helper="At least ten characters." error="{{ message_error }}" j:on-change="edited"/>
+      <kit-checkbox id="copy" label="Send me a copy" checked="{{ send_copy }}" j:on-change="copy_changed"/>
+    </block-field-group>
+    <div class="actions">
+      {{-- Only the native submit button asks to save: no handler on its activate. --}}
+      <button id="save" type="submit" class="btn btn--primary" disabled="{{ busy }}" aria-busy="{{ '' + busy }}" aria-describedby="save-description">Save</button>
+      <kit-button id="cancel" j:on-press="cancel">Cancel save</kit-button>
+      <kit-button id="reset" j:on-press="reset">Reset form</kit-button>
+    </div>
+    <kit-field-description id="save" helper="{{ save_help }}"/>
+  </form>
+  <p id="status" class="readout" role="status">{{ status }}</p>
+</main>

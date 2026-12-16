@@ -17,22 +17,28 @@ compiler and its resource bundle), located by one environment variable,
 > (arm64) only** for now, and everything runs headless: no window is opened;
 > each program scripts its input, renders offscreen and checks the result.
 
-## The demos
+## The examples
 
-| Demo | Shows |
+Four groups: small apps, tutorial lessons, samples and tools. Each example's own
+README says what it teaches, how to build and run it, what to expect and which
+chapter of the SDK's manual (`sdk/share/doc/jinn/`) to read next. The manual
+is where to learn how to use jinn; the headers in `sdk/include/` are the
+contract for every C function.
+
+### Small apps
+
+| Example | Shows |
 | --- | --- |
 | [`demos/todo-c`](demos/todo-c) | The bare engine API in C (`jinn.h` only): load a document, render, feed input, read events, apply JSON patches. |
 | [`demos/hello-c`](demos/hello-c) | The C quick start with Core components: compile a page with `jinnc --target c`, install the component stylesheet, icons, fonts and theme, handle a button press. |
-| [`demos/components`](demos/components) | The template language compiled to static output: includes, components with props and slots, scoped component CSS. |
 | [`demos/todo-rc`](demos/todo-rc) | `todo-c`'s app as compiled components: page state, two-way binding, a keyed list of components, component events, one patch per flush. |
 
-Read the four demos above in that order: each builds on the one before.
-
-## The lessons
+### The lessons
 
 The tutorial lessons, in C. Each is one screen built from Core components
 (lesson 5 from plain elements), a handful of handlers and a scripted headless
-session with checks; read them in order.
+session with checks; read them in order. Lesson 14 is the exception: a whole
+application of several files.
 
 | Lesson | Shows |
 | --- | --- |
@@ -49,14 +55,32 @@ session with checks; read them in order.
 | [`demos/lesson-11-suggestions`](demos/lesson-11-suggestions) | An autocomplete over a catalogue with the suggestions controller (`jinn_kit_suggestions.h`). |
 | [`demos/lesson-12-workspace`](demos/lesson-12-workspace) | Three resizable, collapsible panes with the workspace model (`jinn_kit_workspace.h`). |
 | [`demos/lesson-13-theme-switching`](demos/lesson-13-theme-switching) | Light and dark from application state (`data-scheme`) and the host's `jinn_kit_apply_theme`. |
+| [`demos/lesson-14-notes-app`](demos/lesson-14-notes-app) | Fieldnotes, a complete notes app: navigation, editing, search, settings, a narrow layout and JSON persistence, with the model, JSON and storage code in plain C99. |
 
-The lessons are numbered as in the tutorial series. Lessons 8 to 12 are the
-only programs here that use the Kit controller headers (`jinn_kit_numeric.h`,
+The lessons are numbered as in the tutorial series. Lessons 8 to 12 teach the
+Kit controller headers one at a time (`jinn_kit_numeric.h`,
 `jinn_kit_temporal.h`, `jinn_kit_suggestions.h`, `jinn_kit_workspace.h`):
 the component draws and reports input, the controller is the behaviour, and the
-application connects them. Lessons 10 and 11 need row types that the SDK ships as schema files; their
+application connects them. The gallery then uses several together. Lessons 10 and 11 need row types that the SDK ships as schema files; their
 pages include them with `@include("jinn:core/temporal")` and
 `@include("jinn:core/suggestions")` (nothing is copied).
+
+### Samples
+
+| Example | Shows |
+| --- | --- |
+| [`demos/components`](demos/components) | The template language compiled to static output: includes, components with props and slots, scoped component CSS. |
+| [`demos/forms`](demos/forms) | A form screen: a field group, text fields, a textarea, radio buttons and a checkbox, a validation summary that shows and clears errors and moves focus on request, and a save that can fail, be cancelled or be withdrawn. |
+| [`demos/gallery`](demos/gallery) | The Core components in all eight themes, light and dark: 71 of the 118 on eight sections, a scripted interaction for each interactive one, and a list of those left out and why. |
+
+### Tools
+
+| Example | Shows |
+| --- | --- |
+| [`demos/render`](demos/render) | `render <document>`: load a jinn document (or a compiled page's static output), render one CPU frame with the SDK's fonts, print the render diagnostics and write a PPM. A utility to copy. |
+
+Read `todo-c`, `hello-c`, `components` and `todo-rc` in that order: each builds
+on the one before.
 
 ## Requirements
 

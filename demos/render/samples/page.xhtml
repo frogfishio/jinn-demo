@@ -1,0 +1,13 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page" style="padding: 24px">
+  @state name: text = "Ada"
+  @state notify: bool = true
+  <h1 style="margin: 0 0 12px; font-size: 24px">A compiled page</h1>
+  <kit-text-field id="name" label="Name" value="{{ name }}" helper="Initial state only"/>
+  <div style="display: flex; align-items: center; gap: 12px; margin-top: 16px">
+    <kit-switch label="Notify me" checked="{{ notify }}"/>
+    <kit-button variant="primary">Save</kit-button>
+    <kit-badge text="new"/>
+  </div>
+</main>

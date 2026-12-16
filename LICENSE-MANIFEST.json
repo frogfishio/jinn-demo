@@ -11,7 +11,7 @@
     },
     {
       "path": "FRICTION.md",
-      "sha256": "a5484fb42c69af7981f96fa4a3a3467e7d109bfb25d0c38b8a819279a64d32f7",
+      "sha256": "d10f4aeb314446c6042f701e804f53623584ad43c708ac9bd04566834c25f2c0",
       "marking": "in-file"
     },
     {
@@ -22,12 +22,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "0c8dc2d5d7dce38138b0d826e5f95e6f3db72c7486c60d5a291599aec2236fc3",
+      "sha256": "c70164fb497c87eaec9b39cd058227c4b38bc1ba94c35364af9622457666a588",
       "marking": "in-file"
     },
     {
       "path": "check.sh",
-      "sha256": "a25904c564a660c5ef9e5253d06872fa1ad9cbbba5696b724400871238150855",
+      "sha256": "0f95c8b7da5d9a4b67796585018ed0b96a80ea0278f180c1136cfabbd45730a2",
       "marking": "in-file"
     },
     {
@@ -78,6 +78,56 @@
     {
       "path": "demos/components/partials/header.xhtml",
       "sha256": "5033a799e8374e93dae64c4c3b1910d34d2309e25e77c5e5fdf6a35963d5b6b0",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/forms/README.md",
+      "sha256": "4edeed5d8c080b85c2b59e4997872cdc4bb823e33464fc782b91348ed342efc4",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/forms/app.css",
+      "sha256": "5d89776a7009f5b1bbfded167db593e45164183f88c7a5466c2f984068beeada",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/forms/app.xhtml",
+      "sha256": "7b257b6568e9a40c31c1b93c5e0d5c290f29f1588cd0efbcebe4a559706fe429",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/forms/build.sh",
+      "sha256": "b6b5b166ecc2e43e150fd7753c8b4e6212664ae9f94bcec245b3663366c4229d",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/forms/main.c",
+      "sha256": "4736dc8f18a94c8cd71d94685abb082dbfac97e47364b03ae18f55fe86d03b59",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/gallery/README.md",
+      "sha256": "96ee4a36e3812057d4f91b4c2ba971b3b1e58158a8c176cfb2feb03180ce584c",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/gallery/app.css",
+      "sha256": "6a3d22be84f66d22d3451b1fa82a1742ed17e6bcc33ed46e84d78714fa999dfe",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/gallery/app.xhtml",
+      "sha256": "65d0d843682d922f5406d344e3297dd8ebcdad14d12dd30a55eb7ce66f107a58",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/gallery/build.sh",
+      "sha256": "d0363bddd7a00be07a9957fe4e84e806b51b5e8eafbfcf027b85546a21640ea7",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/gallery/main.c",
+      "sha256": "bd2ebf83ffdc4d316f3c455d54fe09611a3601997cdbe9224eb5983218165a3c",
       "marking": "in-file"
     },
     {
@@ -423,6 +473,101 @@
     {
       "path": "demos/lesson-13-theme-switching/main.c",
       "sha256": "ac21d20ae7f936e6caca70c9c6091c623099393d7bdee292a4121301ab61791f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/README.md",
+      "sha256": "b1c1056d153a8f8c5de0c10be14b95291ae2ad119f09b0d13e48b95efaa9342a",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/app.css",
+      "sha256": "f7e6dfb8bec1ea7cfd73a00aacd83a3cbfa6a2a70b73a695a3d85bc5fd16a223",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/app.xhtml",
+      "sha256": "011ea3db7e62c6e9e0d5fbf0a5303773546eb3fa00aaec18ddac8dd7c4f8b936",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/build.sh",
+      "sha256": "0535a87c5bfec862402e4cdb4663c86f39599cf28f14d5630090d600e2b1f9f1",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/handlers.c",
+      "sha256": "a137e4ee7a86fb9ea57c59b913a0b819a8a17732424a7a14e61727458351c89e",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/handlers.h",
+      "sha256": "3a8aef1a75a4380ad4d433bb7c3757088c73b6e815ff15ae5b15f212b3f4082c",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/json.c",
+      "sha256": "87b8926c8bdddf077ae266d2307f15ddbabc27e19ecc07bed6120d032c348df8",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/json.h",
+      "sha256": "41adddfdc7586acc387efe3e0a0be4238c474c08ed8e1bef4c7fea648d2e26bb",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/main.c",
+      "sha256": "ad1503928bdc365878df415baddf09959f78e6cf0a5eda6ea1201e6e4be76fb9",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/notebook.c",
+      "sha256": "0ea92371747ac8f77f01974f8162d797a6fc1b7668abe043e8547fd6859df1fe",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/notebook.h",
+      "sha256": "f5d5bc30bd2324f0cefc3e4e63ac35dc64b1e7dfee371afc9cf000cbc8ab848f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/storage.c",
+      "sha256": "92bfe0c38ae738bfe7d6a8f438c84414701482109fab6313c5d3c2d7dbaf80a1",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/lesson-14-notes-app/storage.h",
+      "sha256": "aefaed8d17460a28614cb33d956251541bb5ed8e46e2395af3059cfa98f2f9e1",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/render/README.md",
+      "sha256": "dfc5982f7c7451721f91c5aae258ed5915ee77081df86e8ac7f76f85cd54e90f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/render/build.sh",
+      "sha256": "10c1ba9cd679743e96ccdd75c912a3fd6cf895d93ae4a11f4d5facccf300e803",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/render/render.c",
+      "sha256": "28150d51d4e76200e1552411972568552ff328c5f6413d194a21d355c95e4073",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/render/samples/hello.xhtml",
+      "sha256": "7dc8b3d06d9ef56971212d78c0c37cfc15350b34b79d42e0e8d4a486334985c3",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/render/samples/page.xhtml",
+      "sha256": "75c04e4b261b5c0b8a13aa27454ee63b614f72c4f7bab5f868d4ccaa9c2afdcd",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/render/samples/wrong-style.xhtml",
+      "sha256": "2970cdf12a4e1f5330942074390c7363d299935eea40bff2c64e7adbb639194d",
       "marking": "in-file"
     },
     {
