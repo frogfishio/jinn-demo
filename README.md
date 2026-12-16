@@ -19,7 +19,7 @@ compiler and its resource bundle), located by one environment variable,
 
 ## The examples
 
-Four groups: small apps, tutorial lessons, samples and tools. Each example's own
+Five groups: small apps, tutorial lessons, samples, task apps and tools. Each example's own
 README says what it teaches, how to build and run it, what to expect and which
 chapter of the SDK's manual (`sdk/share/doc/jinn/`) to read next. The manual
 is where to learn how to use jinn; the headers in `sdk/include/` are the
@@ -72,6 +72,19 @@ pages include them with `@include("jinn:core/temporal")` and
 | [`demos/components`](demos/components) | The template language compiled to static output: includes, components with props and slots, scoped component CSS. |
 | [`demos/forms`](demos/forms) | A form screen: a field group, text fields, a textarea, radio buttons and a checkbox, a validation summary that shows and clears errors and moves focus on request, and a save that can fail, be cancelled or be withdrawn. |
 | [`demos/gallery`](demos/gallery) | The Core components in all eight themes, light and dark: 71 of the 118 on eight sections, a scripted interaction for each interactive one, and a list of those left out and why. |
+
+### Task apps
+
+Whole task screens built from Core components, each with a scripted headless
+session that walks a user's journey and checks every step.
+
+| Example | Shows |
+| --- | --- |
+| [`demos/notebook`](demos/notebook) | A note-bound action sheet (`block-action-sheet`) driven from plain application state, with pin, archive and restore, a revision guard on each choice, and focus moved with `focus-target`. |
+| [`demos/trip-planner`](demos/trip-planner) | A weekend trip planner: cards with badges, filter chips, a dismissible rain alert, book and cancel buttons and an accordion packing list, as a keyed list projected from a C model, at desktop and phone width. |
+| [`demos/workshop-signup`](demos/workshop-signup) | A workshop registration form: text fields, a select, radios, an optional select, a textarea and checkboxes, a live booking summary, errors that appear on the first attempt and stay live, a confirmation, and a phone layout. |
+| [`demos/home-climate`](demos/home-climate) | A heating task screen: a segmented room picker, switches, a slider, a two-thumb range, a number field and a stepper on the numeric controllers, with an overview and an energy estimate that follow every change, plus a narrow layout. |
+| [`demos/phone-support-desk`](demos/phone-support-desk) | A keyboard-only call-desk app: a tabbed call queue, a call form, a transfer menu, a confirmation dialog and function keys, driven by a session that checks focus after every key. |
 
 ### Tools
 

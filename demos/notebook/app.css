@@ -1,0 +1,24 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+.notebook-app { padding: 24px; font-size: 14px; }
+.tutorial-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+.tutorial-bar p { margin: 0; color: var(--kit-fg-muted); }
+.product { background: var(--kit-bg); color: var(--kit-fg); border: 1px solid var(--kit-divider); border-radius: 10px; overflow: hidden; }
+.chrome { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; padding: 16px 20px; border-bottom: 1px solid var(--kit-divider); background: var(--kit-field-bg); }
+.chrome small { margin-left: auto; color: var(--kit-fg-muted); }
+.region { padding: 20px; min-width: 0; }
+.region h2 { font-size: 20px; margin: 0 0 8px; }
+.columns { display: flex; flex-direction: row; align-items: stretch; }
+.note-list { flex: 1; min-width: 0; padding-right: 16px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.actions.tight { margin: 10px 0 0; }
+.paper { padding: 16px; background: var(--kit-field-bg); border: 1px solid var(--kit-divider); margin-top: 12px; }
+.card { padding: 12px; margin: 12px 0; background-color: var(--kit-field-bg); border: 1px solid var(--kit-divider); border-radius: 8px; }
+.card h3 { font-size: 19px; margin: 4px 0 8px; }
+.card p { margin: 8px 0; }
+.reader { width: 340px; flex-shrink: 0; padding: 20px; border-left: 1px solid var(--kit-divider); }
+.reader h3 { font-size: 18px; margin: 0 0 8px; }
+.reader p { margin: 16px 0; line-height: 1.4; }
+.body { white-space: pre-wrap; }
+.note-list > h3 { font-size: 16px; margin: 0 0 4px; }
+#book-status { margin: 16px 0 0; color: var(--kit-fg-muted); }

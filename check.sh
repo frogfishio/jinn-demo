@@ -105,7 +105,8 @@ if [ $build = 1 ]; then
            demos/lesson-07-dialogs demos/lesson-08-numbers demos/lesson-09-sliders \
            demos/lesson-10-calendar demos/lesson-11-suggestions demos/lesson-12-workspace \
            demos/lesson-13-theme-switching demos/lesson-14-notes-app demos/forms \
-           demos/render demos/gallery; do
+           demos/render demos/gallery demos/notebook demos/trip-planner \
+           demos/workshop-signup demos/home-climate demos/phone-support-desk; do
     echo "== $d"
     if JINN_SDK_DIR="$sdk" sh "$d/build.sh" both > "$tmp/log" 2>&1; then
       tail -n 1 "$tmp/log"

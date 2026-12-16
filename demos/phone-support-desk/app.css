@@ -1,0 +1,35 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+.desk { display: flex; flex-direction: column; height: 100%; background: var(--kit-bg); }
+.desk h1 { font-size: 22px; font-weight: 700; margin: 0; }
+.desk h2 { font-size: 19px; font-weight: 600; margin: 0; }
+.desk p { margin: 0; }
+.desk__muted { color: var(--kit-fg-muted); }
+.desk__top { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 24px; border-bottom: 1px solid var(--kit-divider); }
+.desk__title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.desk__status { color: var(--kit-fg-muted); }
+.desk__keys { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; color: var(--kit-fg-muted); font-size: 13px; line-height: 20px; }
+.desk__keys span { white-space: nowrap; }
+.desk__key { color: var(--kit-fg); font-weight: 700; }
+.desk__body { flex: 1; min-height: 0; display: flex; flex-direction: row; gap: 24px; padding: 16px 24px 24px; overflow-y: auto; }
+.desk__queue { flex: 0 0 390px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.desk__call { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.desk__caller { display: flex; flex-direction: column; gap: 3px; }
+.desk__radios { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+.desk__actions { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; }
+.desk__idle { display: flex; flex-direction: column; gap: 6px; padding: 28px 0; }
+.desk__logged { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.desk__logged li { display: flex; flex-direction: column; gap: 1px; padding-bottom: 10px; border-bottom: 1px solid var(--kit-divider); }
+.desk__logged-caller { font-weight: 600; }
+
+/* The dialog's buttons keep their labels on one line. */
+.desk kit-dialog button, .desk dialog button { white-space: nowrap; }
+
+/* A phone: the header stacks and the queue sits above the call. */
+@media (max-width: 600px) {
+  .desk__top { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; }
+  .desk__keys { flex: none; justify-content: flex-start; font-size: 12px; line-height: 18px; }
+  .desk__body { flex-direction: column; gap: 18px; padding: 10px 16px 24px; }
+  .desk__queue { flex: none; }
+  .desk__call { flex: none; }
+}

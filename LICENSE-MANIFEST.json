@@ -11,7 +11,7 @@
     },
     {
       "path": "FRICTION.md",
-      "sha256": "d10f4aeb314446c6042f701e804f53623584ad43c708ac9bd04566834c25f2c0",
+      "sha256": "0bb8eb58b33408ec4784a3e0f670eb657d0b36ef315255d222944fe6922cdcf2",
       "marking": "in-file"
     },
     {
@@ -22,12 +22,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "c70164fb497c87eaec9b39cd058227c4b38bc1ba94c35364af9622457666a588",
+      "sha256": "a29d4c0ec73b4b6d2b78fbd59ac9a2d94d81f9f6562e1b2a421c471db13d5e63",
       "marking": "in-file"
     },
     {
       "path": "check.sh",
-      "sha256": "0f95c8b7da5d9a4b67796585018ed0b96a80ea0278f180c1136cfabbd45730a2",
+      "sha256": "cb85a55fa3d36c9b34de9ef59cfbd5ce2697c37ea7c1f1976d441339ddae6aef",
       "marking": "in-file"
     },
     {
@@ -148,6 +148,31 @@
     {
       "path": "demos/hello-c/main.c",
       "sha256": "1a300d02529c00468fa9452e73ad94ed9862e046fca37e9690d33a05814ab14b",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/home-climate/README.md",
+      "sha256": "9b7c93a8622a41f2b3c3090167ace49525c23fccd67f6832fab84b9787839955",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/home-climate/app.css",
+      "sha256": "0d9f727b9d3661c205f8e8d52a6856b8a3540cb3235c97d6fa4ed82452e70f33",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/home-climate/app.xhtml",
+      "sha256": "fc39277ed59b6cf4c49decc0fc3e0ab0e435e32c7d1e742ed95c3a329e3f27f3",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/home-climate/build.sh",
+      "sha256": "2a303341447f5d6ff71320677a38ef43e77e747333b17b364c667b73f1ff7091",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/home-climate/main.c",
+      "sha256": "a2fe60536ee7be3f385cbc0ca254eb560082df9175a7715e053395751ccc0fa7",
       "marking": "in-file"
     },
     {
@@ -541,6 +566,76 @@
       "marking": "in-file"
     },
     {
+      "path": "demos/notebook/README.md",
+      "sha256": "42ee80b405daa1142f71b8cf63e2eedcd20a743b3eb03c2d3031c6a4a7e98bce",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/notebook/app.css",
+      "sha256": "ba5969fbe32620a0f3e8e8d056fcffb9805756d7812eba3d2f2b1a124082eaea",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/notebook/app.xhtml",
+      "sha256": "5db971e05d9b8dbec6c28cef08fd53c2e5a4f4321f37c7d4242b8617b4071095",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/notebook/build.sh",
+      "sha256": "a43ffda0dab23e8ea43639c8fde58f4103d6c8f9ab05e100163d3b9e49765825",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/notebook/main.c",
+      "sha256": "3686ec82f2c3ddee86a162b619810cbfe306241e80e0996777de85f34ee3fd1e",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/README.md",
+      "sha256": "8f904d29e94ce74a8a364834cd0f393241bf627a2ec7c23ec351e5f179d6e0e9",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/app.css",
+      "sha256": "183647ffbc420a88f7964fcf3c92257e7af24e87c9fe942df6baae7d5c52fdbc",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/app.xhtml",
+      "sha256": "d5f16e7cf3078f0e81cbdf4c33cfd125bb3541eccac87270fa9c86c2664a5e74",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/build.sh",
+      "sha256": "8f483ab30ab23334a585602ab6312a841194515ee189bfe68289a82405567461",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/handlers.c",
+      "sha256": "bff5c2f9bd091c1caf91c2c4f922baa646e724d1fbe1ce7f4d0d22456d68fa0a",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/handlers.h",
+      "sha256": "5a0f088630683e108fba15408451c5806ea8f805ec89e37de9b4a595b0d9e524",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/main.c",
+      "sha256": "0151f031eeb25e82cef1f359dc87118700667501e89159086a766f2ddd65b19f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/model.c",
+      "sha256": "9f6be9a82104fa3dde87aeee4016e31c3af6c423e8d92eab0da331bf270dd180",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/phone-support-desk/model.h",
+      "sha256": "b31c44f7960ce496f2c3d16d9b2907a45ff6f8a4a2fc4703d3186f83c24382a0",
+      "marking": "in-file"
+    },
+    {
       "path": "demos/render/README.md",
       "sha256": "dfc5982f7c7451721f91c5aae258ed5915ee77081df86e8ac7f76f85cd54e90f",
       "marking": "in-file"
@@ -628,6 +723,66 @@
     {
       "path": "demos/todo-rc/todo.xhtml",
       "sha256": "b1a1d9f1e24f6f438458a391d840b4ef526f63c5702a0d101c9283dfd2f97532",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/trip-planner/README.md",
+      "sha256": "2924144f1ba989c2bebb0bd452cc405b1e3ba58bb9d50685730638543514957f",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/trip-planner/app.css",
+      "sha256": "f1a4dbac7233f4cbc2a063c1d86695d4c110364404ed465224542744bf1916c9",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/trip-planner/app.xhtml",
+      "sha256": "b5fa1c7ddb3f97a0d21ae8a4894f6ef9482329f4d1ea9bf146b6d90937a1f7e9",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/trip-planner/build.sh",
+      "sha256": "7d1cc6f58f39047758ac7f0b1c5e3558a77269e4e169cffc7615673faa5d34c8",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/trip-planner/handlers.c",
+      "sha256": "eb9339a3b53a37b9836e8c2ccdf40551b3326d3183405c01039a9aa31507aaba",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/trip-planner/handlers.h",
+      "sha256": "d42cbcc183a330263b4ea551a85b226a9060bf7212c5d984d042a7c8087eeb44",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/trip-planner/main.c",
+      "sha256": "bcb775285c906bf11d5f683554e85d1c535e42c7c13e6cac18e4bbf84191f284",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/workshop-signup/README.md",
+      "sha256": "55a168b2b7ee23ac5a4eab86a0b6977311859e1ab618f0bbe35dd6b896859082",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/workshop-signup/app.css",
+      "sha256": "40b5d3687a7b2f4f01f22900d6d6a56c87098eda91f65094885a6cd88ce970cc",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/workshop-signup/app.xhtml",
+      "sha256": "c1b69541fd9fc2521c908f86cc0c21bfd3aa40af94016dd777eebd26c0e3738d",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/workshop-signup/build.sh",
+      "sha256": "2966830a52890fa6ad760acf89d29e4ce14778ee6618efb566577d2fb9152cda",
+      "marking": "in-file"
+    },
+    {
+      "path": "demos/workshop-signup/main.c",
+      "sha256": "9fb0fa43887c951a0bba13e65884282d1a3f4a774b6d6f168f99f7ba932ddd11",
       "marking": "in-file"
     },
     {

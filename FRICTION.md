@@ -734,6 +734,71 @@ date field, toolbar and accordion. What it did not carry is below.
     stylesheet that the application installs, and stops there). What an unknown
     name does is not stated; the gallery passes known ones only.
 
+## Found porting five task apps from the manual (jinnc 0.2.16)
+
+Notebook, trip planner, workshop sign-up, home climate and phone support desk.
+Each item was found by an author who had the manual and the headers only.
+
+75. **A state field and a record type may not share a name in C.** `@state
+    book_view` beside `@type book_view` stops `jinnc` ("would both be
+    `app_book_view` in C; rename one"). The message is clear; the template
+    chapter does not warn of it.
+76. **`block-action-sheet` has no controller and its contract is one line.**
+    The manual says the application sets `open` after `more` and clears it after
+    `close` or `invoke`. It does not say that the sheet does not close itself on
+    `invoke`, or that `revision` is only a number echoed back, so a guard
+    against a stale choice is the application's to write.
+77. **A generated record constructor takes every field.** `app_block_action_new`
+    wants all six, although the type gives defaults for four.
+78. **Handler parameter names are only in the generated header.** Two arguments
+    ending in `id` become `id` and `id1`; a bare `j:on-toggle="f"` passes the
+    emit's payload (`int64_t panel_key`), a written argument passes what was
+    written. The manual shows neither rule.
+79. **`focus-target` has no stated semantics.** Set to an id it focuses that
+    element; it stays set, so the application clears it once the element holds
+    focus. Found by trial (see also item 50).
+80. **Reserved class names are not listed.** `class="list"` picked up a Kit
+    panel style; `kit-page` aligns its children to the start, so a header or a
+    grid body shrinks to its content until the page's own rule says
+    `align-items: stretch` (see also item 64).
+81. **Slotted text carries the template's trailing newline.** The text of a
+    `kit-chip` or `kit-segment` button reads `"Indoors\n"` in node JSON, so an
+    exact match fails; `kit-button` text does not.
+82. **More components without an `id`.** `kit-chip`, `kit-segment` and
+    `kit-switch` warn `unused_prop` and drop it; the alert's dismiss button is
+    reachable only by its `aria-label` (see item 58).
+83. **Where a select's highlight starts.** `kit-select` and
+    `kit-optional-select` open with the current (or first) option highlighted,
+    so N arrow presses and Enter choose option N+1. The Keyboard lines do not
+    say so (see also items 60 and 70).
+84. **Raw event names differ from emit names.** A transcript shows `input` and
+    `selection` where the component emits `change`, and an extra `activate` on a
+    tab for Home and End. Both names are documented, the mapping is not.
+85. **A user's edit does not change the `value` attribute of a slider input.**
+    The page state is new, the node JSON is old. Probably intended (the renderer
+    holds the live value); nothing says so. For the same reason the effect of a
+    `jinn_text_value` replacement on a refused range end could not be observed
+    from C, and `jinn_rt.h` has no worked example of one.
+86. **No way to ask where a slider thumb is.** A drag needs the thumb's pixel
+    position; only the input's rect is available. A click on a range end jumps
+    it to the track centre, which may cross the other end.
+87. **`jinn_renderer_feed_key` understates Tab.** The header says Tab and
+    Shift+Tab move focus "only within an open modal dialog"; they move it across
+    the whole document, with wrapping and one stop per group. That
+    `kit-textarea` lets Tab leave the field is not stated either.
+88. **Application-wide keys have no recipe.** A function key arrives through
+    `jinn_renderer_poll_event_json`; `jinn_event_parse` reads it. The manual
+    documents `j:on-key` on elements only.
+89. **Order of focus requests after a dialog closes.** Flush, render, then
+    `jinn_renderer_request_focus` works; the manual does not say that order is
+    safe. `jinn_renderer_pseudo_json`, the only way to ask whether the focus
+    ring shows, is described as a debugging aid.
+90. **A long dialog button label wraps.** At the default dialog width the label
+    breaks onto two lines; the `size` values are in a template comment only
+    (item 59).
+91. **`<b>` is a deferred element.** It compiles with a `deferred_element`
+    warning; a styled `<span>` replaces it.
+
 ## `components.md`, component by component
 
 Where the entry was not enough to use the component (the list for the product
