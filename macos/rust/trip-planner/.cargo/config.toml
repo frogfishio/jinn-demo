@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+
+# The private registry that serves jinn-rs and jinn-sys. Its credentials come
+# from your own Cargo configuration (`gritpack cargo-credential`), not from here.
+[registries.frogfish]
+index = "sparse+https://gritpack-cargo.frogfish.io/cargo/index/"
+
+# jinn-sys links the SDK that `gritpack sync` installed under packages/.
+[env]
+JINN_SDK_DIR = { value = "packages/@frogfish/jinn-sdk", relative = true }
+
+# libjinn.dylib is found through the rpath; a dependency cannot set one for
+# this program. target/debug/<program> is two levels below this folder.
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-Wl,-rpath,@executable_path/../../packages/@frogfish/jinn-sdk/sdk/lib"]

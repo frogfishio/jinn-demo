@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# The jinn C SDK that the jinn-rs crate links, installed by `gritpack sync`
+# under packages/. The crate itself comes from Cargo (see Cargo.toml).
+[dependencies]
+"@frogfish/jinn-sdk" = { version = "=1.0.0-alpha.1", dialect = "native/sdk", target = "aarch64-apple-darwin" }

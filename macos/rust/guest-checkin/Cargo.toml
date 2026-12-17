@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "guest-checkin"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# The only dependency: the safe wrapper over libjinn, from the private
+# frogfish registry (see .cargo/config.toml). Its library is named `jinn`.
+[dependencies]
+jinn-rs = { version = "=1.0.0-alpha.1", registry = "frogfish" }
+
+[features]
+# Link libjinn.a into the program instead of loading libjinn.dylib.
+static = ["jinn-rs/static"]

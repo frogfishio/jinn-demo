@@ -1,0 +1,14 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The hello page: a name field, a Save button and a line that counts the
+     saves. Plain elements wearing the kit's classes (field, btn); the
+     summary is empty here because the program creates its text node. -->
+<main xmlns="jinn:document:1" id="app" class="kit-page">
+  <h1 class="kit-title">Hello from Rust</h1>
+  <div class="field field--text">
+    <label class="field__label" for="name">Name</label>
+    <input id="name" class="field__input" type="text" name="name" placeholder="Who are you?"/>
+  </div>
+  <button id="save" type="button" class="btn btn--primary btn--regular"><span class="btn__label">Save</span></button>
+  <p id="summary" class="kit-muted"></p>
+</main>

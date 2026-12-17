@@ -1,0 +1,5 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* The application's own rules, placed after the kit's stylesheet. */
+#app { height: 300px; }
+.field { display: flex; flex-direction: column; gap: 4px; width: 260px; }

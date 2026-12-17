@@ -1,0 +1,16 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The to-do screen. The list, the count and the status line are empty:
+     the program fills them with nodes it creates, so it knows their ids. -->
+<main xmlns="jinn:document:1" id="app" class="kit-page">
+  <header class="top">
+    <h1 class="kit-title">Today</h1>
+    <span id="count" class="badge badge--accent"></span>
+  </header>
+  <form id="new-task" class="new-task">
+    <input id="title" class="field__input" type="text" name="title" placeholder="What needs doing?"/>
+    <button id="add" type="submit" class="btn btn--primary btn--regular"><span class="btn__label">Add</span></button>
+  </form>
+  <ul id="tasks" class="tasks"></ul>
+  <p id="status" class="kit-caption"></p>
+</main>

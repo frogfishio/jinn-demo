@@ -1,0 +1,30 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* The application's own rules, placed after the kit's stylesheet. */
+.trip { display: flex; flex-direction: column; gap: 20px; padding: 24px 28px; height: 100%; overflow-y: auto; }
+.trip__header h1 { margin: 0; font-size: 26px; font-weight: 700; }
+.trip__header p { margin: 4px 0 0 0; color: var(--kit-fg-muted); }
+.trip h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.trip__toolbar { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 12px; }
+.trip__filters { display: flex; flex-direction: row; gap: 8px; }
+.trip__summary { margin: 0; color: var(--kit-fg-muted); }
+.trip__cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.trip__card-footer { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.trip__packing .trip__summary { margin: 8px 0; }
+.pack { border-bottom: 1px solid var(--kit-separator, #d5dae1); padding: 8px 0; }
+.pack summary { font-weight: 600; }
+.trip ul { margin: 6px 0 0 0; padding-left: 20px; }
+
+/* Phones: one column and the toolbar stacks. */
+@media (max-width: 600px) {
+  .trip { padding: 16px; gap: 16px; }
+  .trip__cards { grid-template-columns: 1fr; }
+  .trip__toolbar { flex-direction: column; align-items: flex-start; }
+}
+
+/* The alert's own layout. With jinnc it comes from the kit-alert component's
+   stylesheet; kit::stylesheet() does not include component stylesheets, so a
+   page of plain elements states it here. */
+.alert { display: flex; flex-direction: row; align-items: flex-start; }
+.alert__content { display: flex; flex-direction: column; flex-grow: 1; min-width: 0; }
+.alert__dismiss { display: block; flex-shrink: 0; }

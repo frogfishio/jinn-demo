@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# Cargo's output: both link modes, under each example.
+target/
