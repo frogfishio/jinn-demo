@@ -1,0 +1,72 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="trip" data-theme="ios" data-scheme="light">
+  @style("app.css")
+  @type activity { id: text, title: text, detail: text, length: text, booked: bool }
+  @state activities: list of activity
+  @state filter: text = "all"
+  @state booked_count: int = 0
+  @state shown_count: int = 0
+  @state weather_shown: bool = true
+  @state open_panel: int = 1
+  @state packed: text = ""
+  {{-- The screen's safe-area insets in CSS px, set by the host: top and bottom
+       pad the shell, left and right pad the content, so the backgrounds run
+       to the screen's edges on a phone on its side. --}}
+  @state inset_top: float = 0.0
+  @state inset_right: float = 0.0
+  @state inset_bottom: float = 0.0
+  @state inset_left: float = 0.0
+  <block-mobile-content-shell id="shell" label="Lakeside weekend" fill_height="{{ true }}"
+      inset_top="{{ inset_top }}" inset_bottom="{{ inset_bottom }}">
+    <div j:slot="header" class="trip__header" style="padding: 0 {{ inset_right }}px 0 {{ inset_left }}px">
+      <h1>Lakeside weekend</h1>
+      <p>Sat 14 – Sun 15 June · 8 people · Lake Orla</p>
+      <div id="filters">
+        <kit-segmented label="Show activities">
+          <kit-segment value="all" selected="{{ filter == 'all' }}" j:on-select="choose_filter">All</kit-segment>
+          <kit-segment value="outdoors" selected="{{ filter == 'outdoors' }}" j:on-select="choose_filter">Outdoors</kit-segment>
+          <kit-segment value="indoors" selected="{{ filter == 'indoors' }}" j:on-select="choose_filter">Indoors</kit-segment>
+        </kit-segmented>
+      </div>
+    </div>
+    <div class="trip__content" style="padding: 0 {{ inset_right }}px 0 {{ inset_left }}px">
+      @if (weather_shown) {
+        <kit-alert tone="warning" title="Rain on Saturday afternoon" dismissible="{{ true }}" dismiss_label="Dismiss the weather warning" j:on-dismiss="dismiss_weather">Book the boat for the morning, or pick something indoors after lunch.</kit-alert>
+      }
+      <section class="trip__activities" aria-label="Activities">
+        <h2>Activities</h2>
+        @for (a of activities) key (a.id) {
+          <kit-card title="{{ a.title }}">
+            <p class="trip__detail">{{ a.detail }}</p>
+            <div class="trip__card-footer">
+              <kit-badge text="{{ a.length }}" tone="neutral"/>
+              @if (a.booked) {<kit-badge text="Booked"/>}
+              <span class="trip__spacer"></span>
+              @if (a.booked) {<kit-button id="{{ 'book-' + a.id }}" variant="plain" j:on-press="toggle_booking(a.id)">Cancel</kit-button>} @else {<kit-button id="{{ 'book-' + a.id }}" variant="primary" j:on-press="toggle_booking(a.id)">Book</kit-button>}
+            </div>
+          </kit-card>
+        }
+      </section>
+      <section class="trip__packing" aria-label="Packing list">
+        <h2>Packing list</h2>
+        <p id="packed-note" class="trip__muted">{{ packed }}</p>
+        <kit-accordion id="packing" label="Packing list">
+          <kit-accordion-panel id="pack-clothes" panel_key="{{ 1 }}" label="Clothes" expanded="{{ open_panel == 1 }}" j:on-toggle="toggle_panel">
+            <ul><li>Rain jacket</li><li>Walking boots</li><li>Swimwear for the lake</li></ul>
+          </kit-accordion-panel>
+          <kit-accordion-panel id="pack-food" panel_key="{{ 2 }}" label="Food and kitchen" expanded="{{ open_panel == 2 }}" j:on-toggle="toggle_panel">
+            <ul><li>Breakfast for Sunday</li><li>Coffee and a camping stove</li><li>Snacks for the hike</li></ul>
+          </kit-accordion-panel>
+          <kit-accordion-panel id="pack-shared" panel_key="{{ 3 }}" label="Shared gear" expanded="{{ open_panel == 3 }}" j:on-toggle="toggle_panel">
+            <ul><li>First aid kit</li><li>Board games for a rainy afternoon</li><li>Two kayak dry bags</li></ul>
+          </kit-accordion-panel>
+        </kit-accordion>
+      </section>
+    </div>
+    <div j:slot="footer" class="trip__footer" style="padding: 0 {{ inset_right }}px 0 {{ inset_left }}px">
+      <p id="booked-summary" class="trip__summary" role="status">{{ booked_count }} booked · {{ shown_count }} shown</p>
+      <kit-button id="clear" variant="secondary" disabled="{{ booked_count == 0 }}" j:on-press="clear_bookings">Clear bookings</kit-button>
+    </div>
+  </block-mobile-content-shell>
+</main>

@@ -1,0 +1,11 @@
+[package]
+name = "jinn-demo-ios-trip-planner"
+version = "0.1.0"
+dialect = "c/c99"
+description = "jinn demo: trip-planner for iPhone, a touch-first task screen in the iOS Simulator"
+license = "MIT"
+files = []
+
+[dependencies]
+"@frogfish/jinn-sdk" = { version = "=1.0.0-alpha.1", dialect = "native/sdk", target = "aarch64-apple-darwin" }
+"@frogfish/jinn-sdk-ios-sim" = { version = "=1.0.0-alpha.1", dialect = "native/sdk", target = "aarch64-apple-ios-sim" }

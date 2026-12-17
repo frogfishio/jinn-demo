@@ -1,0 +1,83 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build run`: install the locked jinn SDKs, build the app for the
+;; iOS Simulator, install it in the booted simulator and launch it.
+;; Xcode's tools come from the caller's DEVELOPER_DIR (or xcode-select).
+
+module TripPlannerIos::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDKs come only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDKs" program: "gritpack"
+    args: #( "sync", "--frozen", "--profile", "frogfish" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ) after: #( "Install the locked jinn SDKs" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to C with the host SDK's jinnc; the C and Objective-C compiled for the
+;; simulator; linked with the simulator SDK's libjinn.a into the app bundle,
+;; with its Info.plist and fonts. A failed step skips what depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to C" program: "packages/@frogfish/jinn-sdk/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
+             "--components", "packages/@frogfish/jinn-sdk/sdk/share/jinn/components" ).
+  objDir := run named: "mkdir: build/obj" program: "mkdir" args: #( "-p", "build/obj" ).
+  appDir := run named: "mkdir: build/TripPlanner.app/fonts" program: "mkdir"
+    args: #( "-p", "build/TripPlanner.app/fonts" ).
+  appC := run named: "cc: app.c" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang", "-target", "arm64-apple-ios15.0-simulator",
+             "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/@frogfish/jinn-sdk-ios-sim/sdk/include", "-I", "build/gen",
+             "-c", "build/gen/app.c", "-o", "build/obj/app.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: build/obj" ).
+  tripC := run named: "cc: trip.c" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang", "-target", "arm64-apple-ios15.0-simulator",
+             "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/@frogfish/jinn-sdk-ios-sim/sdk/include", "-I", "build/gen",
+             "-c", "trip.c", "-o", "build/obj/trip.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: build/obj" ).
+  screenC := run named: "cc: screen.c" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang", "-target", "arm64-apple-ios15.0-simulator",
+             "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/@frogfish/jinn-sdk-ios-sim/sdk/include", "-I", "build/gen",
+             "-c", "screen.c", "-o", "build/obj/screen.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: build/obj" ).
+  mainM := run named: "cc: main.m" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang", "-target", "arm64-apple-ios15.0-simulator",
+             "-fobjc-arc", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-I", "packages/@frogfish/jinn-sdk-ios-sim/sdk/include",
+             "-c", "main.m", "-o", "build/obj/main.o" )
+    after: #( "mkdir: build/obj" ).
+  linked := run named: "ld: build/TripPlanner.app/TripPlanner" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang", "-target", "arm64-apple-ios15.0-simulator",
+             "build/obj/main.o", "build/obj/screen.o", "build/obj/trip.o", "build/obj/app.o",
+             "packages/@frogfish/jinn-sdk-ios-sim/sdk/lib/libjinn.a",
+             "-framework", "UIKit", "-framework", "QuartzCore", "-framework", "CoreGraphics",
+             "-framework", "Foundation",
+             "-o", "build/TripPlanner.app/TripPlanner" )
+    after: #( "cc: app.c", "cc: trip.c", "cc: screen.c", "cc: main.m",
+              "mkdir: build/TripPlanner.app/fonts" ).
+  plist := run named: "Info.plist into the bundle" program: "plutil"
+    args: #( "-convert", "binary1", "-o", "build/TripPlanner.app/Info.plist", "Info.plist" )
+    after: #( "mkdir: build/TripPlanner.app/fonts" ).
+  fonts := run named: "Fonts into the bundle" program: "cp"
+    args: #( "packages/@frogfish/jinn-sdk-ios-sim/sdk/share/jinn/fonts/NotoSans-Regular.ttf",
+             "packages/@frogfish/jinn-sdk-ios-sim/sdk/share/jinn/fonts/NotoSans-Bold.ttf",
+             "packages/@frogfish/jinn-sdk-ios-sim/sdk/share/jinn/fonts/OFL.txt",
+             "build/TripPlanner.app/fonts/" )
+    after: #( "mkdir: build/TripPlanner.app/fonts" ).
+  ret "See jinnc, compile, link and bundle verdicts".
+].
+
+;; Install the built app in the booted simulator and launch it.
+export run -> Text [
+  installed := run named: "simctl: install TripPlanner.app" program: "xcrun"
+    args: #( "simctl", "install", "booted", "build/TripPlanner.app" ).
+  launched := run named: "simctl: launch" program: "xcrun"
+    args: #( "simctl", "launch", "booted", "io.frogfish.jinn-demo.trip-planner" )
+    after: #( "simctl: install TripPlanner.app" ).
+  ret "See install and launch verdicts".
+].

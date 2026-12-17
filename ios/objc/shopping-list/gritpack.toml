@@ -1,0 +1,11 @@
+[package]
+name = "jinn-demo-ios-shopping-list"
+version = "0.1.0"
+dialect = "c/c99"
+description = "jinn demo: shopping-list for iPhone: typing with the software keyboard, a long list, light and dark"
+license = "MIT"
+files = []
+
+[dependencies]
+"@frogfish/jinn-sdk" = { version = "=1.0.0-alpha.1", dialect = "native/sdk", target = "aarch64-apple-darwin" }
+"@frogfish/jinn-sdk-ios-sim" = { version = "=1.0.0-alpha.1", dialect = "native/sdk", target = "aarch64-apple-ios-sim" }

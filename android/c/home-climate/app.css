@@ -1,0 +1,25 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* One column for a phone; the whole page scrolls under the finger. */
+.climate { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 16px 32px 16px; height: 100%; overflow-y: auto; font-size: 16px; }
+.climate h1 { margin: 0; font-size: 28px; font-weight: 700; }
+.climate h2 { margin: 0; font-size: 22px; font-weight: 600; }
+.climate h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.climate p { margin: 0; }
+.climate__header { display: flex; flex-direction: column; gap: 4px; }
+.climate__muted { color: var(--kit-fg-muted); }
+.climate__card { display: flex; flex-direction: column; gap: 16px; padding: 16px; border-radius: 16px; border: 1px solid var(--kit-card-border); background: var(--kit-card-bg); }
+.climate__estimate { gap: 4px; background: rgba(0, 120, 220, 0.09); border-color: rgba(0, 120, 220, 0.18); }
+.climate__estimate-label { font-size: 14px; color: var(--kit-fg-muted); }
+.climate__estimate-value { font-size: 30px; font-weight: 700; }
+.climate__switch { display: flex; flex-direction: row; }
+.climate__estimate .climate__switch { margin-top: 10px; }
+.climate__room-head { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.climate__room-head p { margin-top: 2px; }
+.climate__overview { display: flex; flex-direction: column; gap: 10px; }
+.climate__rooms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.climate__room { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--kit-card-border); background: var(--kit-card-bg); }
+.climate__room--off { opacity: 0.6; }
+.climate__room-name { font-weight: 600; }
+.climate__room-target { font-weight: 600; font-size: 18px; text-align: right; }
+.climate__room-status { text-align: right; }

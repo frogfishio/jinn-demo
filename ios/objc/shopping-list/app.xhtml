@@ -1,0 +1,38 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="shop" data-theme="ios" data-scheme="light">
+  @style("app.css")
+  @type item { iid: int, name: text, note: text, done: bool = false }
+  @state items: list of item
+  @state draft: text = ""
+  @state left_count: int = 0
+  @state done_count: int = 0
+  {{-- The screen's safe-area insets in CSS px, set by the host. The bottom
+       one grows to the keyboard's height while the keyboard is up. --}}
+  @state inset_top: float = 0.0
+  @state inset_right: float = 0.0
+  @state inset_bottom: float = 0.0
+  @state inset_left: float = 0.0
+  <block-mobile-content-shell id="shell" label="Cabin shopping" fill_height="{{ true }}"
+      inset_top="{{ inset_top }}" inset_bottom="{{ inset_bottom }}">
+    <div j:slot="header" class="shop__header" style="padding: 0 {{ inset_right }}px 0 {{ inset_left }}px">
+      <h1>Cabin shopping</h1>
+      <p id="summary">@if (left_count == 0) {Everything is in the basket.} @else {{{ left_count }} to buy · {{ done_count }} in the basket}</p>
+      <form class="shop__add" j:on-submit="submitted">
+        <kit-text-field id="new-item" label="Add to the list" placeholder="What do we need?" value="{{ draft }}"/>
+        <kit-button id="add" variant="primary" disabled="{{ draft == '' }}" j:on-press="add">Add</kit-button>
+      </form>
+    </div>
+    <ul class="shop__list" aria-label="Shopping list" style="padding: 0 {{ inset_right }}px 0 {{ inset_left }}px">
+      @for (i of items) key (i.iid) {
+        <li class="shop__row" j:class-shop__row--done="i.done">
+          <kit-checkbox id="{{ 'item-' + i.iid }}" checked="{{ i.done }}" label="{{ i.name }}" j:on-change="toggled(i.iid)"/>
+          <span class="shop__note">{{ i.note }}</span>
+        </li>
+      }
+    </ul>
+    <div j:slot="footer" class="shop__footer" style="padding: 0 {{ inset_right }}px 0 {{ inset_left }}px">
+      <kit-button id="clear" variant="secondary" disabled="{{ done_count == 0 }}" j:on-press="clear_done">Remove ticked items</kit-button>
+    </div>
+  </block-mobile-content-shell>
+</main>
