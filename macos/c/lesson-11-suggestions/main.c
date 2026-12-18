@@ -48,9 +48,9 @@ static void project(app *c, Fruit *f) {
   if (strcmp(app_draft(c), f->s.query) != 0) app_set_draft(c, f->s.query);
   app_set_showing(c, f->s.open);
   app_set_active(c, f->s.active ? f->s.active : "");
-  active_id = jinn_kit_suggestions_active_id(&f->s, "fruit"); /* malloc-owned, may be NULL */
+  active_id = jinn_kit_suggestions_active_id(&f->s, "fruit"); /* library-owned, may be NULL; release with jinn_str_free */
   app_set_active_id(c, active_id ? active_id : "");
-  free(active_id);
+  jinn_str_free(active_id);
   app_rows_clear(c);
   for (i = 0; i < N_CHOICES; i++) {
     char *id;
@@ -61,7 +61,7 @@ static void project(app *c, Fruit *f) {
     row = app_kit_suggestion_new(CHOICES[i].key, CHOICES[i].value, CHOICES[i].label, id);
     row.disabled = CHOICES[i].disabled;
     if (!app_rows_push(c, &row)) abort();
-    free(id);
+    jinn_str_free(id);
     rows++;
   }
   app_set_empty(c, rows == 0);
@@ -348,7 +348,7 @@ static void click_choice(Lesson *L, const char *key) {
   char *id = jinn_kit_suggestion_id("fruit", key);
   if (id == NULL) die("suggestion_id");
   click(L, id);
-  free(id);
+  jinn_str_free(id);
 }
 
 int main(int argc, char **argv) {
@@ -379,7 +379,7 @@ int main(int argc, char **argv) {
   {
     char *want = jinn_kit_suggestion_id("fruit", "apple");
     expect(&L, want != NULL && strcmp(app_active_id(L.page), want) == 0, "active_id is the row's element id");
-    free(want);
+    jinn_str_free(want);
   }
   expect(&L, strcmp(app_selected(L.page), "Nothing chosen yet") == 0, "exploring accepted nothing");
   snapshot(&L, "active");
@@ -459,7 +459,7 @@ int main(int argc, char **argv) {
 
     id = jinn_kit_suggestion_id("fruit", "plum");
     expect(&L, id != NULL && strncmp(id, "fruit-", 6) == 0 && strchr(id, ' ') == NULL, "an element id from a field id and a key");
-    free(id);
+    jinn_str_free(id);
   }
 
   {

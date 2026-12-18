@@ -336,7 +336,7 @@ static void project_fruit(app *c, Gallery *g) {
   app_set_fruit_active(c, g->fruit.active ? g->fruit.active : "");
   active_id = jinn_kit_suggestions_active_id(&g->fruit, "fruit");
   app_set_fruit_active_id(c, active_id ? active_id : "");
-  free(active_id);
+  jinn_str_free(active_id);
   app_fruit_rows_clear(c);
   for (i = 0; i < N_FRUIT; i++) {
     char *id;
@@ -347,7 +347,7 @@ static void project_fruit(app *c, Gallery *g) {
     row = app_kit_suggestion_new(FRUIT[i].key, FRUIT[i].value, FRUIT[i].label, id);
     row.disabled = FRUIT[i].disabled;
     if (!app_fruit_rows_push(c, &row)) oom();
-    free(id);
+    jinn_str_free(id);
     rows++;
   }
   app_set_fruit_empty(c, rows == 0);
@@ -361,7 +361,7 @@ static void project_tea(app *c, Gallery *g) {
   app_set_tea_active(c, g->tea.active ? g->tea.active : "");
   active_id = jinn_kit_suggestions_active_id(&g->tea, "tea");
   app_set_tea_active_id(c, active_id ? active_id : "");
-  free(active_id);
+  jinn_str_free(active_id);
   app_tea_rows_clear(c);
   for (i = 0; i < N_TEA; i++) {
     char *id;
@@ -371,7 +371,7 @@ static void project_tea(app *c, Gallery *g) {
     if (id == NULL) oom();
     row = app_kit_suggestion_new(TEA[i].key, TEA[i].value, TEA[i].label, id);
     if (!app_tea_rows_push(c, &row)) oom();
-    free(id);
+    jinn_str_free(id);
     rows++;
   }
   app_set_tea_empty(c, rows == 0);
@@ -1084,21 +1084,21 @@ static int row_exists(Session *L, const char *prefix, const char *key) {
   int found;
   if (id == NULL) oom();
   found = exists(L, id);
-  free(id);
+  jinn_str_free(id);
   return found;
 }
 static void click_row(Session *L, const char *prefix, const char *key) {
   char *id = jinn_kit_suggestion_id(prefix, key);
   if (id == NULL) oom();
   click(L, id);
-  free(id);
+  jinn_str_free(id);
 }
 static int row_disabled(Session *L, const char *prefix, const char *key) {
   char *id = jinn_kit_suggestion_id(prefix, key);
   int on;
   if (id == NULL) oom();
   on = has_attr(L, id, "disabled");
-  free(id);
+  jinn_str_free(id);
   return on;
 }
 
