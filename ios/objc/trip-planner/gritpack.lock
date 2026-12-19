@@ -6,22 +6,22 @@ roots = [
 
 [[packages]]
 name = "@frogfish/jinn-sdk"
-version = "1.0.0-alpha.2"
+version = "1.0.0-alpha.3"
 dialect = "native/sdk"
 target = "aarch64-apple-darwin"
-storage_id = "01MA3H007TE39SWX5CTZA632C3"
-capsule_sha256 = "a49380a6251e41b12dac041b3b16ff66b10a5cd8dfb61778fe21b7ca517872b7"
+storage_id = "01MA67K3FMF0R89E9MBSQQQ3WY"
+capsule_sha256 = "0f607275bb7f6d5092d0704b0bc939de0c7e6f2df9c15c6f660938b70ee4425f"
 source = "registry"
 source_server = "https://gritpack.frogfish.io:443"
 dependencies = []
 
 [[packages]]
 name = "@frogfish/jinn-sdk-ios-sim"
-version = "1.0.0-alpha.2"
+version = "1.0.0-alpha.3"
 dialect = "native/sdk"
 target = "aarch64-apple-ios-sim"
-storage_id = "01MA3H0PJSFZHAPEMD8M4XWR3Y"
-capsule_sha256 = "2841dc7a435a7e00a99936d08e576695516ac7d396de76212123717a945d7475"
+storage_id = "01MA67MBEZENH8WC7T5F9PAD5D"
+capsule_sha256 = "3fb947acf0f92f05599cfb8c4c35307e8d6ce7a4bcc0ecd9eb66e0357e010e5d"
 source = "registry"
 source_server = "https://gritpack.frogfish.io:443"
 dependencies = []
