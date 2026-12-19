@@ -43,7 +43,7 @@ The steps every Rust program on jinn takes:
 | `app.css` | The program's own rules, placed after the kit's. |
 | `src/main.rs` | The state, the event handling and the session with its checks. |
 | `src/screen.rs` | The headless harness: fonts, kit, theme, rendering, clicks, PPM frames, checks. |
-| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.0-alpha.1`, locked. |
+| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.0-alpha.3`, locked. |
 | `.cargo/config.toml` | The `frogfish` registry, `JINN_SDK_DIR` and the rpath to `libjinn.dylib`. |
 | `gritpack.toml`, `gritpack.lock` | The exact jinn SDK the crate links. |
 | `bosun.capt` | `sync`: installs the SDK, fetches the crates; `build`: clippy, both link modes, frame comparison. |
@@ -55,9 +55,9 @@ bosun sync build
 ```
 
 `sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`
-1.0.0-alpha.1 for `aarch64-apple-darwin`, from the private Gritpack hub,
+1.0.0-alpha.3 for `aarch64-apple-darwin`, from the private Gritpack hub,
 profile `frogfish`) into `packages/`, verifies it, and fetches the crates
-`Cargo.lock` pins (`jinn-rs` and `jinn-sys` 1.0.0-alpha.1) from the private
+`Cargo.lock` pins (`jinn-rs` and `jinn-sys` 1.0.0-alpha.3) from the private
 Cargo registry `frogfish`. Your own Cargo configuration must already hold the
 credentials for that registry; nothing in this folder does. Nothing after
 `sync` uses the network (`--offline`).
@@ -78,7 +78,7 @@ to the link; the dynamic program finds `libjinn.dylib` from `target/debug/`.
 ## Expected output
 
 ```
-jinn SDK 1.0.0-preview.1 for aarch64-apple-darwin (build 6517d88a292e), library 0.2.16
+jinn SDK 1.0.0-preview.1 for aarch64-apple-darwin (build 2fd7aa80b4ea), library 0.2.19
 theme: cupertino / light
 name: "Ada"
 frame: 400x300 -> hello.ppm
@@ -94,7 +94,7 @@ printed as `FAIL: <what>: expected ..., found ...` and the exit status is 1.
 
 ## Things to know
 
-- The SDK package is `1.0.0-alpha.1`, but the library reports its public
+- The SDK package is `1.0.0-alpha.3`, but the library reports its public
   version as `1.0.0-preview.1`; that is the name the SDK build carries.
 - Input never changes the document. The field's text lives in the renderer;
   the program learns it from `input` events, which carry the whole value.

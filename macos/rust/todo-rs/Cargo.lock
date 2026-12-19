@@ -4,18 +4,18 @@ version = 4
 
 [[package]]
 name = "jinn-rs"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.3"
 source = "sparse+https://gritpack-cargo.frogfish.io/cargo/index/"
-checksum = "b66c9e30aa8aaa5c1f1336a04f8c6e9a8bd43d8c90ce1ba50093b293a71f840d"
+checksum = "bb9f3dd80c40bf87cb052cea352dcbd3f68c89b5f99ad8f42a360004f98fa2f7"
 dependencies = [
  "jinn-sys",
 ]
 
 [[package]]
 name = "jinn-sys"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.3"
 source = "sparse+https://gritpack-cargo.frogfish.io/cargo/index/"
-checksum = "2303ea82eb682bc5e23bf540c6b70afb06ca4901c4b136ffb28ac698a68c3911"
+checksum = "ec552d9bd5dcb7d321571a444c067faab958c99070124e0c4ce997a7909ca266"
 
 [[package]]
 name = "todo-rs"

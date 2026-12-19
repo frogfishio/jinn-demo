@@ -43,7 +43,7 @@ after each step. There is no window.
 | `src/desk.rs` | The screen's state and nodes, event handling and the patches that show problems, confirmations and resets. |
 | `src/main.rs` | The scripted session and its checks. |
 | `src/screen.rs` | The headless harness: fonts, kit, theme, rendering, input, PPM frames, checks. |
-| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.0-alpha.1`, locked. |
+| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.0-alpha.3`, locked. |
 | `.cargo/config.toml` | The `frogfish` registry, `JINN_SDK_DIR` and the rpath to `libjinn.dylib`. |
 | `gritpack.toml`, `gritpack.lock` | The exact jinn SDK the crate links. |
 | `bosun.capt` | `sync`: installs the SDK, fetches the crates; `build`: clippy, both link modes, frame comparison. |
@@ -84,7 +84,7 @@ clippy with warnings denied, builds and runs the program against
 ## Expected output
 
 ```
-jinn SDK 1.0.0-preview.1 (build 6517d88a292e)
+jinn SDK 1.0.0-preview.1 (build 2fd7aa80b4ea)
 frame: 640x900 -> 01-empty.ppm
 > Check in with an empty form
 frame: 640x900 -> 02-problems.ppm

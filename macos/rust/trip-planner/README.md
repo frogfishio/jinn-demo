@@ -46,7 +46,7 @@ sizes and checks the result. There is no window.
 | `src/view.rs` | Events into the plan; the keyed cards and every other patch. |
 | `src/main.rs` | The scripted session and its checks. |
 | `src/screen.rs` | The headless harness, with resize and scroll-into-view. |
-| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.0-alpha.1`, locked. |
+| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.0-alpha.3`, locked. |
 | `.cargo/config.toml` | The `frogfish` registry, `JINN_SDK_DIR` and the rpath to `libjinn.dylib`. |
 | `gritpack.toml`, `gritpack.lock` | The exact jinn SDK the crate links. |
 | `bosun.capt` | `sync`: installs the SDK, fetches the crates; `build`: clippy, both link modes, frame comparison. |
@@ -88,7 +88,7 @@ clippy with warnings denied, builds and runs the program against
 ## Expected output
 
 ```
-jinn SDK 1.0.0-preview.1 (build 6517d88a292e)
+jinn SDK 1.0.0-preview.1 (build 2fd7aa80b4ea)
 opened: 6 activities, 1100x900
 frame: 1100x900 -> 01-plan.ppm
 > booked boat and pottery

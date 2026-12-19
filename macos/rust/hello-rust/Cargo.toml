@@ -10,7 +10,7 @@ publish = false
 # The only dependency: the safe wrapper over libjinn, from the private
 # frogfish registry (see .cargo/config.toml). Its library is named `jinn`.
 [dependencies]
-jinn-rs = { version = "=1.0.0-alpha.1", registry = "frogfish" }
+jinn-rs = { version = "=1.0.0-alpha.3", registry = "frogfish" }
 
 [features]
 # Link libjinn.a into the program instead of loading libjinn.dylib.

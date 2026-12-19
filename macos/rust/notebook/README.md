@@ -41,7 +41,7 @@ the notes and the document after each step. There is no window.
 | `src/notebook.rs` | The notes, the list's nodes, and the event handling that patches the page. |
 | `src/main.rs` | The scripted session and its checks. |
 | `src/screen.rs` | The headless harness, with key presses that hold modifiers. |
-| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.0-alpha.1`, locked. |
+| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.0-alpha.3`, locked. |
 | `.cargo/config.toml` | The `frogfish` registry, `JINN_SDK_DIR` and the rpath to `libjinn.dylib`. |
 | `gritpack.toml`, `gritpack.lock` | The exact jinn SDK the crate links. |
 | `bosun.capt` | `sync`: installs the SDK, fetches the crates; `build`: clippy, both link modes, frame comparison. |
@@ -80,7 +80,7 @@ clippy with warnings denied, builds and runs the program against
 ## Expected output
 
 ```
-jinn SDK 1.0.0-preview.1 (build 6517d88a292e)
+jinn SDK 1.0.0-preview.1 (build 2fd7aa80b4ea)
 frame: 900x560 -> 01-open.ppm
 > ArrowDown x3, End: ["Compost rota", "Spring planting", "Seed swap", "Spring planting"]
 frame: 900x560 -> 02-keyboard.ppm
