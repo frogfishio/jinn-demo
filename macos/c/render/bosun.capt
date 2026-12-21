@@ -19,61 +19,61 @@ export sync -> Text [
 ;; against each link mode and run over the samples; a failed step skips
 ;; everything that depends on it.
 export build -> Text [
-  page := run named: "jinnc: samples/page.xhtml to a flat document" program: "packages/@frogfish/jinn-sdk/bin/jinnc"
+  page := run named: "jinnc: samples/page.xhtml to a flat document" program: "packages/jinn-sdk/bin/jinnc"
     args: #( "build", "samples/page.xhtml", "--out", "build/static",
-             "--components", "packages/@frogfish/jinn-sdk/sdk/share/jinn/components" ).
+             "--components", "packages/jinn-sdk/sdk/share/jinn/components" ).
   mkDynamic := run named: "mkdir: build/out-dynamic" program: "mkdir"
     args: #( "-p", "build/out-dynamic" ).
   mkStatic := run named: "mkdir: build/out-static" program: "mkdir"
     args: #( "-p", "build/out-static" ).
   dynamic := run named: "cc: dynamic libjinn" program: "cc"
     args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-             "-I", "packages/@frogfish/jinn-sdk/sdk/include", "render.c",
-             "-L", "packages/@frogfish/jinn-sdk/sdk/lib", "-ljinn",
-             "-Wl,-rpath,@executable_path/../packages/@frogfish/jinn-sdk/sdk/lib",
+             "-I", "packages/jinn-sdk/sdk/include", "render.c",
+             "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
+             "-Wl,-rpath,@executable_path/../packages/jinn-sdk/sdk/lib",
              "-o", "build/render-dynamic" ).
   (page passed) ifTrue: [
     (dynamic passed) ifTrue: [
       dynamicHello := run named: "render (dynamic): hello.xhtml" program: "build/render-dynamic"
-        args: #( "samples/hello.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--out", "build/out-dynamic/hello.ppm" ).
+        args: #( "samples/hello.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--out", "build/out-dynamic/hello.ppm" ).
       dynamicScaled := run named: "render (dynamic): hello.xhtml at 240x200, scale 2" program: "build/render-dynamic"
-        args: #( "samples/hello.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "240", "--height", "200",
+        args: #( "samples/hello.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "240", "--height", "200",
                  "--scale", "2", "--out", "build/out-dynamic/hello2x.ppm" ).
       dynamicWrong := run named: "render (dynamic): wrong-style.xhtml renders with diagnostics" program: "build/render-dynamic"
-        args: #( "samples/wrong-style.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "320", "--height", "160",
+        args: #( "samples/wrong-style.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "320", "--height", "160",
                  "--out", "build/out-dynamic/wrong.ppm" ).
       dynamicLight := run named: "render (dynamic): compiled page, cupertino light, Kit" program: "build/render-dynamic"
-        args: #( "build/static/page.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+        args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
                  "--kit", "--theme", "cupertino", "--scheme", "light", "--out", "build/out-dynamic/page-light.ppm" ).
       dynamicDark := run named: "render (dynamic): compiled page, cupertino dark" program: "build/render-dynamic"
-        args: #( "build/static/page.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+        args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
                  "--theme", "cupertino", "--scheme", "dark", "--out", "build/out-dynamic/page-dark.ppm" ).
       dynamicNoKit := run named: "render (dynamic): compiled page, no Kit" program: "build/render-dynamic"
-        args: #( "build/static/page.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+        args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
                  "--out", "build/out-dynamic/page-nokit.ppm" ).
       static := run named: "cc: static libjinn.a" program: "cc"
         args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-                 "-I", "packages/@frogfish/jinn-sdk/sdk/include", "render.c",
-                 "packages/@frogfish/jinn-sdk/sdk/lib/libjinn.a",
+                 "-I", "packages/jinn-sdk/sdk/include", "render.c",
+                 "packages/jinn-sdk/sdk/lib/libjinn.a",
                  "-framework", "CoreFoundation", "-liconv", "-lm",
                  "-o", "build/render-static" ).
       (static passed) ifTrue: [
         staticHello := run named: "render (static): hello.xhtml" program: "build/render-static"
-          args: #( "samples/hello.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--out", "build/out-static/hello.ppm" ).
+          args: #( "samples/hello.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--out", "build/out-static/hello.ppm" ).
         staticScaled := run named: "render (static): hello.xhtml at 240x200, scale 2" program: "build/render-static"
-          args: #( "samples/hello.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "240", "--height", "200",
+          args: #( "samples/hello.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "240", "--height", "200",
                    "--scale", "2", "--out", "build/out-static/hello2x.ppm" ).
         staticWrong := run named: "render (static): wrong-style.xhtml renders with diagnostics" program: "build/render-static"
-          args: #( "samples/wrong-style.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "320", "--height", "160",
+          args: #( "samples/wrong-style.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "320", "--height", "160",
                    "--out", "build/out-static/wrong.ppm" ).
         staticLight := run named: "render (static): compiled page, cupertino light, Kit" program: "build/render-static"
-          args: #( "build/static/page.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+          args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
                    "--kit", "--theme", "cupertino", "--scheme", "light", "--out", "build/out-static/page-light.ppm" ).
         staticDark := run named: "render (static): compiled page, cupertino dark" program: "build/render-static"
-          args: #( "build/static/page.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+          args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
                    "--theme", "cupertino", "--scheme", "dark", "--out", "build/out-static/page-dark.ppm" ).
         staticNoKit := run named: "render (static): compiled page, no Kit" program: "build/render-static"
-          args: #( "build/static/page.xhtml", "--fonts", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+          args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
                    "--out", "build/out-static/page-nokit.ppm" ).
         ((dynamicHello passed) and: (staticHello passed)) ifTrue: [
           same_hello := run named: "Dynamic and static hello.ppm identical" program: "cmp"

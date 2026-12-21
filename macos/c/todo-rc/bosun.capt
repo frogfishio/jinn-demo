@@ -19,30 +19,30 @@ export sync -> Text [
 ;; built and run; the program checks itself. A failed step skips everything
 ;; that depends on it.
 export build -> Text [
-  page := run named: "jinnc: todo.xhtml to C" program: "packages/@frogfish/jinn-sdk/bin/jinnc"
+  page := run named: "jinnc: todo.xhtml to C" program: "packages/jinn-sdk/bin/jinnc"
     args: #( "build", "todo.xhtml", "--target", "c", "--out", "build/gen",
-             "--components", "packages/@frogfish/jinn-sdk/sdk/share/jinn/components" ).
+             "--components", "packages/jinn-sdk/sdk/share/jinn/components" ).
   (page passed) ifTrue: [
     dynamic := run named: "cc: dynamic libjinn" program: "cc"
       args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen",
+               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
                "main.c", "build/gen/todo.c", "build/gen/todo_row.c",
-               "-L", "packages/@frogfish/jinn-sdk/sdk/lib", "-ljinn",
-               "-Wl,-rpath,@executable_path/../packages/@frogfish/jinn-sdk/sdk/lib",
+               "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
+               "-Wl,-rpath,@executable_path/../packages/jinn-sdk/sdk/lib",
                "-o", "build/todo-rc-dynamic" ).
     static := run named: "cc: static libjinn.a" program: "cc"
       args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen",
+               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
                "main.c", "build/gen/todo.c", "build/gen/todo_row.c",
-               "packages/@frogfish/jinn-sdk/sdk/lib/libjinn.a",
+               "packages/jinn-sdk/sdk/lib/libjinn.a",
                "-framework", "CoreFoundation", "-liconv", "-lm",
                "-o", "build/todo-rc-static" ).
     (dynamic passed) ifTrue: [
       ranDynamic := run named: "todo-rc (dynamic)" program: "build/todo-rc-dynamic"
-        args: #( "build/out-dynamic", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf" ).
+        args: #( "build/out-dynamic", "packages/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf" ).
       (static passed) ifTrue: [
         ranStatic := run named: "todo-rc (static)" program: "build/todo-rc-static"
-          args: #( "build/out-static", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf" ).
+          args: #( "build/out-static", "packages/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf" ).
         ((ranDynamic passed) and: (ranStatic passed)) ifTrue: [
           log := run named: "Patch logs identical" program: "cmp"
             args: #( "build/out-dynamic/patches.jsonl", "build/out-static/patches.jsonl" ).

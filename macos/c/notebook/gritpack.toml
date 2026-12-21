@@ -7,4 +7,4 @@ license = "MIT"
 files = []
 
 [dependencies]
-"@frogfish/jinn-sdk" = { version = "=1.0.0-alpha.3", dialect = "native/sdk", target = "aarch64-apple-darwin" }
+"jinn-sdk" = { version = "=1.0.0", dialect = "native/sdk", target = "aarch64-apple-darwin" }

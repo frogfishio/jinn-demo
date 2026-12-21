@@ -21,23 +21,23 @@ export build -> Text [
   dir := run named: "mkdir: build" program: "mkdir" args: #( "-p", "build" ).
   dynamic := run named: "cc: dynamic libjinn" program: "cc"
     args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-             "-I", "packages/@frogfish/jinn-sdk/sdk/include", "main.c",
-             "-L", "packages/@frogfish/jinn-sdk/sdk/lib", "-ljinn",
-             "-Wl,-rpath,@executable_path/../packages/@frogfish/jinn-sdk/sdk/lib",
+             "-I", "packages/jinn-sdk/sdk/include", "main.c",
+             "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
+             "-Wl,-rpath,@executable_path/../packages/jinn-sdk/sdk/lib",
              "-o", "build/todo-c-dynamic" ).
   static := run named: "cc: static libjinn.a" program: "cc"
     args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-             "-I", "packages/@frogfish/jinn-sdk/sdk/include", "main.c",
-             "packages/@frogfish/jinn-sdk/sdk/lib/libjinn.a",
+             "-I", "packages/jinn-sdk/sdk/include", "main.c",
+             "packages/jinn-sdk/sdk/lib/libjinn.a",
              "-framework", "CoreFoundation", "-liconv", "-lm",
              "-o", "build/todo-c-static" ).
   (dynamic passed) ifTrue: [
     ranDynamic := run named: "todo-c (dynamic)" program: "build/todo-c-dynamic"
-      args: #( "todo.xhtml", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf",
+      args: #( "todo.xhtml", "packages/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf",
                "build/out-dynamic" ).
     (static passed) ifTrue: [
       ranStatic := run named: "todo-c (static)" program: "build/todo-c-static"
-        args: #( "todo.xhtml", "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf",
+        args: #( "todo.xhtml", "packages/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf",
                  "build/out-static" ).
       ((ranDynamic passed) and: (ranStatic passed)) ifTrue: [
         f0 := run named: "Frame step-0 identical" program: "cmp"

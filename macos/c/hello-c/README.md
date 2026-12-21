@@ -9,7 +9,7 @@ program (`main.c`).
 
 It shows the steps every component-based C program takes:
 
-- `jinnc build app.xhtml --target c --components packages/@frogfish/jinn-sdk/sdk/share/jinn/components`
+- `jinnc build app.xhtml --target c --components packages/jinn-sdk/sdk/share/jinn/components`
   turns the page and the Core components it uses (`kit-text-field`,
   `kit-button`) into `app.h` / `app.c`, read in place from the SDK;
 - the program defines the handler the page declares (`app_on_save`);
@@ -35,7 +35,7 @@ twice, renders each state offscreen and writes the final frame.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk`,
 from the private Gritpack hub, profile `frogfish`) into `packages/` and
 verifies it; there is no fallback to any other SDK. `build` compiles the page
 with that SDK's `jinnc`, links `main.c` against its `libjinn.dylib` and

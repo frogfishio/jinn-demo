@@ -31,7 +31,7 @@ components, so it needs nothing from the SDK at compile time but `jinnc`.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk`,
 from the private Gritpack hub, profile `frogfish`) into `packages/` and
 verifies it. `build` runs `jinnc check app.xhtml` (compile without writing), then
 `jinnc build app.xhtml --out build/static-output`, which writes

@@ -38,7 +38,7 @@ printed as `FAIL: ...` and the exit status is 1.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`, from the private Gritpack hub, profile `frogfish`) into `packages/` and verifies it; there is no fallback to any other SDK. The Core components, fonts and stylesheet are read in place from that SDK. `build` compiles the page with its `jinnc`, checks the generated C as C++17 (syntax only), builds the program against `libjinn.dylib` and `libjinn.a`, runs both and compares their frames. The generated C goes to `build/gen/` and is rebuilt on every run; do not check it in.
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk`, from the private Gritpack hub, profile `frogfish`) into `packages/` and verifies it; there is no fallback to any other SDK. The Core components, fonts and stylesheet are read in place from that SDK. `build` compiles the page with its `jinnc`, checks the generated C as C++17 (syntax only), builds the program against `libjinn.dylib` and `libjinn.a`, runs both and compares their frames. The generated C goes to `build/gen/` and is rebuilt on every run; do not check it in.
 
 ## Expected output
 

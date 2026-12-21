@@ -38,7 +38,7 @@ answers two handlers.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk`,
 from the private Gritpack hub, profile `frogfish`) into `packages/` and
 verifies it; there is no fallback to any other SDK.
 

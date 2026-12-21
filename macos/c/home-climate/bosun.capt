@@ -19,37 +19,37 @@ export sync -> Text [
 ;; link mode built and run; the program checks itself. A failed step skips
 ;; everything that depends on it.
 export build -> Text [
-  page := run named: "jinnc: app.xhtml to C" program: "packages/@frogfish/jinn-sdk/bin/jinnc"
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/bin/jinnc"
     args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
-             "--components", "packages/@frogfish/jinn-sdk/sdk/share/jinn/components" ).
+             "--components", "packages/jinn-sdk/sdk/share/jinn/components" ).
   (page passed) ifTrue: [
     cxxapp := run named: "c++17: syntax check app.c" program: "c++"
       args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
-               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen", "build/gen/app.c" ).
+               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen", "build/gen/app.c" ).
     mkDynamic := run named: "mkdir: build/out-dynamic" program: "mkdir"
       args: #( "-p", "build/out-dynamic" ).
     mkStatic := run named: "mkdir: build/out-static" program: "mkdir"
       args: #( "-p", "build/out-static" ).
     dynamic := run named: "cc: dynamic libjinn" program: "cc"
       args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-               "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen",
+               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
                "main.c", "build/gen/app.c", 
-               "-L", "packages/@frogfish/jinn-sdk/sdk/lib", "-ljinn",
-               "-Wl,-rpath,@executable_path/../packages/@frogfish/jinn-sdk/sdk/lib",
+               "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
+               "-Wl,-rpath,@executable_path/../packages/jinn-sdk/sdk/lib",
                "-o", "build/home-climate-dynamic" ).
     (dynamic passed) ifTrue: [
       ranDynamic := run named: "home-climate (dynamic)" program: "build/home-climate-dynamic"
-        args: #( "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "build/out-dynamic" ).
+        args: #( "packages/jinn-sdk/sdk/share/jinn/fonts", "build/out-dynamic" ).
       static := run named: "cc: static libjinn.a" program: "cc"
         args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-                 "-I", "packages/@frogfish/jinn-sdk/sdk/include", "-I", "build/gen",
+                 "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
                  "main.c", "build/gen/app.c", 
-                 "packages/@frogfish/jinn-sdk/sdk/lib/libjinn.a",
+                 "packages/jinn-sdk/sdk/lib/libjinn.a",
                  "-framework", "CoreFoundation", "-liconv", "-lm",
                  "-o", "build/home-climate-static" ).
       ((ranDynamic passed) and: (static passed)) ifTrue: [
         ranStatic := run named: "home-climate (static)" program: "build/home-climate-static"
-          args: #( "packages/@frogfish/jinn-sdk/sdk/share/jinn/fonts", "build/out-static" ).
+          args: #( "packages/jinn-sdk/sdk/share/jinn/fonts", "build/out-static" ).
         (ranStatic passed) ifTrue: [
           same1 := run named: "Dynamic and static 01-overview.ppm identical" program: "cmp"
             args: #( "build/out-dynamic/01-overview.ppm", "build/out-static/01-overview.ppm" ).

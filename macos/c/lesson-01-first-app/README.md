@@ -36,7 +36,7 @@ printed as `FAIL: ...` and the exit status is 1.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk`,
 from the private Gritpack hub, profile `frogfish`) into `packages/` and
 verifies it; there is no fallback to any other SDK. The Core components, fonts
 and stylesheet are read in place from that SDK. The generated C goes to

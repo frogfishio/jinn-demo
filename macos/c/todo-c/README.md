@@ -39,7 +39,7 @@ You need Xcode's command-line tools (`cc`) and `bosun` and `gritpack` on your pa
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`@frogfish/jinn-sdk`,
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk`,
 from the private Gritpack hub, profile `frogfish`) into `packages/` and
 verifies it; there is no fallback to any other SDK. `build` compiles `main.c` with `-std=c99 -Wall -Wextra -Werror -pedantic`
 twice: once against `libjinn.dylib`, once against `libjinn.a` (which also
