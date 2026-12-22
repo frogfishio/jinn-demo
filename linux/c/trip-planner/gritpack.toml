@@ -1,0 +1,10 @@
+[package]
+name = "jinn-demo-trip-planner"
+version = "0.1.0"
+dialect = "c/c99"
+description = "jinn demo: trip-planner, a C example built with the jinn SDK"
+license = "MIT"
+files = []
+
+[dependencies]
+"jinn-sdk" = { version = "=1.0.0", dialect = "native/sdk", target = "x86_64-unknown-linux-gnu" }

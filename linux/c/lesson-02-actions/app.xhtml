@@ -1,0 +1,16 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state saved: int = 0
+  @state message: text = "Ready when you are."
+  <h1>A button with a job</h1>
+  <p class="intro">Save an action, see the result, and start again.</p>
+  <div class="surface stack">
+    <div class="row">
+      <kit-button id="save" variant="primary" j:on-press="save">Save</kit-button>
+      <kit-button id="reset" j:on-press="reset">Reset</kit-button>
+    </div>
+    <p id="readout" class="readout">{{ message }} Saved {{ saved }} {{ saved | plural("time", "times") }}.</p>
+  </div>
+</main>

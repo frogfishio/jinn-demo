@@ -1,0 +1,15 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state remember: bool = false
+  @state notifications: bool = true
+  <h1>Your everyday preferences</h1>
+  <p class="intro">Keep two settings connected to application state.</p>
+  <div class="surface stack">
+    <div id="remember-control"><kit-checkbox label="Remember my choices" checked="{{ remember }}"/></div>
+    <div id="notifications-control"><kit-switch label="Notifications" checked="{{ notifications }}"/></div>
+    <p id="readout" class="readout">Remember choices: {{ remember }}. Notifications: {{ notifications }}.</p>
+    <kit-button id="reset" j:on-press="reset">Restore defaults</kit-button>
+  </div>
+</main>

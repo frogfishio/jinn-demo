@@ -1,0 +1,68 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and run todo-rc.
+
+module TodoRc::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen", "--profile", "frogfish" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page and its own components to C with the SDK's jinnc, then each link mode
+;; built and run; the program checks itself. A failed step skips everything
+;; that depends on it.
+export build -> Text [
+  page := run named: "jinnc: todo.xhtml to C" program: "packages/jinn-sdk/bin/jinnc"
+    args: #( "build", "todo.xhtml", "--target", "c", "--out", "build/gen",
+             "--components", "packages/jinn-sdk/sdk/share/jinn/components" ).
+  (page passed) ifTrue: [
+    dynamic := run named: "cc: dynamic libjinn" program: "cc"
+      args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+               "main.c", "build/gen/todo.c", "build/gen/todo_row.c",
+               "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
+               "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/sdk/lib",
+               "-o", "build/todo-rc-dynamic" ).
+    static := run named: "cc: static libjinn.a" program: "cc"
+      args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+               "main.c", "build/gen/todo.c", "build/gen/todo_row.c",
+               "packages/jinn-sdk/sdk/lib/libjinn.a",
+               "-lgcc_s", "-lm", "-lpthread", "-ldl",
+               "-o", "build/todo-rc-static" ).
+    (dynamic passed) ifTrue: [
+      ranDynamic := run named: "todo-rc (dynamic)" program: "build/todo-rc-dynamic"
+        args: #( "build/out-dynamic", "packages/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf" ).
+      (static passed) ifTrue: [
+        ranStatic := run named: "todo-rc (static)" program: "build/todo-rc-static"
+          args: #( "build/out-static", "packages/jinn-sdk/sdk/share/jinn/fonts/NotoSans-Regular.ttf" ).
+        ((ranDynamic passed) and: (ranStatic passed)) ifTrue: [
+          log := run named: "Patch logs identical" program: "cmp"
+            args: #( "build/out-dynamic/patches.jsonl", "build/out-static/patches.jsonl" ).
+          f0 := run named: "Frame step-0 identical" program: "cmp"
+            args: #( "build/out-dynamic/step-0.ppm", "build/out-static/step-0.ppm" ).
+          f1 := run named: "Frame step-1 identical" program: "cmp"
+            args: #( "build/out-dynamic/step-1.ppm", "build/out-static/step-1.ppm" ).
+          f2 := run named: "Frame step-2 identical" program: "cmp"
+            args: #( "build/out-dynamic/step-2.ppm", "build/out-static/step-2.ppm" ).
+          f3 := run named: "Frame step-3 identical" program: "cmp"
+            args: #( "build/out-dynamic/step-3.ppm", "build/out-static/step-3.ppm" ).
+          f4 := run named: "Frame step-4 identical" program: "cmp"
+            args: #( "build/out-dynamic/step-4.ppm", "build/out-static/step-4.ppm" ).
+          f5 := run named: "Frame step-5 identical" program: "cmp"
+            args: #( "build/out-dynamic/step-5.ppm", "build/out-static/step-5.ppm" ).
+          f6 := run named: "Frame step-6 identical" program: "cmp"
+            args: #( "build/out-dynamic/step-6.ppm", "build/out-static/step-6.ppm" ).
+        ].
+      ].
+    ].
+  ].
+  ret "See jinnc, compile, run, patch log and frame comparison verdicts".
+].

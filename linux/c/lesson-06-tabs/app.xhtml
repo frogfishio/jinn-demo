@@ -1,0 +1,19 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state tab: text = "general"
+  @state name: text = "Ada"
+  @state private: bool = true
+  <h1>A place for each preference</h1>
+  <p class="intro">Switch views while each field keeps its draft.</p>
+  <div class="surface stack">
+    <kit-tabs label="Preferences">
+      <kit-tab id="general-tab" panel="general-panel" value="general" selected="{{ tab == 'general' }}" j:on-select="pick">General</kit-tab>
+      <kit-tab id="privacy-tab" panel="privacy-panel" value="privacy" selected="{{ tab == 'privacy' }}" j:on-select="pick">Privacy</kit-tab>
+    </kit-tabs>
+    <kit-tab-panel id="general-panel" tab="general-tab" active="{{ tab == 'general' }}"><kit-text-field id="name" label="Display name" value="{{ name }}"/></kit-tab-panel>
+    <kit-tab-panel id="privacy-panel" tab="privacy-tab" active="{{ tab == 'privacy' }}"><div id="private-control"><kit-checkbox label="Keep profile private" checked="{{ private }}"/></div></kit-tab-panel>
+    <p id="readout" class="readout">{{ name }} / private profile: {{ private }}</p>
+  </div>
+</main>

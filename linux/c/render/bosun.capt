@@ -1,0 +1,96 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and run render.
+
+module Render::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen", "--profile", "frogfish" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; The compiled-page sample goes through jinnc, then the render tool is built
+;; against each link mode and run over the samples; a failed step skips
+;; everything that depends on it.
+export build -> Text [
+  page := run named: "jinnc: samples/page.xhtml to a flat document" program: "packages/jinn-sdk/bin/jinnc"
+    args: #( "build", "samples/page.xhtml", "--out", "build/static",
+             "--components", "packages/jinn-sdk/sdk/share/jinn/components" ).
+  mkDynamic := run named: "mkdir: build/out-dynamic" program: "mkdir"
+    args: #( "-p", "build/out-dynamic" ).
+  mkStatic := run named: "mkdir: build/out-static" program: "mkdir"
+    args: #( "-p", "build/out-static" ).
+  dynamic := run named: "cc: dynamic libjinn" program: "cc"
+    args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/jinn-sdk/sdk/include", "render.c",
+             "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
+             "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/sdk/lib",
+             "-o", "build/render-dynamic" ).
+  (page passed) ifTrue: [
+    (dynamic passed) ifTrue: [
+      dynamicHello := run named: "render (dynamic): hello.xhtml" program: "build/render-dynamic"
+        args: #( "samples/hello.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--out", "build/out-dynamic/hello.ppm" ).
+      dynamicScaled := run named: "render (dynamic): hello.xhtml at 240x200, scale 2" program: "build/render-dynamic"
+        args: #( "samples/hello.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "240", "--height", "200",
+                 "--scale", "2", "--out", "build/out-dynamic/hello2x.ppm" ).
+      dynamicWrong := run named: "render (dynamic): wrong-style.xhtml renders with diagnostics" program: "build/render-dynamic"
+        args: #( "samples/wrong-style.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "320", "--height", "160",
+                 "--out", "build/out-dynamic/wrong.ppm" ).
+      dynamicLight := run named: "render (dynamic): compiled page, cupertino light, Kit" program: "build/render-dynamic"
+        args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+                 "--kit", "--theme", "cupertino", "--scheme", "light", "--out", "build/out-dynamic/page-light.ppm" ).
+      dynamicDark := run named: "render (dynamic): compiled page, cupertino dark" program: "build/render-dynamic"
+        args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+                 "--theme", "cupertino", "--scheme", "dark", "--out", "build/out-dynamic/page-dark.ppm" ).
+      dynamicNoKit := run named: "render (dynamic): compiled page, no Kit" program: "build/render-dynamic"
+        args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+                 "--out", "build/out-dynamic/page-nokit.ppm" ).
+      static := run named: "cc: static libjinn.a" program: "cc"
+        args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+                 "-I", "packages/jinn-sdk/sdk/include", "render.c",
+                 "packages/jinn-sdk/sdk/lib/libjinn.a",
+                 "-lgcc_s", "-lm", "-lpthread", "-ldl",
+                 "-o", "build/render-static" ).
+      (static passed) ifTrue: [
+        staticHello := run named: "render (static): hello.xhtml" program: "build/render-static"
+          args: #( "samples/hello.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--out", "build/out-static/hello.ppm" ).
+        staticScaled := run named: "render (static): hello.xhtml at 240x200, scale 2" program: "build/render-static"
+          args: #( "samples/hello.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "240", "--height", "200",
+                   "--scale", "2", "--out", "build/out-static/hello2x.ppm" ).
+        staticWrong := run named: "render (static): wrong-style.xhtml renders with diagnostics" program: "build/render-static"
+          args: #( "samples/wrong-style.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "320", "--height", "160",
+                   "--out", "build/out-static/wrong.ppm" ).
+        staticLight := run named: "render (static): compiled page, cupertino light, Kit" program: "build/render-static"
+          args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+                   "--kit", "--theme", "cupertino", "--scheme", "light", "--out", "build/out-static/page-light.ppm" ).
+        staticDark := run named: "render (static): compiled page, cupertino dark" program: "build/render-static"
+          args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+                   "--theme", "cupertino", "--scheme", "dark", "--out", "build/out-static/page-dark.ppm" ).
+        staticNoKit := run named: "render (static): compiled page, no Kit" program: "build/render-static"
+          args: #( "build/static/page.xhtml", "--fonts", "packages/jinn-sdk/sdk/share/jinn/fonts", "--width", "480", "--height", "260",
+                   "--out", "build/out-static/page-nokit.ppm" ).
+        ((dynamicHello passed) and: (staticHello passed)) ifTrue: [
+          same_hello := run named: "Dynamic and static hello.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/hello.ppm", "build/out-static/hello.ppm" ).
+          same_hello2x := run named: "Dynamic and static hello2x.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/hello2x.ppm", "build/out-static/hello2x.ppm" ).
+          same_wrong := run named: "Dynamic and static wrong.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/wrong.ppm", "build/out-static/wrong.ppm" ).
+          same_pagelight := run named: "Dynamic and static page-light.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/page-light.ppm", "build/out-static/page-light.ppm" ).
+          same_pagedark := run named: "Dynamic and static page-dark.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/page-dark.ppm", "build/out-static/page-dark.ppm" ).
+          same_pagenokit := run named: "Dynamic and static page-nokit.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/page-nokit.ppm", "build/out-static/page-nokit.ppm" ).
+        ].
+      ].
+    ].
+  ].
+  ret "See jinnc, compile, run and frame comparison verdicts".
+].

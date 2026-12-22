@@ -1,0 +1,88 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" id="page" class="kit-page signup" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state full_name: text = ""
+  @state email: text = ""
+  @state workshop: text = "wheel"
+  @state session: text = "morning"
+  @state lunch: list of text
+  @state notes: text = ""
+  @state agreed: bool = false
+  @state newsletter: bool = false
+  @state name_error: text = ""
+  @state email_error: text = ""
+  @state agree_error: text = ""
+  @state problem_count: int = 0
+  @state submitted: bool = false
+  @state workshop_title: text = ""
+  @state workshop_detail: text = ""
+  @state session_text: text = ""
+  @state lunch_text: text = ""
+  @state confirmation: text = ""
+  @state places_text: text = ""
+  @state total_text: text = ""
+  @state lunch_price: text = ""
+  <header class="signup__header">
+    <h1>Riverside Makers: weekend workshops</h1>
+    <p class="signup__muted">Saturday 21 March, Unit 4, Riverside Yard. 12 places per session.</p>
+  </header>
+  <div class="signup__body">
+    @if (submitted) {
+    <section id="confirmation" class="signup__done" aria-label="Your place is booked">
+      <kit-alert tone="success" title="You are booked in"><span id="confirm-text">{{ confirmation }}</span><kit-button j:slot="actions" id="register-another" variant="secondary" j:on-press="start_again">Register someone else</kit-button></kit-alert>
+      <dl class="signup__facts">
+        <dt>Workshop</dt><dd id="done-workshop">{{ workshop_title }}</dd>
+        <dt>Session</dt><dd id="done-session">{{ session_text }}</dd>
+        <dt>Lunch</dt><dd id="done-lunch">{{ lunch_text }}</dd>
+        @if (notes != "") {<dt>Note for the tutor</dt><dd id="done-notes">{{ notes }}</dd>}
+        <dt>Newsletter</dt><dd id="done-newsletter">@if (newsletter) {Yes, once a month} @else {No}</dd>
+      </dl>
+    </section>
+    } @else {
+    <div id="signup-form" class="signup__form" role="group" aria-label="Workshop registration">
+      @if (problem_count > 0) {
+      <div id="problem-alert"><kit-alert tone="danger" title="A few details are missing">Check the fields marked below, then press Reserve my place again.</kit-alert></div>
+      }
+      <div class="signup__row">
+        <kit-text-field id="full-name" label="Full name" required="{{ true }}" value="{{ full_name }}" placeholder="As it should appear on your name badge" error="{{ name_error }}" j:on-change="name_edited"/>
+        <kit-text-field id="email" kind="email" label="Email" required="{{ true }}" value="{{ email }}" placeholder="you@example.com" helper="We send the joining instructions here." error="{{ email_error }}" j:on-change="email_edited"/>
+      </div>
+      <div class="signup__row">
+        <kit-select id="workshop" label="Workshop" value="{{ workshop }}" helper="{{ workshop_detail }}" j:on-change="workshop_chosen">
+          <option value="wheel">Wheel throwing for beginners (£65)</option>
+          <option value="planter">Hand-built planters (£55)</option>
+          <option value="python">Python for makers: sensors and LEDs (£70)</option>
+        </kit-select>
+        <kit-radio-group label="Session">
+          <kit-radio id="session-morning" name="session" value="morning" checked="{{ session == 'morning' }}" j:on-select="session_chosen">Morning, 10:00 to 13:00</kit-radio>
+          <kit-radio id="session-afternoon" name="session" value="afternoon" checked="{{ session == 'afternoon' }}" j:on-select="session_chosen">Afternoon, 14:00 to 17:00</kit-radio>
+        </kit-radio-group>
+      </div>
+      <kit-optional-select id="lunch" label="Lunch from the yard café" values="{{ lunch }}" helper="Optional. Leave it empty if you are bringing your own." j:on-change="lunch_chosen">
+        <option value="veg">Roast vegetable flatbread</option>
+        <option value="vegan">Lentil and squash soup (vegan)</option>
+        <option value="gf">Chicken salad box (gluten free)</option>
+      </kit-optional-select>
+      <kit-textarea id="notes" label="Anything we should know?" rows="{{ 3 }}" value="{{ notes }}" placeholder="Access needs, allergies, or what you would like to make" j:on-change="notes_edited"/>
+      <div class="signup__checks">
+        <kit-checkbox id="safety" label="I have read the studio safety rules" required="{{ true }}" invalid="{{ agree_error != '' }}" checked="{{ agreed }}" description_id="agree-description" j:on-change="agree_changed"/>
+        <kit-field-description id="agree" error="{{ agree_error }}" helper="Aprons and tools are provided; wear closed shoes."/>
+        <kit-checkbox id="newsletter" label="Send me the monthly studio newsletter" checked="{{ newsletter }}" j:on-change="newsletter_changed"/>
+      </div>
+      <div class="signup__actions">
+        <kit-button id="reserve" variant="primary" j:on-press="reserve">Reserve my place</kit-button>
+        <p id="problem-summary" class="signup__muted" role="status">@if (problem_count > 0) {<span>{{ problem_count }} to fix above</span>} @else {<span>Payment is taken on the day.</span>}</p>
+      </div>
+    </div>
+    }
+    <aside id="summary" class="signup__summary" aria-label="Your booking">
+      <h2>Your booking</h2>
+      <p id="sum-workshop" class="signup__sum-title">{{ workshop_title }}</p>
+      <p id="sum-session">Saturday 21 March, {{ session_text }}</p>
+      <p id="sum-places" class="signup__muted">{{ places_text }}</p>
+      <div class="signup__sum-line"><span id="sum-lunch">Lunch: {{ lunch_text }}</span><span id="sum-lunch-price">{{ lunch_price }}</span></div>
+      <div class="signup__sum-line signup__sum-total"><span>Total on the day</span><span id="sum-total">{{ total_text }}</span></div>
+    </aside>
+  </div>
+</main>

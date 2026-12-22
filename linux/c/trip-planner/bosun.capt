@@ -1,0 +1,73 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and run trip-planner.
+
+module TripPlanner::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen", "--profile", "frogfish" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to C with the SDK's jinnc, the generated C checked as C++17, then each
+;; link mode built and run; the program checks itself. A failed step skips
+;; everything that depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
+             "--components", "packages/jinn-sdk/sdk/share/jinn/components" ).
+  (page passed) ifTrue: [
+    cxxapp := run named: "c++17: syntax check app.c" program: "c++"
+      args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
+               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen", "build/gen/app.c" ).
+    mkDynamic := run named: "mkdir: build/out-dynamic" program: "mkdir"
+      args: #( "-p", "build/out-dynamic" ).
+    mkStatic := run named: "mkdir: build/out-static" program: "mkdir"
+      args: #( "-p", "build/out-static" ).
+    dynamic := run named: "cc: dynamic libjinn" program: "cc"
+      args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+               "main.c", "handlers.c", "build/gen/app.c", 
+               "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
+               "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/sdk/lib",
+               "-o", "build/trip-planner-dynamic" ).
+    (dynamic passed) ifTrue: [
+      ranDynamic := run named: "trip-planner (dynamic)" program: "build/trip-planner-dynamic"
+        args: #( "packages/jinn-sdk/sdk/share/jinn/fonts", "build/out-dynamic" ).
+      static := run named: "cc: static libjinn.a" program: "cc"
+        args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+                 "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+                 "main.c", "handlers.c", "build/gen/app.c", 
+                 "packages/jinn-sdk/sdk/lib/libjinn.a",
+                 "-lgcc_s", "-lm", "-lpthread", "-ldl",
+                 "-o", "build/trip-planner-static" ).
+      ((ranDynamic passed) and: (static passed)) ifTrue: [
+        ranStatic := run named: "trip-planner (static)" program: "build/trip-planner-static"
+          args: #( "packages/jinn-sdk/sdk/share/jinn/fonts", "build/out-static" ).
+        (ranStatic passed) ifTrue: [
+          same1 := run named: "Dynamic and static 01-plan.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/01-plan.ppm", "build/out-static/01-plan.ppm" ).
+          same2 := run named: "Dynamic and static 02-booked.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/02-booked.ppm", "build/out-static/02-booked.ppm" ).
+          same3 := run named: "Dynamic and static 03-indoors.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/03-indoors.ppm", "build/out-static/03-indoors.ppm" ).
+          same4 := run named: "Dynamic and static 04-packing.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/04-packing.ppm", "build/out-static/04-packing.ppm" ).
+          same5 := run named: "Dynamic and static 05-phone-plan.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/05-phone-plan.ppm", "build/out-static/05-phone-plan.ppm" ).
+          same6 := run named: "Dynamic and static 06-phone-packing.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/06-phone-packing.ppm", "build/out-static/06-phone-packing.ppm" ).
+          same7 := run named: "Dynamic and static 07-desktop-again.ppm identical" program: "cmp"
+            args: #( "build/out-dynamic/07-desktop-again.ppm", "build/out-static/07-desktop-again.ppm" ).
+        ].
+      ].
+    ].
+  ].
+  ret "See jinnc, compile, run and frame comparison verdicts".
+].

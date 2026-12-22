@@ -1,0 +1,23 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state layout_width: float = 800.0
+  @state start_width: float = 180.0
+  @state center_width: float = 400.0
+  @state end_width: float = 180.0
+  @state start_collapsed: bool = false
+  @state center_collapsed: bool = false
+  @state end_collapsed: bool = false
+  @state note: text = "Sketch something worth building."
+  <h1>Room for your whole application</h1>
+  <p class="intro">Three panes, one shared model, and your content in each place.</p>
+  <div class="surface stack">
+    <kit-workspace-frame id="workspace" start_label="Project" center_label="Working area" end_label="Inspector" layout_width="{{ layout_width }}" start_width="{{ start_width }}" center_width="{{ center_width }}" end_width="{{ end_width }}" start_collapsed="{{ start_collapsed }}" center_collapsed="{{ center_collapsed }}" end_collapsed="{{ end_collapsed }}" j:on-toggle="toggle" j:on-resize="resize" j:on-navigate="navigate">
+      <div j:slot="start"><p>Interface sketch</p><p>Notes</p></div>
+      <div j:slot="center"><kit-text-field id="note" label="Working note" value="{{ note }}"/></div>
+      <div j:slot="end"><p>Document: Working note</p><p>Type: Plain text</p></div>
+    </kit-workspace-frame>
+    <p id="readout" class="readout">{{ note }}</p>
+  </div>
+</main>

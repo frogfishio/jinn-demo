@@ -1,0 +1,9 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+.demo { padding: 32px; font-size: 15px; }
+h1 { font-size: 30px; margin: 0 0 8px; }
+.intro { color: var(--kit-fg-muted); margin: 0 0 24px; }
+.surface { width: 100%; padding: 24px; border: 1px solid #cdd2c5; border-radius: 10px; }
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.readout { padding: 16px; background-color: #e5edd9; border-radius: 6px; color: #34422e; }

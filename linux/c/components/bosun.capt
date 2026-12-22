@@ -1,0 +1,57 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and run components.
+
+module Components::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen", "--profile", "frogfish" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to static output (document, stylesheet, manifest) with the SDK's jinnc,
+;; then check.c built per link mode; it loads that output, renders it and checks
+;; what the compiler produced. A failed step skips everything that depends on it.
+export build -> Text [
+  checked := run named: "jinnc: check app.xhtml" program: "packages/jinn-sdk/bin/jinnc"
+    args: #( "check", "app.xhtml" ).
+  (checked passed) ifTrue: [
+    page := run named: "jinnc: app.xhtml to static output" program: "packages/jinn-sdk/bin/jinnc"
+      args: #( "build", "app.xhtml", "--out", "build/static-output" ).
+    (page passed) ifTrue: [
+      dynamic := run named: "cc: dynamic libjinn" program: "cc"
+        args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+                 "-I", "packages/jinn-sdk/sdk/include", "check.c",
+                 "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
+                 "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/sdk/lib",
+                 "-o", "build/components-check-dynamic" ).
+      static := run named: "cc: static libjinn.a" program: "cc"
+        args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+                 "-I", "packages/jinn-sdk/sdk/include", "check.c",
+                 "packages/jinn-sdk/sdk/lib/libjinn.a",
+                 "-lgcc_s", "-lm", "-lpthread", "-ldl",
+                 "-o", "build/components-check-static" ).
+      (dynamic passed) ifTrue: [
+        ranDynamic := run named: "components check (dynamic)" program: "build/components-check-dynamic"
+          args: #( "build/static-output", "packages/jinn-sdk/sdk/share/jinn/fonts",
+                   "build/components-dynamic.ppm" ).
+        (static passed) ifTrue: [
+          ranStatic := run named: "components check (static)" program: "build/components-check-static"
+            args: #( "build/static-output", "packages/jinn-sdk/sdk/share/jinn/fonts",
+                     "build/components-static.ppm" ).
+          ((ranDynamic passed) and: (ranStatic passed)) ifTrue: [
+            same := run named: "Dynamic and static frames identical" program: "cmp"
+              args: #( "build/components-dynamic.ppm", "build/components-static.ppm" ).
+          ].
+        ].
+      ].
+    ].
+  ].
+  ret "See jinnc, compile, run and frame comparison verdicts".
+].

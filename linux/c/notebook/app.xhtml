@@ -1,0 +1,48 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="notebook-app" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @include("jinn:core/native")
+  @type note_row { id: text, title: text, summary: text, pinned: bool, selected: bool }
+  @type note_view { id: text, title: text, body: text, pinned: bool, archived: bool, open: bool, revision: int }
+  @state book_rows: list of note_row
+  @state book_view: list of note_view
+  @state book_actions: list of block_action
+  @state book_archive: bool = false
+  @state book_summary: text = ""
+  @state book_focus: text = ""
+  @state book_status: text = ""
+  <div class="tutorial-bar"><p>Explore the app, then make it yours.</p><kit-button id="reset-example" j:on-press="reset">Reset example</kit-button></div>
+  <div class="product">
+    <header class="chrome"><strong>Riverside Garden Club</strong><span>Club notebook · Supplied notes</span><small>Maya · Local organizer</small></header>
+    <main class="region" focus-target="{{ book_focus }}">
+      <h2>Keep useful notes close and older notes out of the way</h2>
+      <p>Read a note, open its actions to pin or archive it, and restore it whenever you need it again.</p>
+      <div class="actions">
+        <kit-button id="book-notebook" disabled="{{ !book_archive }}" j:on-press="book_filter(false)">Notebook</kit-button>
+        <kit-button id="book-archive" disabled="{{ book_archive }}" j:on-press="book_filter(true)">Archive</kit-button>
+        <span id="book-summary">{{ book_summary }}</span>
+      </div>
+      <div class="columns">
+        <div class="note-list">
+          <h3 id="book-list-heading" tabindex="-1">@if (book_archive) {Archived notes} @else {Notebook notes}</h3>
+          @if (book_rows.len == 0) {<div class="paper" id="book-empty"><h3>No notes in this view</h3><p>Switch between Notebook and Archive to find your notes. Archiving never deletes their text.</p></div>}
+          @for (row of book_rows) key (row.id) {
+            <article class="card"><h3>{{ row.title }}</h3><p>{{ row.summary }}</p>
+              <div class="actions tight"><kit-button id="{{ 'book-' + row.id + '-open' }}" j:on-press="book_choose(row.id)">Read note · {{ row.title }}</kit-button>@if (row.pinned) {<kit-badge text="Pinned"/>}@if (row.selected) {<kit-badge text="Open" tone="neutral"/>}</div>
+            </article>
+          }
+        </div>
+        <aside class="reader">
+          @for (note of book_view) key (note.id) {
+            <h3 id="book-note-heading" tabindex="-1">{{ note.title }}</h3>
+            @if (note.pinned) {<kit-badge text="Pinned"/>}
+            <p class="body" id="book-note-body">{{ note.body }}</p>
+            <block-action-sheet id="book-actions" label="Note actions" title="{{ 'Actions for ' + note.title }}" description="Choose an action for this note. Pinning and archiving affect this local notebook only." actions="{{ book_actions }}" open="{{ note.open }}" revision="{{ note.revision }}" j:on-more="book_show" j:on-close="book_close" j:on-invoke="book_invoke(note.id, event.value, event.revision)"/>
+          }
+        </aside>
+      </div>
+      <p id="book-status" role="status" aria-live="polite">{{ book_status }}</p>
+    </main>
+  </div>
+</main>

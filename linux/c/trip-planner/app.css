@@ -1,0 +1,22 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+.trip { display: flex; flex-direction: column; gap: 20px; padding: 24px 28px; height: 100%; overflow-y: auto; }
+.trip__header h1 { margin: 0; font-size: 26px; font-weight: 700; }
+.trip__header p { margin: 4px 0 0 0; color: var(--kit-fg-muted); }
+.trip h2 { font-size: 18px; font-weight: 600; }
+.trip__toolbar { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 12px; }
+.trip__toolbar h2 { margin: 0; }
+.trip__filters { display: flex; flex-direction: row; gap: 8px; }
+.trip__summary { margin: 0; color: var(--kit-fg-muted); }
+.trip__cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.trip__card-footer { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.trip__packing h2 { margin: 0 0 8px 0; }
+.trip__packing .trip__summary { margin-bottom: 8px; }
+.trip ul { margin: 0; padding-left: 20px; }
+
+/* Phones: one column and the toolbar stacks. */
+@media (max-width: 600px) {
+  .trip { padding: 16px; gap: 16px; }
+  .trip__cards { grid-template-columns: 1fr; }
+  .trip__toolbar { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,27 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="app">
+  <!-- Page CSS: unscoped, emitted first in the merged stylesheet. -->
+  <style>
+    .app {
+      display: flex; flex-direction: column; gap: 12px;
+      width: 400px; height: 600px; padding: 20px;
+      background-color: #1d1f25; color: #e6e4df;
+      font-size: 16px; line-height: 22px;
+    }
+    ul { display: flex; flex-direction: column; gap: 6px; }
+    .note { color: #9aa0ad; font-size: 14px; }
+    .first { border-color: #3b6fd8; }
+  </style>
+  @include("partials/header.xhtml")
+  <ul id="list">
+    <todo-item title="Buy milk" done="true" class="first">
+      <span class="note">2 litres, semi-skimmed</span>
+    </todo-item>
+    <todo-item title="Fish &amp; chips &lt;tonight&gt;">
+      <em class="note">from the corner shop</em>
+      <strong j:slot="actions" class="note">urgent</strong>
+    </todo-item>
+    <todo-item title="Walk {dog}"/>
+  </ul>
+</main>
