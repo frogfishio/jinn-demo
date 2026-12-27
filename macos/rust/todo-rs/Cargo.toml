@@ -11,7 +11,7 @@ publish = false
 # The only dependency: the safe wrapper over libjinn, from the public
 # gritpack registry (see .cargo/config.toml). Its library is named `jinn`.
 [dependencies]
-jinn-rs = { version = "=1.0.2", registry = "gritpack" }
+jinn-rs = { version = "=1.0.3", registry = "gritpack" }
 
 [features]
 # Link libjinn.a into the program instead of loading libjinn.dylib.

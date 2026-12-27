@@ -65,7 +65,7 @@ bosun install run sdk="$ANDROID_HOME"
 A `bosun.capt` cannot read environment variables, so you pass the three tool
 locations as task arguments.
 
-**`sync`** installs two builds of `jinn-sdk` 1.0.2, as locked in
+**`sync`** installs two builds of `jinn-sdk` 1.0.3, as locked in
 `gritpack.lock`, and verifies them. It runs
 `gritpack sync --frozen --target aarch64-linux-android`,
 which installs:

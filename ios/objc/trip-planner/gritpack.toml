@@ -9,4 +9,4 @@ license = "MIT"
 files = []
 
 [dependencies]
-"jinn-sdk" = { version = "=1.0.2", dialect = "native/sdk" }
+"jinn-sdk" = { version = "=1.0.3", dialect = "native/sdk" }

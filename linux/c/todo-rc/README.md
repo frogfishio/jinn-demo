@@ -40,7 +40,7 @@ answers two handlers.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.2, from the
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.3, from the
 public Gritpack hub, `get.gritpack.org`; no account or login is needed) into
 `packages/` and verifies it.
 
@@ -55,7 +55,7 @@ written. Shortened, for the shared-library build, with Bosun's verdict last.
 This run was recorded on macOS; on Linux the first line names the Linux build.
 
 ```
-jinn SDK 1.0.2 (build a62bfe019c99)
+jinn SDK 1.0.3 (build 88bff6118c07)
   patch 0 -> 1 (56 ops)
 [step 0] loaded (revision 1)
 > click node 11 at (206, 92)

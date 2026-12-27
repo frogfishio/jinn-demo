@@ -7,7 +7,7 @@ and CSS; Jinn lays them out, draws them and handles input. One code base runs
 on macOS, Linux, Android and iPhone, with no browser and no scripting runtime
 inside your app.
 
-- **A full component kit.** 71 ready-made components, from buttons and forms to
+- **A full component kit.** 118 ready-made components, from buttons and forms to
   calendars, tabs and resizable workspaces, in eight themes, light and dark.
 - **Any language that can call C.** The examples here are in C and Rust; the
   same library sits behind both.
@@ -19,7 +19,7 @@ inside your app.
   desktop example here does exactly that.
 - **Text in any direction.** Right-to-left layout and mixed scripts; the guest
   check-in example switches between five languages.
-- **Small.** The whole SDK is a download of about 10 MB.
+- **Small.** The whole SDK is a download of about 11 MB.
 
 | | |
 | --- | --- |
@@ -29,8 +29,8 @@ inside your app.
 
 *Frames drawn by the examples in this repository.*
 
-This repository holds 63 small, complete programs built with the Jinn SDK
-1.0.2: a guided course of 14 lessons, apps in C and Rust, and phone apps for
+This repository holds 63 small, complete programs written for the Jinn SDK
+1.0.3: a guided course of 14 lessons, apps in C and Rust, and phone apps for
 Android and iPhone. Each has its own README and builds on its own.
 
 ## What you need
@@ -48,8 +48,8 @@ which asks you to accept Bosun's licence:
 gritpack install bosun
 ```
 
-If Gritpack answers `cannot resolve bosun`, there is no Bosun for your platform
-yet. The examples still build; see [Without Bosun](#without-bosun).
+Gritpack shows Bosun's licence and asks you to accept it before it installs.
+The examples also build without Bosun; see [Without Bosun](#without-bosun).
 
 Then, depending on what you want to build:
 
@@ -78,7 +78,7 @@ compiles the page, builds the program, runs it and checks what it drew. On a
 Mac the program prints:
 
 ```
-jinn SDK 1.0.2 (build a62bfe019c99)
+jinn SDK 1.0.3 (build 88bff6118c07)
 theme: cupertino / light (2 attribute ops)
 name: "Ada"
 frame: 400x300 written to build/hello-dynamic.ppm

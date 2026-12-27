@@ -37,7 +37,7 @@ twice, renders each state offscreen and writes the final frame.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.2, from the
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.3, from the
 public Gritpack hub, `get.gritpack.org`; no account or login is needed) into
 `packages/` and verifies it. `build` compiles the page
 with that SDK's `jinnc`, links `main.c` against its `libjinn.so` and
@@ -50,7 +50,7 @@ embeds the paths of the component templates it was made from).
 ```
   jinnc: app.xhtml to C              pass
   cc: dynamic libjinn                pass
-jinn SDK 1.0.2 (build f9205b974d63)
+jinn SDK 1.0.3 (build 392e2fc3c8d1)
 theme: adwaita / light (2 attribute ops)
 name: "Ada"
 frame: 400x300 written to build/hello-dynamic.ppm

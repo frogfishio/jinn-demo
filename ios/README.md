@@ -31,8 +31,9 @@ simulator and starts it. `bosun sync build` alone needs no simulator running.
 
 ## Known limits
 
-- For this release both apps were built for the simulator with SDK 1.0.2. That
-  build does not test them on a device.
+- Both apps name SDK 1.0.3 and were last built for the simulator with it, using
+  Xcode 27.1. They were not run in a simulator for that build. The build does
+  not test them on a device.
 - The builds target the simulator only. The SDK also has a build for iPhone
   hardware (`aarch64-apple-ios`); using it needs your own signing and a change
   to `bosun.capt`.

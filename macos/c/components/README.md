@@ -31,7 +31,7 @@ components, so it needs nothing from the SDK at compile time but `jinnc`.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.2, from the
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.3, from the
 public Gritpack hub, `get.gritpack.org`; no account or login is needed) into
 `packages/` and verifies it. `build` runs `jinnc check app.xhtml` (compile without writing), then
 `jinnc build app.xhtml --out build/static-output`, which writes
@@ -44,7 +44,7 @@ The check program prints one line per check. Shortened, for the shared-library
 build, with Bosun's verdict last:
 
 ```
-jinn SDK 1.0.2 (build a62bfe019c99)
+jinn SDK 1.0.3 (build 88bff6118c07)
 the template language is gone:
   ok   no {{ }} left
   ok   no @prop, @if or @include left

@@ -3,11 +3,11 @@ roots = ["jinn-sdk"]
 
 [[packages]]
 name = "jinn-sdk"
-version = "1.0.2"
+version = "1.0.3"
 dialect = "native/sdk"
 target = "aarch64-apple-darwin"
-storage_id = "01MAT80QV7FHG8DW0TZPEWAD73"
-capsule_sha256 = "a451cf81c7e74791d84ab0936ffa41645bcbef9508d2767704b2058660251161"
+storage_id = "01MAVYFCPJFA99JEGZX51Y3BYB"
+capsule_sha256 = "e19b9a2ba928fc3b592261e41a7574f00c8e8e4fc682e500173bdde3ac5da4b6"
 source = "registry"
 source_server = "https://get.gritpack.org:443"
 dependencies = []

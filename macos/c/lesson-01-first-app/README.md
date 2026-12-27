@@ -39,7 +39,7 @@ printed as `FAIL: ...` and the exit status is 1.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.2, from the
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.3, from the
 public Gritpack hub, `get.gritpack.org`; no account or login is needed) into
 `packages/` and verifies it. The Core components, fonts and stylesheet are read
 in place from that SDK.
@@ -56,7 +56,7 @@ The transcript lists each input and the events it produced, then the frames
 written. Shortened, for the shared-library build, with Bosun's verdict last:
 
 ```
-jinn SDK 1.0.2 (build a62bfe019c99)
+jinn SDK 1.0.3 (build 88bff6118c07)
 theme: cupertino / light (0 attribute ops)
 frame: 900x460 -> 01-start.ppm
 > click #name

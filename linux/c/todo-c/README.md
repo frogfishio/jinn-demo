@@ -41,7 +41,7 @@ You need a C compiler (`cc`) and `bosun` and `gritpack` on your path.
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.2, from the
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.3, from the
 public Gritpack hub, `get.gritpack.org`; no account or login is needed) into
 `packages/` and verifies it. `build` compiles `main.c` with `-std=c99 -Wall -Wextra -Werror -pedantic`
 twice: once against `libjinn.so`, once against `libjinn.a` (which also
@@ -56,8 +56,8 @@ written. Shortened, for the shared-library build, with Bosun's verdict last.
 This run was recorded on macOS; on Linux the first line names the Linux build.
 
 ```
-jinn SDK 1.0.2 (build a62bfe019c99)
-jinn 1.0.2 (ABI 44)
+jinn SDK 1.0.3 (build 88bff6118c07)
+jinn 1.0.3 (ABI 45)
 ids: form 9, input 11, add 13, list 17, status text 20; next free 22
 [step 0] loaded -> build/out-dynamic/step-0.ppm (revision 1)
 ...

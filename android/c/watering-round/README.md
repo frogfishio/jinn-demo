@@ -62,7 +62,7 @@ bosun install run sdk="$ANDROID_HOME"
 
 The steps are the same as for [home-climate](../home-climate/). `sync` runs
 `gritpack sync --frozen --target aarch64-linux-android`,
-which installs `jinn-sdk` 1.0.2 twice from `gritpack.lock`: this Mac's build
+which installs `jinn-sdk` 1.0.3 twice from `gritpack.lock`: this Mac's build
 (`packages/jinn-sdk/aarch64-apple-darwin/`, for `jinnc`) and the Android one
 (`packages/jinn-sdk/aarch64-linux-android/`, for the headers, `libjinn.so`,
 the components and the fonts). Then `build`:
