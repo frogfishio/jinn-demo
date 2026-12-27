@@ -1,0 +1,83 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="notes-app" data-theme="cupertino" data-scheme="{{ scheme }}" j:class-compact="compact">
+  @style("app.css")
+  @type note_row { id: text, title: text, preview: text, starred: bool }
+  @state rows: list of note_row
+  @state view: text = "notes"
+  @state editing: bool = false
+  @state scheme: text = "light"
+  @state dark: bool = false
+  @state compact: bool = false
+  @state previews: bool = true
+  @state query: text = ""
+  @state filter: text = "all"
+  @state selected: text = ""
+  @state title: text = ""
+  @state body: text = ""
+  @state starred: bool = false
+  @state has_selection: bool = false
+  @state has_notes: bool = true
+  @state dirty: bool = false
+  @state status: text = ""
+  @state error: text = ""
+  @state total: int = 0
+  @state result_count: int = 0
+  @state storage_file: text = ""
+  @state confirm_delete: bool = false
+  @state delete_title: text = ""
+  @state empty_title: text = ""
+  <header class="app-bar">
+    <div class="brand"><h1>Fieldnotes</h1><p class="muted">A place for ideas worth keeping.</p></div>
+    <span class="save-status" aria-live="polite">{{ status }}</span>
+    <kit-button id="new" j:on-press="new">New note</kit-button>
+    <kit-button id="save" variant="primary" disabled="{{ !dirty }}" j:on-press="save">Save all</kit-button>
+    <kit-button id="settings" j:on-press="settings">Settings</kit-button>
+  </header>
+  <p id="error" class="error" hidden="{{ error == '' }}" role="alert">{{ error }}</p>
+  @if (view == "settings") {
+    <section class="settings pane stack">
+      <div class="section-bar"><h2>Make yourself at home.</h2><kit-button id="back" j:on-press="back">Back to notes</kit-button></div>
+      <p class="muted">These preferences travel with your saved notebook.</p>
+      <div id="dark-setting"><kit-switch label="Dark appearance" checked="{{ dark }}" j:on-change="dark_changed"/></div>
+      <kit-checkbox id="compact-setting" label="Compact note list" checked="{{ compact }}" j:on-change="compact_changed"/>
+      <kit-checkbox id="previews-setting" label="Show note previews" checked="{{ previews }}" j:on-change="previews_changed"/>
+      <div class="storage-info"><h3>Your notebook</h3><p id="storage-line">{{ total }} {{ total | plural("note", "notes") }} · {{ storage_file }}</p><p class="muted">Save all keeps your notes and these settings together.</p></div>
+    </section>
+  } @else {
+    <div class="workspace" j:class-is-editing="editing">
+      <aside class="sidebar pane stack">
+        <kit-text-field id="query" kind="search" label="Find a note" placeholder="Search titles and text" value="{{ query }}" j:on-change="search"/>
+        <div class="filters"><kit-button id="all" j:on-press="all">All notes</kit-button><kit-button id="starred-only" j:on-press="starred_only">Starred</kit-button></div>
+        <p id="count" class="muted count">{{ result_count }} {{ result_count | plural("note", "notes") }} · {{ filter }}</p>
+        @if (result_count == 0) {<div class="mobile-only stack"><p class="muted">{{ empty_title }}</p>@if (has_notes) {<kit-button id="mobile-clear-search" j:on-press="clear_search">Show all notes</kit-button>}</div>}
+        <nav class="note-list" aria-label="Your notes">
+          @for (note of rows) key (note.id) {
+            <button type="button" id="{{ 'note-' + note.id }}" class="note-row" j:class-is-selected="selected == note.id" j:on-activate="select(note.id)">
+              <span class="note-title">@if (note.starred) {Starred · }{{ note.title }}</span>
+              @if (previews) {<span class="note-preview">{{ note.preview }}</span>}
+            </button>
+          }
+        </nav>
+      </aside>
+      <section class="editor pane stack" aria-label="Note editor">
+        @if (has_selection) {
+          <div class="section-bar"><span class="eyebrow desktop-only">YOUR NOTE</span><div class="mobile-only"><kit-button id="notes-back" j:on-press="notes_back">Back to notes</kit-button></div><kit-checkbox id="star" label="Starred" checked="{{ starred }}" j:on-change="star_changed"/></div>
+          <kit-text-field id="title" label="Title" value="{{ title }}" j:on-change="edit_title"/>
+          <kit-textarea id="body" label="Note" rows="15" value="{{ body }}" placeholder="An idea begins here…" j:on-change="edit_body"/>
+          <div class="section-bar"><span class="muted draft-hint">Your draft stays with you as you switch notes.</span><kit-button id="delete" variant="destructive" j:on-press="ask_delete">Delete note…</kit-button></div>
+        } @else {
+          <div class="empty stack"><h2 id="empty-title">{{ empty_title }}</h2><p class="muted">@if (has_notes) {Try another search or return to all your notes.} @else {Give your first note a title, then see where it takes you.}</p>
+          @if (has_notes) {<kit-button id="clear-search" j:on-press="clear_search">Show all notes</kit-button>} @else {<kit-button id="empty-new" variant="primary" j:on-press="new">Write a note</kit-button>}
+          </div>
+        }
+      </section>
+    </div>
+  }
+  <footer class="app-footer"><span>{{ total }} {{ total | plural("note", "notes") }} in your notebook</span><span class="desktop-only">Saved with Save all · ready when you reopen</span><span class="mobile-only" aria-live="polite">{{ status }}</span></footer>
+  <kit-dialog id="delete-dialog" title="Delete this note?" open="{{ confirm_delete }}" j:on-close="cancel_delete">
+    <p>Delete “{{ delete_title }}” from your notebook?</p>
+    <kit-button id="cancel-delete" j:slot="actions" j:on-press="cancel_delete">Keep note</kit-button>
+    <kit-button id="confirm-delete" j:slot="actions" variant="destructive" j:on-press="delete">Delete note</kit-button>
+  </kit-dialog>
+</main>

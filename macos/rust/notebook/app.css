@@ -1,0 +1,11 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* The application's own rules, placed after the kit's stylesheet. */
+.notebook { display: flex; height: 100%; }
+.notebook__side { display: flex; flex-direction: column; gap: 12px; width: 240px; padding: 20px; border-right: 1px solid #d5dae1; }
+.notes { margin: 0; padding: 0; list-style: none; }
+.note { display: block; width: 100%; padding: 6px 10px; border: none; border-radius: 6px; background: transparent; text-align: left; }
+.note--current { background: #dfe9fb; font-weight: 600; }
+.notebook__editor { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 20px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+#body { height: 260px; }

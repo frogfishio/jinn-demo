@@ -1,0 +1,102 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build sdk=$ANDROID_HOME ndk=$ANDROID_NDK_HOME jdk=$JAVA_HOME`:
+;; install the locked jinn SDKs, then build and sign build/watering-round.apk.
+;; `bosun install run sdk=$ANDROID_HOME`: put it on the connected device and start it.
+
+module WateringRoundAndroid::Bosun.
+
+use Bosun::Tasks.
+
+;; Two builds of jinn-sdk come only from gritpack.lock, installed under
+;; packages/jinn-sdk/: this Mac's for jinnc, the Android one for the headers,
+;; libjinn.so, the components and the fonts.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDKs" program: "gritpack"
+    args: #( "sync", "--frozen", "--target", "aarch64-linux-android" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; The page to C with jinnc, the C to a NativeActivity library with the NDK's
+;; clang, then the APK with the Android SDK's build tools and the JDK: aapt2
+;; (manifest, theme, font assets), jar (the native libraries, stored), zipalign
+;; (16 KB pages) and apksigner (a debug key kept in build/). The three
+;; locations are passed in because a bosun.capt cannot read the environment.
+export build sdk: Text ndk: Text jdk: Text -> Text [
+  jinn := "packages/jinn-sdk/aarch64-linux-android/sdk".
+  clang := ndk append: "/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang".
+  glue := ndk append: "/sources/android/native_app_glue".
+  tools := sdk append: "/build-tools/36.0.0".
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/aarch64-apple-darwin/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
+             "--components", (jinn append: "/share/jinn/components") ).
+  dirs := run named: "mkdir: APK staging" program: "mkdir"
+    args: #( "-p", "build/apk/lib/arm64-v8a", "build/assets" ).
+  glued := run named: "clang: native_app_glue" program: clang
+    args: #( "--target=aarch64-linux-android26", "-std=c99", "-O2", "-fPIC",
+             "-c", (glue append: "/android_native_app_glue.c"), "-o", "build/android_native_app_glue.o" )
+    after: #( "mkdir: APK staging" ).
+  linked := run named: "clang: libwateringround.so" program: clang
+    args: #( "--target=aarch64-linux-android26", "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-fPIC", "-shared", "-I", (jinn append: "/include"), "-I", "build/gen", "-isystem", glue,
+             "main.c", "host.c", "build/gen/app.c", "build/android_native_app_glue.o",
+             "-L", (jinn append: "/lib"), "-ljinn", "-landroid", "-llog", "-lm",
+             "-u", "ANativeActivity_onCreate", "-Wl,--no-undefined", "-Wl,-z,max-page-size=16384",
+             "-Wl,-soname,libwateringround.so", "-o", "build/apk/lib/arm64-v8a/libwateringround.so" )
+    after: #( "jinnc: app.xhtml to C", "clang: native_app_glue" ).
+  lib := run named: "cp: libjinn.so" program: "cp"
+    args: #( (jinn append: "/lib/libjinn.so"), "build/apk/lib/arm64-v8a/libjinn.so" )
+    after: #( "mkdir: APK staging" ).
+  fonts := run named: "cp: fonts to assets" program: "cp"
+    args: #( (jinn append: "/share/jinn/fonts/NotoSans-Regular.ttf"), (jinn append: "/share/jinn/fonts/NotoSans-Bold.ttf"),
+             (jinn append: "/share/jinn/fonts/OFL.txt"), "build/assets/" )
+    after: #( "mkdir: APK staging" ).
+  res := run named: "aapt2: compile resources" program: (tools append: "/aapt2")
+    args: #( "compile", "--dir", "res", "-o", "build/res.zip" )
+    after: #( "mkdir: APK staging" ).
+  apk := run named: "aapt2: link the APK" program: (tools append: "/aapt2")
+    args: #( "link", "-o", "build/watering-round-unaligned.apk", "--manifest", "AndroidManifest.xml",
+             "-I", (sdk append: "/platforms/android-36/android.jar"), "-A", "build/assets", "build/res.zip" )
+    after: #( "aapt2: compile resources", "cp: fonts to assets" ).
+  native := run named: "jar: add the native libraries, stored" program: (jdk append: "/bin/jar")
+    args: #( "--update", "--no-manifest", "--no-compress", "--file", "build/watering-round-unaligned.apk",
+             "-C", "build/apk", "lib" )
+    after: #( "aapt2: link the APK", "clang: libwateringround.so", "cp: libjinn.so" ).
+  aligned := run named: "zipalign: 16 KB pages" program: (tools append: "/zipalign")
+    args: #( "-P", "16", "-f", "4", "build/watering-round-unaligned.apk", "build/watering-round-aligned.apk" )
+    after: #( "jar: add the native libraries, stored" ).
+  ;; keytool exits 1 when the key is already there; a missing key fails signing.
+  key := run named: "keytool: debug key in build/" program: (jdk append: "/bin/keytool")
+    args: #( "-genkeypair", "-keystore", "build/debug.keystore", "-storepass", "android", "-keypass", "android",
+             "-alias", "androiddebugkey", "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
+             "-dname", "CN=Android Debug,O=Android,C=US" )
+    expectExit: #( 0, 1 ) after: #( "mkdir: APK staging" ).
+  signed := run named: "apksigner: sign build/watering-round.apk" program: (jdk append: "/bin/java")
+    args: #( "-jar", (tools append: "/lib/apksigner.jar"), "sign", "--ks", "build/debug.keystore",
+             "--ks-pass", "pass:android", "--key-pass", "pass:android",
+             "--out", "build/watering-round.apk", "build/watering-round-aligned.apk" )
+    after: #( "zipalign: 16 KB pages", "keytool: debug key in build/" ).
+  checked := run named: "apksigner: verify" program: (jdk append: "/bin/java")
+    args: #( "-jar", (tools append: "/lib/apksigner.jar"), "verify", "build/watering-round.apk" )
+    after: #( "apksigner: sign build/watering-round.apk" ).
+  pages := run named: "zipalign: check 16 KB pages" program: (tools append: "/zipalign")
+    args: #( "-c", "-P", "16", "4", "build/watering-round.apk" )
+    after: #( "apksigner: sign build/watering-round.apk" ).
+  ret "See jinnc, compile, packaging and signing verdicts".
+].
+
+;; Install (or replace) the APK on the one connected device or emulator.
+export install sdk: Text -> Text [
+  put := run named: "adb: install build/watering-round.apk" program: (sdk append: "/platform-tools/adb")
+    args: #( "install", "-r", "build/watering-round.apk" ).
+  ret "See the install verdict".
+].
+
+;; Start the app on the connected device or emulator.
+export run sdk: Text -> Text [
+  started := run named: "adb: start Watering round" program: (sdk append: "/platform-tools/adb")
+    args: #( "shell", "am", "start", "-n", "io.frogfish.jinn.demo.wateringround/android.app.NativeActivity" ).
+  ret "See the start verdict".
+].

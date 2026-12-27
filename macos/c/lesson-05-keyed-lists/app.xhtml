@@ -1,0 +1,17 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @type item { id: text, title: text, done: bool = false }
+  @state items: list of item
+  @state draft: text = ""
+  <h1>A small list, properly connected</h1>
+  <p class="intro">Add a task and mark it done. Every row keeps its own identity.</p>
+  <div class="surface stack">
+    <form j:on-submit="add" class="row"><label for="draft">New task</label><input class="field__input task-input" id="draft" name="title" type="text" placeholder="What would you like to do?" j:bind-value="draft"/><button class="btn btn--primary" id="add" type="submit">Add task</button></form>
+    <ul id="tasks" class="task-list">@for (item of items) key (item.id) {
+      <li class="task-row" j:class-done="item.done"><span>{{ item.title }} </span><button class="btn btn--secondary btn--small" id="{{ 'toggle-' + item.id }}" type="button" j:on-activate="toggle(item.id)">@if (item.done) {Undo} @else {Done}</button></li>
+    }</ul>
+    <p id="count" class="readout">{{ items.len }} {{ items.len | plural("task", "tasks") }} in your list.</p>
+  </div>
+</main>

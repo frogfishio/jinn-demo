@@ -1,0 +1,51 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The trip page, in plain elements wearing the kit's classes (alert, chip,
+     card, badge, btn). The cards are not here: the program creates one per
+     visible activity and removes it when a filter hides the activity. The
+     packing list is three details elements; the program keeps one open. -->
+<main xmlns="jinn:document:1" id="trip" class="trip">
+  <header class="trip__header">
+    <h1>Lakeside weekend</h1>
+    <p>Saturday 14 – Sunday 15 June · 8 people · Cabin by Lake Orla</p>
+  </header>
+
+  <div id="weather" class="alert alert--warning" aria-live="polite">
+    <div class="alert__content">
+      <strong class="alert__tone">Warning</strong>
+      <strong class="alert__title">Rain expected on Saturday afternoon</strong>
+      <div class="alert__body">Pick an indoor activity for the afternoon, or book the boat trip for the morning.</div>
+    </div>
+    <button id="weather-dismiss" type="button" class="alert__dismiss" aria-label="Dismiss the weather warning">×</button>
+  </div>
+
+  <section class="trip__activities" aria-label="Activities">
+    <div class="trip__toolbar">
+      <h2>Activities</h2>
+      <div id="filters" class="trip__filters" role="group" aria-label="Show activities">
+        <button id="filter-all" type="button" class="chip chip--on" aria-pressed="true"><img class="chip__tick chip__tick--light" src="kit-tick-light" alt=""/><img class="chip__tick chip__tick--dark" src="kit-tick-dark" alt=""/>All</button>
+        <button id="filter-outdoors" type="button" class="chip" aria-pressed="false"><img class="chip__tick chip__tick--light" src="kit-tick-light" alt=""/><img class="chip__tick chip__tick--dark" src="kit-tick-dark" alt=""/>Outdoors</button>
+        <button id="filter-indoors" type="button" class="chip" aria-pressed="false"><img class="chip__tick chip__tick--light" src="kit-tick-light" alt=""/><img class="chip__tick chip__tick--dark" src="kit-tick-dark" alt=""/>Indoors</button>
+      </div>
+      <p id="summary" class="trip__summary" role="status"></p>
+    </div>
+    <div id="cards" class="trip__cards"></div>
+  </section>
+
+  <section class="trip__packing">
+    <h2>Packing list</h2>
+    <p id="packing-note" class="trip__summary"></p>
+    <details id="pack-0" class="pack" open="">
+      <summary id="pack-0-header">Clothes</summary>
+      <ul id="pack-0-body"><li>Rain jacket</li><li>Walking boots</li><li>Swimwear for the lake</li></ul>
+    </details>
+    <details id="pack-1" class="pack">
+      <summary id="pack-1-header">Food and kitchen</summary>
+      <ul id="pack-1-body"><li>Breakfast for Sunday</li><li>Coffee and a camping stove</li><li>Snacks for the hike</li></ul>
+    </details>
+    <details id="pack-2" class="pack">
+      <summary id="pack-2-header">Shared gear</summary>
+      <ul id="pack-2-body"><li>First aid kit</li><li>Board games for a rainy afternoon</li><li>Two kayak dry bags</li></ul>
+    </details>
+  </section>
+</main>

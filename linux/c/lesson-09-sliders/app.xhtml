@@ -1,0 +1,13 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state volume: text = "50"
+  <h1>Find your volume</h1>
+  <p class="intro">A stepped slider and a visible readout share the same value.</p>
+  <div class="surface stack">
+    <kit-slider id="volume" label="Volume" value="{{ volume }}" minimum="0" maximum="100" step="5" value_text="{{ volume + '%' }}" j:on-change="changed"/>
+    <p id="readout" class="readout">Volume: {{ volume }}%</p>
+    <kit-button id="reset" j:on-press="reset">Set to 50%</kit-button>
+  </div>
+</main>

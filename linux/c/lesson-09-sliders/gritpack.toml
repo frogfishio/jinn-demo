@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+[package]
+name = "jinn-demo-lesson-09-sliders"
+version = "0.1.0"
+dialect = "c/c99"
+description = "Jinn example: lesson-09-sliders, a slider and a readout that share a value"
+license = "MIT"
+files = []
+
+[dependencies]
+"jinn-sdk" = { version = "=1.0.2", dialect = "native/sdk", target = "x86_64-unknown-linux-gnu" }

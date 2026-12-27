@@ -1,0 +1,35 @@
+lock_version = 6
+roots = ["jinn-sdk"]
+
+[[packages]]
+name = "jinn-sdk"
+version = "1.0.2"
+dialect = "native/sdk"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages.builds]]
+target = "aarch64-apple-darwin"
+storage_id = "01MAT80QV7FHG8DW0TZPEWAD73"
+capsule_sha256 = "a451cf81c7e74791d84ab0936ffa41645bcbef9508d2767704b2058660251161"
+
+[[packages.builds]]
+target = "aarch64-apple-ios"
+storage_id = "01MAT81TAMEG1VVBFH2C1J9Y64"
+capsule_sha256 = "2f6a4d7a2263d57ce4d6d717215784762ac98f2e9b1d22c6fc1f0459dadac10e"
+
+[[packages.builds]]
+target = "aarch64-apple-ios-sim"
+storage_id = "01MAT81YH2FFGRWXVQCGY1EVWZ"
+capsule_sha256 = "c2895e7b1c19ec60799f2078701d895569e4af0d2eb6e04f0d6532a2d6726d87"
+
+[[packages.builds]]
+target = "aarch64-linux-android"
+storage_id = "01MAT81M4KFG095CBTXX40ZERN"
+capsule_sha256 = "0efddf074a5b1a7b4c4b3e82aa4696f5ab43014abdd78f1117f85d1a63586b86"
+
+[[packages.builds]]
+target = "x86_64-unknown-linux-gnu"
+storage_id = "01MAT81ES3FS0TKMNK5C5B03TF"
+capsule_sha256 = "774a7890de6565f9ffcab689b2938d0ed9400753ccf4900c3fd4138a00bdeea7"

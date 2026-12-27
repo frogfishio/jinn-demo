@@ -1,0 +1,9 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page" data-theme="auto" data-scheme="auto">
+  @state name: text = ""
+  @state saved: int = 0
+  <kit-text-field id="name" label="Name" value="{{ name }}" placeholder="Who are you?"/>
+  <kit-button id="save" variant="primary" j:on-press="save">Save</kit-button>
+  <p id="summary">Saved {{ saved }} {{ saved | plural("time", "times") }} {{ name }}</p>
+</main>

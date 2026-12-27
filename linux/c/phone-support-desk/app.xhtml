@@ -1,0 +1,128 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" id="page" class="desk" data-theme="fluent" data-scheme="light">
+  @style("app.css")
+  @type call_row { id: text, caller: text, issue: text, wait: text }
+  @type logged_row { id: text, caller: text, outcome: text, time: text }
+  @state tab: text = "waiting"
+  @state waiting: list of call_row
+  @state held: list of call_row
+  @state logged: list of logged_row
+  @state waiting_label: text = "Waiting"
+  @state held_label: text = "On hold"
+  @state logged_label: text = "Logged today"
+  @state status: text = ""
+  @state on_call: bool = false
+  @state caller: text = ""
+  @state caller_detail: text = ""
+  @state issue: text = ""
+  @state reason: text = ""
+  @state reason_error: text = ""
+  @state priority: text = "normal"
+  @state notes: text = ""
+  @state notes_error: text = ""
+  @state transfer_open: bool = false
+  @state confirm_open: bool = false
+  <header class="desk__top">
+    <div class="desk__title">
+      <h1>Phone support desk</h1>
+      <p id="status" class="desk__status">{{ status }}</p>
+    </div>
+    <div class="desk__keys">
+      <span><span class="desk__key">F2</span> answer next</span>
+      <span><span class="desk__key">F4</span> hold or resume</span>
+      <span><span class="desk__key">F6</span> queue or call</span>
+      <span><span class="desk__key">F8</span> log</span>
+      <span><span class="desk__key">F9</span> end call</span>
+    </div>
+  </header>
+  <div class="desk__body">
+    <section class="desk__queue">
+      <kit-tabs label="Call queue">
+        <kit-tab id="tab-waiting" panel="panel-waiting" value="waiting" selected="{{ tab == 'waiting' }}" j:on-select="choose_tab">{{ waiting_label }}</kit-tab>
+        <kit-tab id="tab-held" panel="panel-held" value="held" selected="{{ tab == 'held' }}" j:on-select="choose_tab">{{ held_label }}</kit-tab>
+        <kit-tab id="tab-logged" panel="panel-logged" value="logged" selected="{{ tab == 'logged' }}" j:on-select="choose_tab">{{ logged_label }}</kit-tab>
+      </kit-tabs>
+      <kit-tab-panel id="panel-waiting" tab="tab-waiting" tabindex="-1" active="{{ tab == 'waiting' }}">
+        @if (waiting.len == 0) {
+          <p id="waiting-empty" class="desk__muted">Nobody is waiting. The queue is clear.</p>
+        }
+        <kit-list navigation="vertical">
+          @for (c of waiting) key (c.id) {
+            <kit-list-action id="{{ 'call-' + c.id }}" value="{{ c.id }}" title="{{ c.caller }}" subtitle="{{ c.issue }}" trailing="{{ c.wait }}" j:on-press="answer"/>
+          }
+        </kit-list>
+      </kit-tab-panel>
+      <kit-tab-panel id="panel-held" tab="tab-held" tabindex="-1" active="{{ tab == 'held' }}">
+        @if (held.len == 0) {
+          <p id="held-empty" class="desk__muted">No callers on hold.</p>
+        }
+        <kit-list navigation="vertical">
+          @for (c of held) key (c.id) {
+            <kit-list-action id="{{ 'held-' + c.id }}" value="{{ c.id }}" title="{{ c.caller }}" subtitle="{{ c.issue }}" trailing="{{ c.wait }}" j:on-press="answer"/>
+          }
+        </kit-list>
+      </kit-tab-panel>
+      <kit-tab-panel id="panel-logged" tab="tab-logged" tabindex="0" active="{{ tab == 'logged' }}">
+        @if (logged.len == 0) {
+          <p id="logged-empty" class="desk__muted">Nothing logged yet.</p>
+        }
+        <ul class="desk__logged">
+          @for (l of logged) key (l.id) {
+            <li>
+              <span class="desk__logged-caller">{{ l.caller }}</span>
+              <span class="desk__muted">{{ l.outcome }}, {{ l.time }}</span>
+            </li>
+          }
+        </ul>
+      </kit-tab-panel>
+    </section>
+    <section class="desk__call">
+      @if (on_call) {
+        <div class="desk__caller">
+          <h2 id="caller">{{ caller }}</h2>
+          <p class="desk__muted">{{ caller_detail }}</p>
+          <p>{{ issue }}</p>
+        </div>
+        <kit-select id="field-reason" label="Reason for the call" error="{{ reason_error }}" value="{{ reason }}" j:on-change="set_reason">
+          <option value="">Choose a reason</option>
+          <option value="fault">Line fault</option>
+          <option value="billing">Billing query</option>
+          <option value="move">Moving house</option>
+          <option value="router">Router or equipment</option>
+          <option value="cancel">Cancelling service</option>
+        </kit-select>
+        <kit-radio-group label="Priority">
+          <div class="desk__radios">
+            <kit-radio id="priority-low" name="priority" value="low" checked="{{ priority == 'low' }}" j:on-select="set_priority">Low</kit-radio>
+            <kit-radio id="priority-normal" name="priority" value="normal" checked="{{ priority == 'normal' }}" j:on-select="set_priority">Normal</kit-radio>
+            <kit-radio id="priority-urgent" name="priority" value="urgent" checked="{{ priority == 'urgent' }}" j:on-select="set_priority">Urgent, engineer today</kit-radio>
+          </div>
+        </kit-radio-group>
+        <kit-textarea id="field-notes" label="Call notes" rows="4" error="{{ notes_error }}" value="{{ notes }}" j:on-change="edit_notes"/>
+        <div class="desk__actions">
+          <kit-button id="log-call" variant="primary" j:on-press="log_call">Log call</kit-button>
+          <kit-menu-button id="transfer" menu="transfer-menu" expanded="{{ transfer_open }}" j:on-open="open_transfer">Transfer</kit-menu-button>
+          <kit-button id="hold" j:on-press="hold_call">Hold</kit-button>
+          <kit-button id="end-call" variant="destructive" j:on-press="ask_end">End call</kit-button>
+        </div>
+        <kit-menu id="transfer-menu" anchor="transfer" label="Transfer to" open="{{ transfer_open }}" j:on-close="close_transfer">
+          <kit-menu-item id="transfer-billing" value="Billing team" j:on-select="transfer_to">Billing team</kit-menu-item>
+          <kit-menu-item id="transfer-engineers" value="Field engineers" j:on-select="transfer_to">Field engineers</kit-menu-item>
+          <kit-menu-item id="transfer-retentions" value="Retentions" j:on-select="transfer_to">Retentions</kit-menu-item>
+          <kit-menu-item id="transfer-supervisor" value="Duty supervisor" j:on-select="transfer_to">Duty supervisor</kit-menu-item>
+        </kit-menu>
+      } @else {
+        <div id="no-call" class="desk__idle">
+          <h2>No call in progress</h2>
+          <p class="desk__muted">Press F2 to answer the next caller, or Tab to the queue and press Enter on a row.</p>
+        </div>
+      }
+    </section>
+  </div>
+  <kit-dialog id="confirm-end" title="End this call without logging it?" open="{{ confirm_open }}" j:on-close="keep_talking">
+    <p id="confirm-text">{{ caller }} will be cut off and your notes will not be saved.</p>
+    <kit-button j:slot="actions" id="confirm-keep" j:on-press="keep_talking">Keep talking</kit-button>
+    <kit-button j:slot="actions" id="confirm-end-call" variant="destructive" j:on-press="end_call">End without logging</kit-button>
+  </kit-dialog>
+</main>

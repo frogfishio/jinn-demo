@@ -1,0 +1,74 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" id="page" class="kit-page climate" data-theme="material" data-scheme="light">
+  @style("app.css")
+  @type room_row { id: text, name: text, now: text, target: text, status: text, heating: bool }
+  @state rooms: list of room_row
+  @state room: text = "lounge"
+  @state room_name: text = ""
+  @state room_status: text = ""
+  @state heat_on: bool = true
+  @state away: bool = false
+  @state target: text = "21.0"
+  @state target_text: text = ""
+  @state warm_from: text = "7.0"
+  @state warm_until: text = "22.5"
+  @state warm_from_text: text = ""
+  @state warm_until_text: text = ""
+  @state hours_text: text = ""
+  @state night: text = "17.0"
+  @state night_current: text = ""
+  @state night_error: text = ""
+  @state night_down: bool = true
+  @state night_up: bool = true
+  @state boost_text: text = ""
+  @state boost_down: bool = false
+  @state boost_up: bool = true
+  @state estimate: text = ""
+  @state estimate_detail: text = ""
+  <header class="climate__header">
+    <h1>Home climate</h1>
+    <p class="climate__muted">Flat 3B · Outside 6 °C, light rain</p>
+  </header>
+  <section class="climate__card climate__estimate" role="status" aria-label="Today">
+    <span class="climate__estimate-label">Estimated today</span>
+    <strong id="estimate" class="climate__estimate-value">{{ estimate }}</strong>
+    <span id="estimate-detail" class="climate__muted">{{ estimate_detail }}</span>
+    <span id="away-switch" class="climate__switch"><kit-switch label="Away mode" checked="{{ away }}" j:on-change="away_changed"/></span>
+  </section>
+  <div id="room-picker">
+    <kit-segmented label="Room">
+      @for (r of rooms) key (r.id) {
+      <kit-segment value="{{ r.id }}" selected="{{ room == r.id }}" j:on-select="pick_room">{{ r.name }}</kit-segment>
+      }
+    </kit-segmented>
+  </div>
+  <section class="climate__card" aria-label="Room settings">
+    <div class="climate__room-head">
+      <div>
+        <h2 id="room-name">{{ room_name }}</h2>
+        <p id="room-status" class="climate__muted">{{ room_status }}</p>
+      </div>
+      <span id="heat-switch" class="climate__switch"><kit-switch label="Heat" checked="{{ heat_on }}" disabled="{{ away }}" j:on-change="heat_changed"/></span>
+    </div>
+    <kit-slider id="target" label="Target temperature" value="{{ target }}" minimum="15.0" maximum="25.0" step="0.5" value_text="{{ target_text }}" helper="{{ target_text }}" disabled="{{ away || !heat_on }}" j:on-change="target_changed"/>
+    <kit-divider/>
+    <h3>Schedule</h3>
+    <kit-range id="hours" label="Heating" lower="{{ warm_from }}" upper="{{ warm_until }}" minimum="0.0" maximum="24.0" step="0.5" lower_label="starts" upper_label="ends" lower_text="{{ warm_from_text }}" upper_text="{{ warm_until_text }}" helper="{{ hours_text }}" disabled="{{ away || !heat_on }}" j:on-lower_change="warm_from_changed" j:on-upper_change="warm_until_changed"><span>Warm hours</span></kit-range>
+    <kit-number-field id="night" label="Night setback (°C)" value="{{ night }}" minimum="12.0" maximum="20.0" current="{{ night_current }}" can_decrease="{{ night_down }}" can_increase="{{ night_up }}" helper="Held outside the warm hours" error="{{ night_error }}" disabled="{{ away || !heat_on }}" j:on-change="night_edited" j:on-step="night_step"/>
+    <kit-stepper id="boost" label="Boost" value="{{ boost_text }}" can_decrease="{{ boost_down }}" can_increase="{{ boost_up }}" disabled="{{ away || !heat_on }}" decrease_label="Shorten" increase_label="Lengthen" j:on-step="boost_step"/>
+  </section>
+  <section class="climate__overview" aria-label="All rooms">
+    <h3>All rooms</h3>
+    <ul class="climate__rooms">
+      @for (r of rooms) key (r.id) {
+      <li id="{{ 'row-' + r.id }}" class="climate__room" j:class-climate__room--off="!r.heating">
+        <span class="climate__room-name">{{ r.name }}</span>
+        <span id="{{ 'row-' + r.id + '-target' }}" class="climate__room-target">{{ r.target }}</span>
+        <span class="climate__muted">Now {{ r.now }}</span>
+        <span id="{{ 'row-' + r.id + '-status' }}" class="climate__room-status">{{ r.status }}</span>
+      </li>
+      }
+    </ul>
+  </section>
+</main>

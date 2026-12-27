@@ -1,0 +1,20 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state showing: bool = false
+  @state note: text = "A draft worth keeping."
+  @state message: text = "Your draft is safe."
+  <h1>A clear moment to decide</h1>
+  <p class="intro">Make a change, then choose whether to discard it.</p>
+  <div class="surface stack">
+    <kit-text-field id="note" label="Draft note" value="{{ note }}"/>
+    <kit-button id="open" j:on-press="show">Discard draft…</kit-button>
+    <p id="readout" class="readout">{{ message }}</p>
+    <kit-dialog id="confirm" title="Discard this draft?" open="{{ showing }}" j:on-close="dismiss">
+      <p>Your note will be cleared when you choose Discard.</p>
+      <kit-button id="cancel" j:slot="actions" j:on-press="dismiss">Keep editing</kit-button>
+      <kit-button id="discard" j:slot="actions" variant="destructive" j:on-press="discard">Discard</kit-button>
+    </kit-dialog>
+  </div>
+</main>

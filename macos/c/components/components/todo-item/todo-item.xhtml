@@ -1,0 +1,14 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<li xmlns:j="jinn:build:1" data-done="{{ done }}">
+  @prop title: text
+  @prop done: bool = false
+  {{-- A literal prop (`done="true"`) folds at build time; nothing stays dynamic. --}}
+  <icon-button icon="+" label="Toggle {{ title }}"/>
+  <span class="title">{{ title }}</span>
+  <span class="detail"><j:slot><small>no details</small></j:slot></span>
+  <span class="actions"><j:slot name="actions"><small class="hint">{none}</small></j:slot></span>
+  @if (done) {
+    <small class="hint">done</small>
+  }
+</li>

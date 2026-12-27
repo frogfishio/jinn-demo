@@ -1,0 +1,24 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The notebook: a list of notes beside an editor. The list is empty and
+     the textarea has no text yet; the program creates those nodes. The
+     list's selection-navigation lets ArrowUp/ArrowDown, Home and End move
+     between the notes' buttons, activating the one reached. -->
+<main xmlns="jinn:document:1" id="app" class="notebook">
+  <aside class="notebook__side">
+    <h1 class="kit-title">Garden club</h1>
+    <ul id="notes" class="notes" selection-navigation="vertical" aria-label="Notes"></ul>
+    <button id="new-note" type="button" class="btn btn--secondary btn--regular">New note</button>
+  </aside>
+  <section class="notebook__editor" aria-label="Editor">
+    <div class="field field--text">
+      <label class="field__label" for="title">Title</label>
+      <input id="title" class="field__input" type="text" placeholder="Untitled"/>
+    </div>
+    <div class="field">
+      <label class="field__label" for="body">Note</label>
+      <textarea id="body" class="field__input field__input--multiline" rows="10"></textarea>
+    </div>
+    <p id="status" class="kit-caption"></p>
+  </section>
+</main>

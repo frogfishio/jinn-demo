@@ -1,0 +1,324 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/*
+ * The iOS host: one UIView that shows jinn's CPU frame and feeds it touches.
+ *
+ * Everything about the page lives in C (screen.c, trip.c, and app.c that
+ * jinnc generates). This file only does what needs UIKit:
+ *
+ *   - reads the fonts from the app bundle and hands them over as bytes;
+ *   - reports the view's size in device pixels, the screen scale and the
+ *     safe-area insets whenever the layout changes (launch, rotation);
+ *   - passes the primary touch on, converted to device pixels;
+ *   - runs a CADisplayLink only while something is happening, and shows each
+ *     new frame as the layer's contents (a CGImage of the frame's pixels).
+ *
+ * Launched with `-replay N`, the app plays the first N steps of a scripted
+ * session (taps, a drag, a rotation) through the same touch method UIKit's
+ * touch callbacks use, and logs each step.
+ */
+#import <QuartzCore/QuartzCore.h>
+#import <UIKit/UIKit.h>
+
+#include "screen.h"
+
+/* ---- the view ----------------------------------------------------------------------- */
+
+@interface JinnView : UIView
+- (void)touchPhase:(int)phase at:(CGPoint)point time:(NSTimeInterval)time;
+- (BOOL)centerOf:(const char *)attr value:(const char *)value tag:(const char *)tag
+            text:(const char *)text point:(CGPoint *)point;
+@end
+
+@implementation JinnView {
+  Screen *_screen;
+  CADisplayLink *_link;
+  UITouch *_primary;
+  CGColorSpaceRef _space;
+  int _frames;
+}
+
+static NSData *bundleFont(NSString *name) {
+  NSString *path = [[NSBundle mainBundle] pathForResource:name ofType:@"ttf" inDirectory:@"fonts"];
+  NSData *data = path ? [NSData dataWithContentsOfFile:path] : nil;
+  if (!data) NSLog(@"trip-planner: font %@ is missing from the app bundle", name);
+  return data;
+}
+
+- (instancetype)initWithFrame:(CGRect)frame {
+  self = [super initWithFrame:frame];
+  if (!self) return nil;
+  /* Noto Sans Regular first: it is the default family. Bold for headings. */
+  NSData *regular = bundleFont(@"NotoSans-Regular"), *bold = bundleFont(@"NotoSans-Bold");
+  if (regular && bold) {
+    ScreenFont fonts[2] = {{regular.bytes, regular.length}, {bold.bytes, bold.length}};
+    _screen = screen_new(fonts, 2);
+  }
+  if (!_screen) NSLog(@"trip-planner: the screen could not be created");
+  _space = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+  self.backgroundColor = UIColor.whiteColor;
+  self.layer.contentsGravity = kCAGravityTopLeft;
+  _link = [CADisplayLink displayLinkWithTarget:self selector:@selector(tick:)];
+  _link.paused = YES;
+  [_link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
+  return self;
+}
+
+- (void)dealloc {
+  [_link invalidate];
+  screen_free(_screen);
+  CGColorSpaceRelease(_space);
+}
+
+- (CGFloat)scale {
+  return self.window ? self.window.screen.scale : UIScreen.mainScreen.scale;
+}
+
+/* Size, scale or insets changed (first layout, rotation): tell the screen. */
+- (void)layoutSubviews {
+  [super layoutSubviews];
+  if (!_screen) return;
+  CGFloat scale = self.scale;
+  UIEdgeInsets in = self.safeAreaInsets;
+  self.layer.contentsScale = scale;
+  screen_set_viewport(_screen, (uint32_t)lround(self.bounds.size.width * scale),
+                      (uint32_t)lround(self.bounds.size.height * scale), (float)scale,
+                      (float)in.top, (float)in.right, (float)in.bottom, (float)in.left);
+  [self wake];
+}
+
+- (void)safeAreaInsetsDidChange {
+  [super safeAreaInsetsDidChange];
+  [self setNeedsLayout];
+}
+
+- (void)wake {
+  _link.paused = NO;
+}
+
+/* One display refresh: update the screen; sleep again once it is idle. */
+- (void)tick:(CADisplayLink *)link {
+  JinnFrame frame;
+  if (screen_update(_screen, CACurrentMediaTime() * 1000.0, &frame)) [self present:&frame];
+  if (!screen_busy(_screen)) _link.paused = YES;
+}
+
+/* The frame's pixels are 0RGB words: on this little-endian CPU, BGRX bytes. */
+- (void)present:(const JinnFrame *)frame {
+  if (!frame->pixels) return;
+  size_t bytes_per_row = (size_t)frame->stride_pixels * 4;
+  CFDataRef data = CFDataCreate(NULL, (const UInt8 *)frame->pixels, bytes_per_row * frame->height);
+  CGDataProviderRef provider = CGDataProviderCreateWithCFData(data);
+  CGImageRef image = CGImageCreate(frame->width, frame->height, 8, 32, bytes_per_row, _space,
+                                   kCGBitmapByteOrder32Little | kCGImageAlphaNoneSkipFirst,
+                                   provider, NULL, false, kCGRenderingIntentDefault);
+  [CATransaction begin];
+  [CATransaction setDisableActions:YES];
+  self.layer.contents = (__bridge id)image;
+  [CATransaction commit];
+  CGImageRelease(image);
+  CGDataProviderRelease(provider);
+  CFRelease(data);
+  if (_frames++ == 0)
+    NSLog(@"trip-planner: first frame %ux%u px at scale %.0f", frame->width, frame->height,
+          self.scale);
+}
+
+/* ---- touches: the primary finger only ----------------------------------------------- */
+
+/* The one entry for touches, real or replayed: a point in this view's
+ * coordinates (UIKit points, which are CSS px) and a time in seconds. */
+- (void)touchPhase:(int)phase at:(CGPoint)point time:(NSTimeInterval)time {
+  CGFloat scale = self.scale;
+  screen_touch(_screen, phase, (float)(point.x * scale), (float)(point.y * scale), time * 1000.0);
+  [self wake];
+}
+
+- (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+  if (_primary) return;
+  _primary = touches.anyObject;
+  [self touchPhase:SCREEN_TOUCH_BEGAN at:[_primary locationInView:self] time:_primary.timestamp];
+}
+
+- (void)touchesMoved:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+  if (![touches containsObject:_primary]) return;
+  [self touchPhase:SCREEN_TOUCH_MOVED at:[_primary locationInView:self] time:_primary.timestamp];
+}
+
+- (void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+  if (![touches containsObject:_primary]) return;
+  [self touchPhase:SCREEN_TOUCH_ENDED at:[_primary locationInView:self] time:_primary.timestamp];
+  _primary = nil;
+}
+
+- (void)touchesCancelled:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+  if (![touches containsObject:_primary]) return;
+  [self touchPhase:SCREEN_TOUCH_CANCELLED at:[_primary locationInView:self]
+              time:_primary.timestamp];
+  _primary = nil;
+}
+
+- (BOOL)centerOf:(const char *)attr value:(const char *)value tag:(const char *)tag
+            text:(const char *)text point:(CGPoint *)point {
+  float x = 0, y = 0;
+  if (!screen_find(_screen, attr, value, tag, text, &x, &y)) return NO;
+  *point = CGPointMake(x, y);
+  return YES;
+}
+
+@end
+
+/* ---- the controller ----------------------------------------------------------------- */
+
+@interface TripController : UIViewController
+@end
+
+@implementation TripController
+- (void)loadView {
+  self.view = [[JinnView alloc] initWithFrame:UIScreen.mainScreen.bounds];
+}
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations {
+  return UIInterfaceOrientationMaskAllButUpsideDown;
+}
+- (UIStatusBarStyle)preferredStatusBarStyle {
+  return UIStatusBarStyleDarkContent;
+}
+@end
+
+/* ---- the scripted replay ------------------------------------------------------------ */
+
+typedef enum { STEP_TAP, STEP_DRAG, STEP_ROTATE } StepKind;
+
+typedef struct {
+  StepKind kind;
+  const char *what;
+  const char *attr, *value; /* the element: an attribute and its value */
+  const char *tag, *text;   /* optionally the `tag` inside it with this text */
+  CGFloat dy;               /* STEP_DRAG: how far the finger moves, in points */
+} Step;
+
+static const Step replay_steps[] = {
+    {STEP_TAP, "book the morning boat trip", "id", "book-boat", NULL, NULL, 0},
+    {STEP_TAP, "dismiss the weather warning", "aria-label", "Dismiss the weather warning", NULL, NULL, 0},
+    {STEP_TAP, "show indoor activities", "id", "filters", "button", "Indoors", 0},
+    {STEP_TAP, "book the pottery workshop", "id", "book-pottery", NULL, NULL, 0},
+    {STEP_DRAG, "drag the list up to the packing list", NULL, NULL, NULL, NULL, -360},
+    {STEP_TAP, "open Food and kitchen", "id", "pack-food-header", NULL, NULL, 0},
+    {STEP_TAP, "show all activities", "id", "filters", "button", "All", 0},
+    {STEP_ROTATE, "rotate to landscape", NULL, NULL, NULL, NULL, 0},
+};
+
+@interface Replay : NSObject
+- (instancetype)initWithView:(JinnView *)view steps:(NSInteger)count;
+- (void)start;
+@end
+
+@implementation Replay {
+  JinnView *_view;
+  NSInteger _count, _next;
+}
+
+- (instancetype)initWithView:(JinnView *)view steps:(NSInteger)count {
+  self = [super init];
+  _view = view;
+  _count = MIN(count, (NSInteger)(sizeof replay_steps / sizeof replay_steps[0]));
+  return self;
+}
+
+- (void)start {
+  NSLog(@"replay: %ld of %zu steps", (long)_count, sizeof replay_steps / sizeof replay_steps[0]);
+  [self after:1.0 run:^{ [self step]; }];
+}
+
+- (void)after:(NSTimeInterval)seconds run:(dispatch_block_t)block {
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(seconds * NSEC_PER_SEC)),
+                 dispatch_get_main_queue(), block);
+}
+
+/* A touch phase through the view's touch method, stamped now. */
+- (void)touch:(int)phase at:(CGPoint)p {
+  [_view touchPhase:phase at:p time:CACurrentMediaTime()];
+}
+
+- (void)step {
+  if (_next >= _count) {
+    NSLog(@"replay: done after %ld steps", (long)_count);
+    return;
+  }
+  const Step *s = &replay_steps[_next++];
+  NSInteger n = _next;
+  CGPoint p;
+  switch (s->kind) {
+  case STEP_TAP: {
+    if (![_view centerOf:s->attr value:s->value tag:s->tag text:s->text point:&p]) {
+      NSLog(@"replay %ld: %s: NOT FOUND on screen; stopping", (long)n, s->what);
+      return;
+    }
+    NSLog(@"replay %ld: %s: tap at (%.1f, %.1f)", (long)n, s->what, p.x, p.y);
+    [self touch:SCREEN_TOUCH_BEGAN at:p];
+    [self after:0.12 run:^{ [self touch:SCREEN_TOUCH_ENDED at:p]; }];
+    break;
+  }
+  case STEP_DRAG: {
+    CGSize size = _view.bounds.size;
+    CGPoint from = CGPointMake(size.width / 2, size.height * 0.7);
+    NSLog(@"replay %ld: %s: drag from (%.1f, %.1f) by %.0f", (long)n, s->what, from.x, from.y,
+          s->dy);
+    [self touch:SCREEN_TOUCH_BEGAN at:from];
+    for (int i = 1; i <= 12; i++) {
+      CGPoint at = CGPointMake(from.x, from.y + s->dy * i / 12);
+      [self after:0.016 * i run:^{ [self touch:SCREEN_TOUCH_MOVED at:at]; }];
+    }
+    CGPoint to = CGPointMake(from.x, from.y + s->dy);
+    [self after:0.016 * 12 + 0.008 run:^{ [self touch:SCREEN_TOUCH_ENDED at:to]; }];
+    break;
+  }
+  case STEP_ROTATE: {
+    NSLog(@"replay %ld: %s", (long)n, s->what);
+    if (@available(iOS 16.0, *)) {
+      UIWindowScene *scene = _view.window.windowScene;
+      UIWindowSceneGeometryPreferencesIOS *prefs = [[UIWindowSceneGeometryPreferencesIOS alloc]
+          initWithInterfaceOrientations:UIInterfaceOrientationMaskLandscapeRight];
+      [scene requestGeometryUpdateWithPreferences:prefs
+                                     errorHandler:^(NSError *error) {
+                                       NSLog(@"replay: rotation refused: %@", error);
+                                     }];
+    } else {
+      NSLog(@"replay: rotation needs iOS 16");
+    }
+    break;
+  }
+  }
+  [self after:1.2 run:^{ [self step]; }];
+}
+
+@end
+
+/* ---- the application ---------------------------------------------------------------- */
+
+@interface AppDelegate : UIResponder <UIApplicationDelegate>
+@property(nonatomic, strong) UIWindow *window;
+@property(nonatomic, strong) Replay *replay;
+@end
+
+@implementation AppDelegate
+- (BOOL)application:(UIApplication *)application
+    didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+  TripController *controller = [[TripController alloc] init];
+  self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+  self.window.rootViewController = controller;
+  [self.window makeKeyAndVisible];
+  NSInteger steps = [NSUserDefaults.standardUserDefaults integerForKey:@"replay"];
+  if (steps > 0) {
+    self.replay = [[Replay alloc] initWithView:(JinnView *)controller.view steps:steps];
+    [self.replay start];
+  }
+  return YES;
+}
+@end
+
+int main(int argc, char *argv[]) {
+  @autoreleasepool {
+    return UIApplicationMain(argc, argv, nil, NSStringFromClass([AppDelegate class]));
+  }
+}

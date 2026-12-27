@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# The Jinn SDK that the jinn-rs crate links, installed by `gritpack sync`
+# under packages/. The crate itself comes from Cargo (see Cargo.toml).
+[package]
+name = "jinn-demo-rust-trip-planner"
+version = "0.1.0"
+dialect = "rust/2021"
+description = "Jinn example in Rust: trip-planner, a weekend away in cards, chips and an accordion"
+license = "MIT"
+files = []
+
+[dependencies]
+"jinn-sdk" = { version = "=1.0.2", dialect = "native/sdk", target = "aarch64-apple-darwin" }

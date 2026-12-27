@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* A fixed header with the add field, the list scrolling below it, a footer. */
+.shop { display: flex; flex-direction: column; height: 100%; }
+.shop .block-mobile-shell { border-width: 0; background-color: var(--kit-header-bg); }
+.shop .block-mobile-shell__header { padding: 8px 16px 12px 16px; border-bottom: 1px solid var(--kit-header-border); }
+.shop .block-mobile-shell__body { padding: 8px 16px 24px 16px; background-color: var(--kit-bg); }
+.shop .block-mobile-shell__footer { padding: 10px 16px; border-top: 1px solid var(--kit-header-border); }
+
+.shop__header h1 { margin: 0; font-size: 28px; font-weight: 700; }
+.shop__header p { margin: 2px 0 10px 0; color: var(--kit-fg-muted); font-size: 15px; }
+.shop__add { display: flex; flex-direction: row; align-items: flex-end; gap: 10px; }
+.shop__add .field { flex: 1; }
+.shop__add .btn { min-width: 72px; min-height: 44px; }
+
+.shop__list { margin: 0; padding: 0; list-style: none; }
+.shop__row { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--kit-divider); }
+.shop__row .check { flex: 1; min-height: 44px; display: flex; align-items: center; }
+.shop__note { color: var(--kit-fg-muted); font-size: 15px; }
+.shop__row--done .check__label { color: var(--kit-fg-muted); text-decoration: line-through; }
+
+.shop__footer { display: flex; flex-direction: row; justify-content: flex-end; }
+.shop__footer .btn { min-height: 44px; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .shop .block-mobile-shell__header { padding-top: 4px; padding-bottom: 8px; }
+  .shop__header h1 { font-size: 22px; }
+  .shop__header p { display: none; }
+}

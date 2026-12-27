@@ -1,0 +1,20 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @include("jinn:core/temporal")
+  @state heading: text = ""
+  @state mode: text = "days"
+  @state heading_label: text = "Choose month"
+  @state active_id: text = ""
+  @state selected: text = "Choose a day"
+  @state weeks: list of kit_calendar_week
+  @state weekdays: list of kit_weekday
+  @state periods: list of kit_calendar_period_row
+  <h1>Choose a day for your idea</h1>
+  <p class="intro">Browse without committing. Select a date when it feels right.</p>
+  <div class="surface stack">
+    <kit-calendar label="Choose a day" heading="{{ heading }}" weeks="{{ weeks }}" weekdays="{{ weekdays }}" periods="{{ periods }}" active_id="{{ active_id }}" mode="{{ mode }}" heading_label="{{ heading_label }}" j:on-zoom="zoom" j:on-browse="browse" j:on-navigate="navigate" j:on-select="choose"/>
+    <p id="readout" class="readout">Selected date: {{ selected }}</p>
+  </div>
+</main>

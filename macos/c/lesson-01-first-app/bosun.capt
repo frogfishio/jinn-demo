@@ -1,0 +1,64 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and run lesson-01-first-app.
+
+module Lesson01FirstApp::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to C with the SDK's jinnc, a C++17 syntax check of the generated C, then
+;; each link mode built and run; the program checks itself. A failed step skips
+;; everything that depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/aarch64-apple-darwin/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
+             "--components", "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/components" ).
+  (page passed) ifTrue: [
+    cxx := run named: "c++17: generated C syntax check" program: "c++"
+      args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
+               "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+               "build/gen/app.c" ).
+    dynamic := run named: "cc: dynamic libjinn" program: "cc"
+      args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+               "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+               "main.c", "build/gen/app.c",
+               "-L", "packages/jinn-sdk/aarch64-apple-darwin/sdk/lib", "-ljinn",
+               "-Wl,-rpath,@executable_path/../packages/jinn-sdk/aarch64-apple-darwin/sdk/lib",
+               "-o", "build/lesson-01-first-app-dynamic" ).
+    static := run named: "cc: static libjinn.a" program: "cc"
+      args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+               "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+               "main.c", "build/gen/app.c",
+               "packages/jinn-sdk/aarch64-apple-darwin/sdk/lib/libjinn.a",
+               "-framework", "CoreFoundation", "-liconv", "-lm",
+               "-o", "build/lesson-01-first-app-static" ).
+    (dynamic passed) ifTrue: [
+      outDynamic := run named: "mkdir: dynamic output" program: "mkdir"
+        args: #( "-p", "build/out-dynamic" ).
+      ranDynamic := run named: "lesson-01-first-app (dynamic)" program: "build/lesson-01-first-app-dynamic"
+        args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts", "build/out-dynamic" ).
+      (static passed) ifTrue: [
+        outStatic := run named: "mkdir: static output" program: "mkdir"
+          args: #( "-p", "build/out-static" ).
+        ranStatic := run named: "lesson-01-first-app (static)" program: "build/lesson-01-first-app-static"
+          args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts", "build/out-static" ).
+        ((ranDynamic passed) and: (ranStatic passed)) ifTrue: [
+          f1 := run named: "Frame 01-start identical" program: "cmp"
+            args: #( "build/out-dynamic/01-start.ppm", "build/out-static/01-start.ppm" ).
+          f2 := run named: "Frame 02-saved-twice identical" program: "cmp"
+            args: #( "build/out-dynamic/02-saved-twice.ppm", "build/out-static/02-saved-twice.ppm" ).
+        ].
+      ].
+    ].
+  ].
+  ret "See jinnc, compile, run and frame comparison verdicts".
+].

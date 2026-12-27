@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# What a build writes: generated C, static output, binaries, frames.
+build/
+target/
+# Installed by `gritpack sync`.
+packages/
+.gritpack/
+# Bosun's run records.
+.bosun/
+# Editors and operating systems.
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+# Local only.
+.observer/
+bar/

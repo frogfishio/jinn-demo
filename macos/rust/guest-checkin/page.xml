@@ -1,0 +1,61 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The front desk's check-in screen: plain form controls wearing the kit's
+     classes (field, select, alert, validation-summary, card, btn). Error
+     lines, the problem list, the confirmation and the arrivals list start
+     empty or hidden; the program fills and shows them with patches. -->
+<main xmlns="jinn:document:1" id="app" class="kit-page">
+  <header class="desk">
+    <h1 class="kit-title">Harbour House · Front desk</h1>
+    <span id="arrivals" class="badge badge--neutral"></span>
+  </header>
+
+  <div id="problems" class="alert alert--danger validation-summary" role="group" tabindex="-1" hidden="">
+    <h2 class="validation-summary__title">Check the form</h2>
+    <ul id="problem-list" class="validation-summary__list"></ul>
+  </div>
+
+  <div id="done" class="alert alert--success" role="status" hidden="">
+    <div class="alert__content">
+      <strong class="alert__title">Checked in</strong>
+      <div id="done-text" class="alert__body"></div>
+    </div>
+  </div>
+
+  <form id="checkin" class="card checkin" novalidate="">
+    <h2 class="card__title">Arriving guest</h2>
+    <div id="name-field" class="field field--text">
+      <label class="field__label" for="name">Full name</label>
+      <input id="name" class="field__input" type="text" name="name" autocomplete="name"/>
+      <small id="name-error" class="field__helper field__description field__error" hidden=""></small>
+    </div>
+    <div id="email-field" class="field field--text">
+      <label class="field__label" for="email">Email</label>
+      <input id="email" class="field__input" type="email" name="email" autocomplete="email"/>
+      <small id="email-error" class="field__helper field__description field__error" hidden=""></small>
+    </div>
+    <div class="pair">
+      <div class="select field">
+        <label class="field__label" for="room">Room</label>
+        <select id="room" class="select__control" name="room">
+          <option id="room-single" value="single" selected="">Single</option>
+          <option id="room-double" value="double">Double</option>
+          <option id="room-suite" value="suite">Harbour suite</option>
+        </select>
+      </div>
+      <div id="nights-field" class="field field--text">
+        <label class="field__label" for="nights">Nights</label>
+        <input id="nights" class="field__input" type="number" name="nights" value="1" min="1" max="14"/>
+        <small id="nights-error" class="field__helper field__description field__error" hidden=""></small>
+      </div>
+    </div>
+    <label class="choice"><input id="breakfast" type="checkbox" name="breakfast"/> Breakfast included</label>
+    <div id="rules-field" class="field">
+      <label class="choice"><input id="rules" type="checkbox" name="rules"/> The guest accepts the house rules</label>
+      <small id="rules-error" class="field__helper field__description field__error" hidden=""></small>
+    </div>
+    <button id="submit" type="submit" class="btn btn--primary btn--regular">Check in</button>
+  </form>
+
+  <ul id="guests" class="guests"></ul>
+</main>

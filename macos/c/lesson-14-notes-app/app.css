@@ -1,0 +1,63 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+.notes-app { display: flex; flex-direction: column; gap: 18px; padding: 24px; height: 100%; font-size: 14px; }
+h1 { margin: 0; font-size: 30px; font-weight: 700; }
+h2 { margin: 0; font-size: 24px; }
+h3 { margin: 0 0 8px; font-size: 16px; }
+p { margin: 0; }
+.app-bar, .section-bar, .app-footer, .filters { display: flex; align-items: center; gap: 12px; }
+.brand { flex-grow: 1; }
+.brand p { font-size: 12px; margin-top: 3px; }
+.muted, .count { color: var(--kit-fg-muted); }
+.save-status { font-size: 12px; }
+.workspace { display: flex; gap: 18px; flex-grow: 1; min-height: 0; }
+.pane { background-color: #ffffff; border: 1px solid #d6dad1; border-radius: 12px; padding: 20px; }
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.sidebar { width: 280px; overflow: auto; }
+.editor { flex-grow: 1; min-width: 0; overflow: auto; }
+.section-bar { justify-content: space-between; }
+.eyebrow { color: var(--kit-fg-muted); font-size: 11px; }
+.count { font-size: 12px; }
+.note-list { display: flex; flex-direction: column; gap: 8px; }
+.note-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; text-align: left; padding: 12px; border: 0; border-radius: 7px; background-color: transparent; color: var(--kit-fg); }
+.note-row:hover { background-color: #f0f3e9; }
+.note-row.is-selected { background-color: #e3edd3; color: #273a1a; }
+.note-title { font-weight: 700; }
+.note-preview { font-size: 12px; opacity: 0.75; }
+.compact .note-row { padding: 8px 12px; gap: 3px; }
+.empty { padding: 60px 24px; align-items: flex-start; }
+.settings { width: 100%; flex-grow: 1; }
+.storage-info { border-top: 1px solid #d6dad1; padding-top: 24px; margin-top: 12px; }
+.storage-info p { margin-top: 10px; }
+.app-footer { justify-content: space-between; color: var(--kit-fg-muted); font-size: 11px; }
+.error { background-color: #fff0ee; color: #952b21; padding: 12px; border: 1px solid #dca8a2; border-radius: 6px; }
+[data-scheme="dark"] .pane { background-color: #1e211e; border-color: #40463d; }
+[data-scheme="dark"] .note-row:hover { background-color: #2a3026; }
+[data-scheme="dark"] .note-row.is-selected { background-color: #35462c; color: #e6f2dd; }
+
+/* The same mounted panes become a list, then an editor, on a narrow surface. */
+.mobile-only { display: none; }
+@media (max-width: 680px) {
+  .notes-app { padding: 12px; gap: 12px; }
+  .app-bar { flex-wrap: wrap; gap: 8px; }
+  .brand { width: 100%; }
+  h1 { font-size: 26px; }
+  .save-status, .desktop-only { display: none; }
+  .mobile-only { display: flex; }
+  .app-bar button { flex-grow: 1; }
+  .app-bar button, .filters button, .section-bar button, .empty button, .sidebar .mobile-only button { min-height: 44px; }
+  .sidebar input, .editor input, .settings label { min-height: 44px; }
+  .workspace { gap: 0; }
+  .pane { padding: 16px; border-radius: 10px; }
+  .sidebar { width: 100%; }
+  .editor { display: none; }
+  .is-editing .sidebar { display: none; }
+  .is-editing .editor { display: flex; width: 100%; }
+  .note-row, .compact .note-row { min-height: 48px; padding: 12px; }
+  .draft-hint { display: none; }
+  .settings { overflow: auto; }
+  .settings .section-bar { flex-direction: column; align-items: flex-start; }
+  .settings h2 { font-size: 24px; }
+  .empty { padding: 30px 0; }
+  .app-footer { font-size: 11px; gap: 8px; }
+}

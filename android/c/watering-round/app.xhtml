@@ -1,0 +1,43 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" id="page" class="kit-page round" data-theme="material" data-scheme="light">
+  @style("app.css")
+  @type plant_row { id: text, heading: bool, title: text, detail: text, watered: bool, badge: text, tone: text }
+  @state rows: list of plant_row
+  @state filter: text = "due"
+  @state progress: int = 0
+  @state progress_text: text = ""
+  @state left_text: text = ""
+  @state done_text: text = ""
+  @state all_text: text = ""
+  @state empty_text: text = ""
+  <header class="round__header">
+    <h1>Watering round</h1>
+    <p class="round__muted">Pine Street studio · Thursday</p>
+    <div class="round__progress">
+      <span id="progress-text">{{ progress_text }}</span>
+      <kit-progress label="Plants watered today" value="{{ progress }}"/>
+    </div>
+    <div id="filters" class="round__filters" role="group" aria-label="Show">
+      <kit-chip selected="{{ filter == 'due' }}" j:on-press="show('due')">{{ left_text }}</kit-chip>
+      <kit-chip selected="{{ filter == 'done' }}" j:on-press="show('done')">{{ done_text }}</kit-chip>
+      <kit-chip selected="{{ filter == 'all' }}" j:on-press="show('all')">{{ all_text }}</kit-chip>
+    </div>
+  </header>
+  <ul id="plants" class="round__list" aria-label="Plants">
+    @for (p of rows) key (p.id) {
+    @if (p.heading) {
+    <li class="round__spot">{{ p.title }}</li>
+    } @else {
+    <li id="{{ 'row-' + p.id }}" class="round__plant" j:class-round__plant--done="p.watered">
+      <div class="round__plant-main">
+        <kit-checkbox id="{{ 'check-' + p.id }}" checked="{{ p.watered }}" label="{{ p.title }}" j:on-change="watered(p.id)"/>
+        @if (p.badge != "") {<kit-badge text="{{ p.badge }}" tone="{{ p.tone }}"/>}
+      </div>
+      <span class="round__detail">{{ p.detail }}</span>
+    </li>
+    }
+    }
+    @if (empty_text != "") {<li class="round__empty">{{ empty_text }}</li>}
+  </ul>
+</main>

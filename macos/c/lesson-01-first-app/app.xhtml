@@ -1,0 +1,14 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page demo" data-theme="cupertino" data-scheme="light">
+  @style("app.css")
+  @state name: text = ""
+  @state saved: int = 0
+  <h1>Hello, Jinn</h1>
+  <p class="intro">A name, a button, and your first application interaction.</p>
+  <div class="surface stack">
+    <kit-text-field id="name" label="Your name" value="{{ name }}" placeholder="Who are you?"/>
+    <kit-button id="save" variant="primary" j:on-press="save">Say hello</kit-button>
+    <p id="readout" class="readout">Hello, {{ name | default("friend") }}. Saved {{ saved }} {{ saved | plural("time", "times") }}.</p>
+  </div>
+</main>

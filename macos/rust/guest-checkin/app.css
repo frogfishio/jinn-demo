@@ -1,0 +1,13 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* The application's own rules, placed after the kit's stylesheet. */
+#app { height: 900px; align-items: stretch; }
+.desk { display: flex; align-items: center; gap: 10px; }
+.checkin { display: flex; flex-direction: column; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.pair { display: flex; gap: 16px; }
+.pair > .field { flex: 1; }
+.choice { display: flex; align-items: center; gap: 8px; }
+.guests { margin: 0; padding: 0; list-style: none; }
+.guest { padding: 6px 0; border-bottom: 1px solid #e3e6ea; }
+.checkin > .btn { align-self: flex-start; }

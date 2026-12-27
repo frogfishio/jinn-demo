@@ -1,0 +1,56 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK and crates, then build and run notebook.
+
+module Notebook::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/; the
+;; jinn-rs and jinn-sys crates only from Cargo.lock, fetched from the
+;; public gritpack registry. Nothing after this task touches the network.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  fetched := run named: "Fetch the locked crates" program: "cargo"
+    args: #( "fetch", "--locked" ).
+  ret "See sync, verify and fetch verdicts".
+].
+
+;; Clippy, then each link mode built and run; the program checks itself.
+;; The static build has its own target directory so the two binaries live
+;; side by side. A failed step skips everything that depends on it.
+export build -> Text [
+  linted := run named: "clippy: warnings denied" program: "cargo"
+    args: #( "clippy", "--locked", "--offline", "--all-targets", "--", "-D", "warnings" ).
+  mkDynamic := run named: "mkdir: build/out-dynamic" program: "mkdir"
+    args: #( "-p", "build/out-dynamic" ).
+  mkStatic := run named: "mkdir: build/out-static" program: "mkdir"
+    args: #( "-p", "build/out-static" ).
+  dynamic := run named: "cargo: dynamic libjinn" program: "cargo"
+    args: #( "build", "--locked", "--offline" ).
+  (dynamic passed) ifTrue: [
+    ranDynamic := run named: "notebook (dynamic)" program: "target/debug/notebook"
+      args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts", "build/out-dynamic" ).
+    static := run named: "cargo: static libjinn.a" program: "cargo"
+      args: #( "build", "--locked", "--offline", "--features", "static",
+               "--target-dir", "target/static" ).
+    ((ranDynamic passed) and: (static passed)) ifTrue: [
+      ranStatic := run named: "notebook (static)" program: "target/static/debug/notebook"
+        args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts", "build/out-static" ).
+      (ranStatic passed) ifTrue: [
+        same1 := run named: "Dynamic and static 01-open.ppm identical" program: "cmp"
+          args: #( "build/out-dynamic/01-open.ppm", "build/out-static/01-open.ppm" ).
+        same2 := run named: "Dynamic and static 02-keyboard.ppm identical" program: "cmp"
+          args: #( "build/out-dynamic/02-keyboard.ppm", "build/out-static/02-keyboard.ppm" ).
+        same3 := run named: "Dynamic and static 03-edited.ppm identical" program: "cmp"
+          args: #( "build/out-dynamic/03-edited.ppm", "build/out-static/03-edited.ppm" ).
+        same4 := run named: "Dynamic and static 04-new-note.ppm identical" program: "cmp"
+          args: #( "build/out-dynamic/04-new-note.ppm", "build/out-static/04-new-note.ppm" ).
+      ].
+    ].
+  ].
+  ret "See clippy, build, run and frame comparison verdicts".
+].

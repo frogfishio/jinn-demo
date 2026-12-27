@@ -1,0 +1,21 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="app">
+  @style("todo.css")
+  @type item { id: text, title: text, done: bool = false }
+  @state items: list of item
+  @state draft: text = ""
+  @state done_count: int = 0
+  {{-- The same document as ../todo-c/todo.xhtml, with its behaviour declared. --}}
+  <app-header title="Todo"/>
+  <form id="add-form" j:on-submit="add">
+    <input id="new-item" name="title" type="text" placeholder="What needs doing?" j:bind-value="draft"/>
+    <button id="add">Add</button>
+  </form>
+  <ul id="list">
+    @for (item of items) key (item.id) {
+      <todo-row title="{{ item.title }}" done="{{ item.done }}" j:on-toggle="toggle(item.id)"/>
+    }
+  </ul>
+  <p id="status">{{ items.len }} {{ items.len | plural("item", "items") }}, {{ done_count }} done</p>
+</main>

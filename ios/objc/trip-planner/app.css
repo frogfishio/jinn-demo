@@ -1,0 +1,35 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* One column for a phone: a fixed header and footer, a scrolling body between. */
+.trip { display: flex; flex-direction: column; height: 100%; }
+.trip .block-mobile-shell { border-width: 0; background-color: var(--kit-header-bg); }
+.trip .block-mobile-shell__header { padding: 8px 16px 12px 16px; border-bottom: 1px solid var(--kit-header-border); }
+.trip .block-mobile-shell__body { padding: 16px; background-color: var(--kit-bg); }
+.trip__content { display: flex; flex-direction: column; gap: 20px; }
+.trip .block-mobile-shell__footer { padding: 10px 16px; border-top: 1px solid var(--kit-header-border); }
+
+.trip__header h1 { margin: 0; font-size: 28px; font-weight: 700; }
+.trip__header p { margin: 2px 0 12px 0; color: var(--kit-fg-muted); font-size: 15px; }
+
+.trip h2 { margin: 0 0 10px 0; font-size: 20px; font-weight: 700; }
+.trip__activities { display: flex; flex-direction: column; gap: 12px; }
+.trip__activities h2 { margin-bottom: 0; }
+.trip__detail { margin: 0; color: var(--kit-fg-muted); }
+.trip__card-footer { display: flex; flex-direction: row; align-items: center; gap: 8px; margin-top: 12px; }
+.trip__spacer { flex: 1; }
+.trip__card-footer .btn { min-width: 96px; min-height: 44px; }
+.trip__muted { margin: 0 0 10px 0; color: var(--kit-fg-muted); }
+.trip ul { margin: 0; padding-left: 20px; }
+.trip li { margin: 4px 0; }
+
+.trip__footer { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.trip__summary { flex: 1; margin: 0; font-weight: 600; }
+.trip__footer .btn { min-height: 44px; }
+
+/* A phone on its side: a short header, so the list keeps most of the height. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .trip .block-mobile-shell__header { padding-top: 4px; padding-bottom: 8px; }
+  .trip__header h1 { font-size: 22px; }
+  .trip__header p { margin-bottom: 8px; font-size: 13px; }
+  .trip .block-mobile-shell__footer { padding-top: 6px; padding-bottom: 6px; }
+}
