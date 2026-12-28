@@ -33,8 +33,9 @@ installs and starts it on the connected device.
 
 ## Known limits
 
-- Both apps name SDK 1.0.3. They were last built into APKs with SDK 1.0.2 and
-  have not been built with 1.0.3. The build runs no test on a device.
+- Both apps name SDK 1.0.3. Both have been built into APKs with it and run on
+  an arm64 Android 16 (API 36) emulator; they have not been run with it on a
+  physical device. The build runs no test on a device.
 - The SDK is for arm64 only: no 32-bit devices and no x86 emulators.
 - The on-screen keyboard sends plain key events: no predictive text,
   composition or voice input.

@@ -8,8 +8,8 @@
  * Pixels: jinn renders 0RGB words at device pixels; the window takes
  * RGBX_8888 (bytes R, G, B, X), so each word is swizzled while it is copied
  * into the locked window buffer. The page is laid out inside the system bars
- * (their insets come from the decor view through JNI); the bars' strips are
- * filled with the page's own edge colour.
+ * (their insets come from the decor view through JNI, re-read while the app is
+ * resumed); the bars' strips are filled with the page's own edge colour.
  *
  * Touch: jinn takes pointer input, and a finger is not a mouse, so the host
  * decides what a gesture is. The first finger is the primary button. A move
@@ -50,6 +50,7 @@
 #define FLING_DECAY_MS 325.0 /* time constant of the fling's exponential decay */
 #define FLING_MIN_CSS 0.05f  /* CSS px per ms below which a fling stops */
 #define FRAME_MS 16.0
+#define INSETS_MS 500      /* how often the insets are re-read while resumed */
 
 typedef struct {
   struct android_app *android;
@@ -82,6 +83,7 @@ typedef struct {
 
   int keyboard_shown, tapped, reveal_focus;
   double watch_insets_until; /* poll the insets while the keyboard moves */
+  double insets_read_at;
 
   /* Frame timing, for the log. */
   double last_frame;
@@ -177,6 +179,7 @@ static void query_insets(Host *h) {
   jobject window, decor, insets;
   jclass c;
   int l = 0, t = 0, r = 0, b = 0;
+  h->insets_read_at = now_ms();
   if ((*act->vm)->AttachCurrentThread(act->vm, &env, NULL) != JNI_OK) return;
   (*env)->PushLocalFrame(env, 16);
   c = (*env)->GetObjectClass(env, act->clazz);
@@ -799,7 +802,7 @@ void android_main(struct android_app *a) {
 
   for (;;) {
     struct android_poll_source *src = NULL;
-    int events = 0, timeout, id;
+    int events = 0, timeout, id, watching;
     double next = NAN;
     if (h.r) next = jinn_renderer_advance_time(h.r, now_ms());
     /* Sleep until input or a command, unless a frame is due. */
@@ -807,8 +810,13 @@ void android_main(struct android_app *a) {
     else if (h.dirty && h.window) timeout = 0;
     else if (!isnan(next)) timeout = (int)ceil(next);
     else timeout = -1;
-    if ((h.keyboard_shown || now_ms() < h.watch_insets_until) && h.window && (timeout < 0 || timeout > 100))
-      timeout = 100;
+    /* Nothing tells native code that the insets changed (the status bar can
+     * turn up after the window does, and the content rect stays the same), so
+     * the loop re-reads them: slowly while resumed, faster while the keyboard
+     * moves. */
+    watching = h.keyboard_shown || now_ms() < h.watch_insets_until;
+    if ((watching || h.resumed) && h.window && (timeout < 0 || timeout > (watching ? 100 : INSETS_MS)))
+      timeout = watching ? 100 : INSETS_MS;
     id = ALooper_pollOnce(timeout, NULL, &events, (void **)&src);
     while (id >= 0 || id == ALOOPER_POLL_CALLBACK) {
       if (src) src->process(a, src);
@@ -818,7 +826,9 @@ void android_main(struct android_app *a) {
     }
     if (a->destroyRequested) break;
     if (!h.page) continue;
-    if ((h.keyboard_shown || now_ms() < h.watch_insets_until) && h.window) query_insets(&h);
+    if (h.window && (h.keyboard_shown || now_ms() < h.watch_insets_until ||
+                     (h.resumed && now_ms() - h.insets_read_at >= INSETS_MS)))
+      query_insets(&h);
     if (h.flinging && h.window && now_ms() - h.last_frame >= FRAME_MS - 1) {
       fling_step(&h);
       h.dirty = 1;

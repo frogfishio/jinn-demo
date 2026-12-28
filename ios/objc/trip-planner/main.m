@@ -294,18 +294,28 @@ static const Step replay_steps[] = {
 
 @end
 
-/* ---- the application ---------------------------------------------------------------- */
+/* ---- the application and its scene -------------------------------------------------- */
 
+/* UIKit's scene life cycle: the application delegate has nothing to set up; the
+ * window belongs to the one scene that Info.plist names SceneDelegate for. */
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
+@end
+
+@implementation AppDelegate
+@end
+
+@interface SceneDelegate : UIResponder <UIWindowSceneDelegate>
 @property(nonatomic, strong) UIWindow *window;
 @property(nonatomic, strong) Replay *replay;
 @end
 
-@implementation AppDelegate
-- (BOOL)application:(UIApplication *)application
-    didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+@implementation SceneDelegate
+- (void)scene:(UIScene *)scene
+    willConnectToSession:(UISceneSession *)session
+                 options:(UISceneConnectionOptions *)options {
+  if (![scene isKindOfClass:UIWindowScene.class]) return;
   TripController *controller = [[TripController alloc] init];
-  self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+  self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
   self.window.rootViewController = controller;
   [self.window makeKeyAndVisible];
   NSInteger steps = [NSUserDefaults.standardUserDefaults integerForKey:@"replay"];
@@ -313,7 +323,6 @@ static const Step replay_steps[] = {
     self.replay = [[Replay alloc] initWithView:(JinnView *)controller.view steps:steps];
     [self.replay start];
   }
-  return YES;
 }
 @end
 
