@@ -261,9 +261,13 @@ static NSData *bundleFont(NSString *name) {
   _primary = nil;
 }
 
+/* For the replay: where an element is now. After a stall of the main thread the
+ * next step can run before the display link does, so first let the page act on
+ * the input it already has: that input may move, enable or remove elements. */
 - (BOOL)centerOf:(const char *)attr value:(const char *)value tag:(const char *)tag
             text:(const char *)text point:(CGPoint *)point {
   float x = 0, y = 0;
+  [self tick:_link];
   if (!screen_find(_screen, attr, value, tag, text, &x, &y)) return NO;
   *point = CGPointMake(x, y);
   return YES;
