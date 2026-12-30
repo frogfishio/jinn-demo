@@ -33,11 +33,14 @@ twice, renders each state offscreen and writes the final frame.
 
 ## Build and run
 
+First run `gritpack sync --frozen` here and
+[accept the SDK's licence](../../../README.md#before-your-first-build).
+
 ```sh
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.3, from the
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.4, from the
 public Gritpack hub, `get.gritpack.org`; no account or login is needed) into
 `packages/` and verifies it. `build` compiles the page
 with that SDK's `jinnc`, links `main.c` against its `libjinn.dylib` and
@@ -50,7 +53,7 @@ embeds the paths of the component templates it was made from).
 From the shared-library build, with Bosun's verdict last:
 
 ```
-jinn SDK 1.0.3 (build 88bff6118c07)
+jinn SDK 1.0.4 (build 003c0c557714)
 theme: cupertino / light (2 attribute ops)
 name: "Ada"
 frame: 400x300 written to build/hello-dynamic.ppm

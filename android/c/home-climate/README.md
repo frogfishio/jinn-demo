@@ -57,6 +57,9 @@ is the app itself: a NativeActivity in C, with no Java source.
 
 ## Build and run
 
+First run `gritpack sync --frozen --target aarch64-linux-android` here and
+[accept the SDK's licence](../../../README.md#before-your-first-build).
+
 ```sh
 bosun sync build sdk="$ANDROID_HOME" ndk="$ANDROID_NDK_HOME" jdk="$JAVA_HOME"
 bosun install run sdk="$ANDROID_HOME"
@@ -65,7 +68,7 @@ bosun install run sdk="$ANDROID_HOME"
 A `bosun.capt` cannot read environment variables, so you pass the three tool
 locations as task arguments.
 
-**`sync`** installs two builds of `jinn-sdk` 1.0.3, as locked in
+**`sync`** installs two builds of `jinn-sdk` 1.0.4, as locked in
 `gritpack.lock`, and verifies them. It runs
 `gritpack sync --frozen --target aarch64-linux-android`,
 which installs:

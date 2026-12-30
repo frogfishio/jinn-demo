@@ -16,8 +16,12 @@ No display is needed: the examples open no window.
 
 ## Build one
 
+The first time in an example's folder, Gritpack asks you to
+[accept the SDK's licence](../README.md#before-your-first-build).
+
 ```sh
 cd c/trip-planner
+gritpack sync --frozen   # type accept
 bosun sync build
 ```
 
@@ -28,7 +32,7 @@ frames are PPM files under `build/`, which most Linux image viewers open.
 ## Known limits
 
 - There is no SDK for Linux on arm64, or for systems without glibc.
-- The Rust crates support macOS on Apple silicon only, so there are no Rust
-  examples here.
+- There are no Rust examples here: the five in [`macos/rust/`](../macos/rust/)
+  are set up for macOS, although the `jinn-rs` crate also supports Linux.
 - The SDK's fonts have no Japanese. `guest-checkin` still runs; its README says
   what you will see.

@@ -13,12 +13,18 @@ order.
 - A Mac with Apple silicon.
 - Xcode's command-line tools: `xcode-select --install`.
 - Gritpack and Bosun: see [the root README](../README.md#what-you-need).
-- For the Rust examples, a Rust toolchain with clippy.
+- For the Rust examples, Rust with Clippy, installed by
+  [rustup](https://rustup.rs) in its default place. Bosun gives build steps a
+  clean environment, so a `RUSTUP_HOME` set elsewhere does not reach them.
 
 ## Build one
 
+The first time in an example's folder, Gritpack asks you to
+[accept the SDK's licence](../README.md#before-your-first-build).
+
 ```sh
 cd c/trip-planner
+gritpack sync --frozen   # type accept
 bosun sync build
 ```
 

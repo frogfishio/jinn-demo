@@ -11,15 +11,15 @@ dependencies = [
 
 [[package]]
 name = "jinn-rs"
-version = "1.0.3"
+version = "1.0.4"
 source = "sparse+https://cargo.gritpack.org/cargo/index/"
-checksum = "441354e5843a5d72209106f62c698956b6964bcf8f15c7c890736c03adc5cb07"
+checksum = "bcbc551e064f160058b622d411f3b5f4eda6293872fe173006d00bbadfc9ba9b"
 dependencies = [
  "jinn-sys",
 ]
 
 [[package]]
 name = "jinn-sys"
-version = "1.0.3"
+version = "1.0.4"
 source = "sparse+https://cargo.gritpack.org/cargo/index/"
-checksum = "eb2813c914c244fe749e78cdcd2392ee373d690d852993c536ba9d9bdf74ef82"
+checksum = "42af1f5c331fadd9ff81ba22512f89cad4449556a6981c46d7a64c819c192997"

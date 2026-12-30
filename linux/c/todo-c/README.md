@@ -37,11 +37,14 @@ item done. Every frame is written as a PPM image.
 
 You need a C compiler (`cc`) and `bosun` and `gritpack` on your path.
 
+First run `gritpack sync --frozen` here and
+[accept the SDK's licence](../../../README.md#before-your-first-build).
+
 ```sh
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.3, from the
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.4, from the
 public Gritpack hub, `get.gritpack.org`; no account or login is needed) into
 `packages/` and verifies it. `build` compiles `main.c` with `-std=c99 -Wall -Wextra -Werror -pedantic`
 twice: once against `libjinn.so`, once against `libjinn.a` (which also
@@ -53,11 +56,10 @@ wrote identical frames. Everything goes under `build/`.
 
 The transcript lists each input and the events it produced, then the frames
 written. Shortened, for the shared-library build, with Bosun's verdict last.
-This run was recorded on macOS; on Linux the first line names the Linux build.
 
 ```
-jinn SDK 1.0.3 (build 88bff6118c07)
-jinn 1.0.3 (ABI 45)
+jinn SDK 1.0.4 (build fe3f92310c53)
+jinn 1.0.4 (ABI 45)
 ids: form 9, input 11, add 13, list 17, status text 20; next free 22
 [step 0] loaded -> build/out-dynamic/step-0.ppm (revision 1)
 ...

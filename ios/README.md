@@ -15,14 +15,21 @@ and feeds it touches.
 
 - A Mac with Apple silicon and Xcode, with an iOS Simulator runtime (iOS 15 or
   later).
+- Xcode as the selected developer directory. `xcode-select -p` shows which one
+  is; only if it points elsewhere, select Xcode with
+  `sudo xcode-select -s /Applications/Xcode.app`. Setting `DEVELOPER_DIR` is not
+  enough: Bosun 1.1.0 gives build steps a clean environment.
 - Gritpack and Bosun: see [the root README](../README.md#what-you-need).
 
 ## Build one
 
+The first time in an example's folder, Gritpack asks you to
+[accept the SDK's licence](../README.md#before-your-first-build).
+
 ```sh
-export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer   # if Xcode is not the selected one
-xcrun simctl boot "iPhone 16"                                     # any iPhone simulator
+xcrun simctl boot "iPhone 16"   # any iPhone simulator
 cd objc/trip-planner
+gritpack sync --frozen --target aarch64-apple-ios-sim   # type accept
 bosun sync build run
 ```
 
@@ -31,10 +38,12 @@ simulator and starts it. `bosun sync build` alone needs no simulator running.
 
 ## Known limits
 
-- Both apps name SDK 1.0.3. They were built with it using Xcode 27.1 and run
-  in iOS 27.0 and iOS 18.3 simulators. They were not run on a physical device.
-- The builds target the simulator only. The SDK also has a build for iPhone
-  hardware (`aarch64-apple-ios`); using it needs your own signing and a change
-  to `bosun.capt`.
+- Both apps name SDK 1.0.4. Built with it using Xcode 27.1, they ran in iOS 27.0
+  (iPhone 17) and iOS 18.3 (iPhone 16) simulators and completed their scripted
+  replays on both.
+- The builds target the simulator only. With `bosun.capt` changed to use the
+  SDK's build for iPhone hardware (`aarch64-apple-ios`), both apps also compiled
+  and linked, but they were not run: nothing has been run on a physical phone.
+  Doing so needs your own signing.
 - Text entry covers committed text, Backspace and Return, not composition as
   Japanese or Chinese input uses.

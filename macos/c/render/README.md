@@ -90,6 +90,9 @@ errors, the light-versus-dark difference) are not expressed in `bosun.capt`.
 
 ## Build and run
 
+First run `gritpack sync --frozen` here and
+[accept the SDK's licence](../../../README.md#before-your-first-build).
+
 ```sh
 bosun sync build
 build/render-dynamic samples/hello.xhtml --fonts packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts --out hello.ppm

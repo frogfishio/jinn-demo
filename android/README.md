@@ -22,8 +22,12 @@ taps and scrolling and puts Jinn's frame on the screen.
 
 ## Build one
 
+The first time in an example's folder, Gritpack asks you to
+[accept the SDK's licence](../README.md#before-your-first-build).
+
 ```sh
 cd c/home-climate
+gritpack sync --frozen --target aarch64-linux-android   # type accept
 bosun sync build sdk="$ANDROID_HOME" ndk="$ANDROID_NDK_HOME" jdk="$JAVA_HOME"
 bosun install run sdk="$ANDROID_HOME"
 ```
@@ -33,7 +37,7 @@ installs and starts it on the connected device.
 
 ## Known limits
 
-- Both apps name SDK 1.0.3. Both have been built into APKs with it and run on
+- Both apps name SDK 1.0.4. Both have been built into APKs with it and run on
   an arm64 Android 16 (API 36) emulator; they have not been run with it on a
   physical device. The build runs no test on a device.
 - The SDK is for arm64 only: no 32-bit devices and no x86 emulators.

@@ -46,7 +46,7 @@ sizes and checks the result. There is no window.
 | `src/view.rs` | Events into the plan; the keyed cards and every other patch. |
 | `src/main.rs` | The scripted session and its checks. |
 | `src/screen.rs` | The headless harness, with resize and scroll-into-view. |
-| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.3`, locked. |
+| `Cargo.toml`, `Cargo.lock` | The package; its one dependency, `jinn-rs =1.0.4`, locked. |
 | `.cargo/config.toml` | The `gritpack` registry, `JINN_SDK_DIR` and the rpath to `libjinn.dylib`. |
 | `gritpack.toml`, `gritpack.lock` | The exact Jinn SDK the crate links. |
 | `bosun.capt` | `sync`: installs the SDK, fetches the crates; `build`: clippy, both link modes, frame comparison. |
@@ -73,6 +73,9 @@ sizes and checks the result. There is no window.
 
 ## Build and run
 
+First run `gritpack sync --frozen` here and
+[accept the SDK's licence](../../../README.md#before-your-first-build).
+
 ```sh
 bosun sync build
 ```
@@ -88,7 +91,7 @@ The [hello-rust](../hello-rust/) README explains `JINN_SDK_DIR` and the rpath.
 ## Expected output
 
 ```
-jinn SDK 1.0.3 (build 88bff6118c07)
+jinn SDK 1.0.4 (build 003c0c557714)
 opened: 6 activities, 1100x900
 frame: 1100x900 -> 01-plan.ppm
 > booked boat and pottery

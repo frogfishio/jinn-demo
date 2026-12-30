@@ -24,25 +24,27 @@ touches. It runs in the iOS Simulator.
 | `screen.h`, `screen.c` | The Jinn side in portable C: renderer, document, page, fonts from bytes, viewport and insets, what a touch means (tap, pan, momentum), the update loop. |
 | `main.m` | The UIKit host: window, view, touches, `CADisplayLink`, the frame as a `CGImage`, and the scripted replay. |
 | `Info.plist` | The app's bundle description (iPhone, iOS 15 or later, portrait and landscape). |
-| `gritpack.toml`, `gritpack.lock` | The exact SDK: `jinn-sdk` 1.0.3, with a locked build for each target. |
+| `gritpack.toml`, `gritpack.lock` | The exact SDK: `jinn-sdk` 1.0.4, with a locked build for each target. |
 | `bosun.capt` | `sync`, `build` and `run`. |
 
 ## Build and run
 
 You need macOS on Apple silicon with Xcode and an iOS Simulator runtime, and
-Bosun and Gritpack on `PATH`; no account or login is needed. If Xcode is not
-the selected one, name it in `DEVELOPER_DIR`. Boot a simulator first; `run`
-installs into the booted one.
+Bosun and Gritpack on `PATH`; no account or login is needed. Xcode must be the
+[selected developer directory](../../README.md#what-you-need). Boot a simulator
+first; `run` installs into the booted one.
+
+First run `gritpack sync --frozen --target aarch64-apple-ios-sim` here and
+[accept the SDK's licence](../../../README.md#before-your-first-build).
 
 ```sh
 xcrun simctl boot "iPhone 16"          # any iPhone simulator, iOS 15 or later
-export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer   # if needed
 bosun sync build run
 ```
 
 `sync` runs
 `gritpack sync --frozen --target aarch64-apple-ios-sim`,
-which installs two builds of `jinn-sdk` 1.0.3 from `gritpack.lock`: this
+which installs two builds of `jinn-sdk` 1.0.4 from `gritpack.lock`: this
 Mac's (`packages/jinn-sdk/aarch64-apple-darwin/`, for `jinnc`) and the iOS
 Simulator one (`packages/jinn-sdk/aarch64-apple-ios-sim/`, for the headers,
 `libjinn.a` and the fonts); then it verifies them.
@@ -103,6 +105,6 @@ not part of it. Take a picture at any point with
 - The page names the `ios` theme itself and the host applies `ios` in the
   `light` scheme; `jinn_kit_platform_theme()` reports `ios` in this library.
 - Pass a variable for `out_font_id` to `jinn_renderer_add_font`, as `screen.c`
-  does; in 1.0.3 a NULL there is refused.
+  does; the library refuses a NULL there.
 - `kit-segment` takes no `id`, so the replay finds a segment by its text
   inside `#filters`.

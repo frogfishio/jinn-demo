@@ -24,15 +24,17 @@ scheme, switched live.
 | `screen.h`, `screen.c` | The Jinn side in portable C: renderer, document, page, fonts from bytes, viewport and insets, touch policy, typed text and keys, light or dark, the update loop. |
 | `main.m` | The UIKit host: window, view, touches, the keyboard (`UIKeyInput`), appearance changes, `CADisplayLink`, the frame as a `CGImage`, and the scripted replay. |
 | `Info.plist` | The app's bundle description (iPhone, iOS 15 or later). |
-| `gritpack.toml`, `gritpack.lock` | The exact SDK: `jinn-sdk` 1.0.3, with a locked build for each target. |
+| `gritpack.toml`, `gritpack.lock` | The exact SDK: `jinn-sdk` 1.0.4, with a locked build for each target. |
 | `bosun.capt` | `sync`, `build` and `run`. |
 
 ## Build and run
 
 As for the trip planner: macOS on Apple silicon with Xcode and an iOS
 Simulator runtime, Bosun and Gritpack on `PATH` (no account or login is needed),
-`DEVELOPER_DIR` if Xcode is not the selected one, and a booted
-simulator.
+Xcode as the selected developer directory, and a booted simulator.
+
+First run `gritpack sync --frozen --target aarch64-apple-ios-sim` here and
+[accept the SDK's licence](../../../README.md#before-your-first-build).
 
 ```sh
 xcrun simctl boot "iPhone 16"
@@ -41,7 +43,7 @@ bosun sync build run
 
 `sync` runs
 `gritpack sync --frozen --target aarch64-apple-ios-sim`,
-which installs this Mac's build of `jinn-sdk` 1.0.3 (for `jinnc`) and the iOS
+which installs this Mac's build of `jinn-sdk` 1.0.4 (for `jinnc`) and the iOS
 Simulator build (for `libjinn.a`) under `packages/jinn-sdk/<target>/`.
 `build` writes `build/ShoppingList.app`; `run` installs it in the booted
 simulator and launches it. Switch the appearance while it runs with

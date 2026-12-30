@@ -4,8 +4,8 @@
 
 **Jinn is a UI engine for native applications.** You write screens in markup
 and CSS; Jinn lays them out, draws them and handles input. One code base runs
-on macOS, Linux, Android and iPhone, with no browser and no scripting runtime
-inside your app.
+on macOS, Linux, Windows, Android and iPhone, with no browser and no scripting
+runtime inside your app.
 
 - **A full component kit.** 118 ready-made components, from buttons and forms to
   calendars, tabs and resizable workspaces, in eight themes, light and dark.
@@ -19,7 +19,7 @@ inside your app.
   desktop example here does exactly that.
 - **Text in any direction.** Right-to-left layout and mixed scripts; the guest
   check-in example switches between five languages.
-- **Small.** The whole SDK is a download of about 11 MB.
+- **Small.** The whole SDK is a download of less than 15 MB per platform.
 
 | | |
 | --- | --- |
@@ -29,9 +29,10 @@ inside your app.
 
 *Frames drawn by the examples in this repository.*
 
-This repository holds 63 small, complete programs written for the Jinn SDK
-1.0.3: a guided course of 14 lessons, apps in C and Rust, and phone apps for
-Android and iPhone. Each has its own README and builds on its own.
+This repository holds 63 small, complete programs written for the Jinn SDK: a
+guided course of 14 lessons, apps in C and Rust, and phone apps for Android and
+iPhone. Each has its own README and builds on its own, all with SDK 1.0.4. The
+SDK is also built for Windows x64; this repository has no Windows examples.
 
 ## What you need
 
@@ -41,8 +42,7 @@ login is needed for any of it.
 **Gritpack** downloads the Jinn SDK that each example names. Install it from
 <https://gritpack.org/install/>.
 
-**Bosun** runs each example's build and its checks. Install it with Gritpack,
-which asks you to accept Bosun's licence:
+**Bosun** runs each example's build and its checks. Install it with Gritpack:
 
 ```sh
 gritpack install bosun
@@ -57,7 +57,7 @@ Then, depending on what you want to build:
 | --- | --- |
 | The C examples on macOS | A Mac with Apple silicon and Xcode's command-line tools (`xcode-select --install`) |
 | The C examples on Linux | An x86-64 machine with glibc 2.35 or later (Ubuntu 22.04, for example) and a C and C++ compiler (`cc`, `c++`) |
-| The Rust examples | A Mac with Apple silicon, the command-line tools above and a Rust toolchain with Clippy |
+| The Rust examples | A Mac with Apple silicon, the command-line tools above, and Rust with Clippy, installed by [rustup](https://rustup.rs) in its default place |
 | The Android apps | A Mac with Apple silicon, the Android SDK and NDK, and a JDK. [android/](android/) has the details. |
 | The iPhone apps | A Mac with Apple silicon, Xcode and an iOS Simulator runtime. [ios/](ios/) has the details. |
 
@@ -68,17 +68,44 @@ On a Mac:
 ```sh
 git clone https://github.com/frogfishio/jinn-demo.git
 cd jinn-demo/macos/c/hello-c
-bosun sync build
 ```
 
 On Linux the folder is `jinn-demo/linux/c/hello-c`; the commands are the same.
+
+### Before your first build
+
+The SDK is under the Frogfish Community License, and Gritpack installs it only
+once you have accepted the licence. It asks in the terminal, which it cannot do from
+inside `bosun`, so the first time you build an example, install the SDK
+yourself, from the example's folder:
+
+```sh
+gritpack sync --frozen
+```
+
+Read the licence it prints and type `accept`. Gritpack asks again in each new
+example folder, so this comes first in each one. For a phone app, add the
+`--target` that its README gives.
+
+Without a terminal, as on a build server, read the licence with
+`gritpack license show jinn-sdk@1.0.4`, then install with
+`gritpack sync --frozen --accept-license`.
+
+If `bosun sync build` stops with `requires accepting its licence`, this step is
+what it is waiting for.
+
+### Build and run
+
+```sh
+bosun sync build
+```
 
 `sync` downloads the SDK named in `gritpack.lock` into `packages/`. `build`
 compiles the page, builds the program, runs it and checks what it drew. On a
 Mac the program prints:
 
 ```
-jinn SDK 1.0.3 (build 88bff6118c07)
+jinn SDK 1.0.4 (build 003c0c557714)
 theme: cupertino / light (2 attribute ops)
 name: "Ada"
 frame: 400x300 written to build/hello-dynamic.ppm
@@ -92,7 +119,8 @@ sips -s format png build/hello-dynamic.ppm --out build/hello.png
 open build/hello.png
 ```
 
-Every example builds the same way: `bosun sync build` in its folder.
+Every example builds the same way, in its folder: `gritpack sync --frozen` the
+first time, then `bosun sync build`.
 
 ### Without Bosun
 
@@ -162,9 +190,10 @@ section, one idea at a time.
 
 ### Apps in Rust
 
-These use the `jinn-rs` crate. They build on a Mac with Apple silicon; the
-crate does not support other platforms yet. `jinnc` does not generate Rust, so
-these examples build their screens from plain elements.
+These use the `jinn-rs` crate. The crate supports macOS on Apple silicon, Linux
+on x86-64 and Windows on x64; these five examples are set up for macOS and
+tested there. `jinnc` does not generate Rust, so they build their screens from
+plain elements.
 
 | Example | What it is |
 | --- | --- |

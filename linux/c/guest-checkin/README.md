@@ -86,11 +86,14 @@ scripts the input, renders offscreen and checks the result. There is no window.
 
 ## Build and run
 
+First run `gritpack sync --frozen` here and
+[accept the SDK's licence](../../../README.md#before-your-first-build).
+
 ```sh
 bosun sync build
 ```
 
-`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.3, from the
+`sync` installs the SDK recorded in `gritpack.lock` (`jinn-sdk` 1.0.4, from the
 public Gritpack hub, `get.gritpack.org`; no account or login is needed) into
 `packages/` and verifies it. The Core components, fonts and stylesheet are read
 in place from that SDK.
@@ -109,16 +112,17 @@ them. The ten frames are written as PPM under `build/out-dynamic/` and
 
 The transcript lists each input and the events it produced, then the frames
 written. Shortened, for the shared-library build, with Bosun's verdict last.
-This run was recorded on macOS; on Linux the first line names the Linux build.
-The font line differs too: see "Things to know" about Japanese.
+The font line and the glyph count come from the missing Japanese font: see
+"Things to know".
 
 ```
-jinn SDK 1.0.3 (build 88bff6118c07)
-fonts: bundled Noto Sans, Noto Sans Arabic, Japanese from the system
+jinn SDK 1.0.4 (build fe3f92310c53)
+fonts: bundled Noto Sans, Noto Sans Arabic, Japanese not available (Japanese frames show missing glyphs)
 theme: cupertino / light (0 attribute ops)
+  16 glyphs have no face before arrivals
 frame: 1100x760 -> 01-arrivals.ppm
 ...
-159 frames rendered, 10 written; 108 checks, 0 failed; all checks passed
+159 frames rendered, 10 written; 98 checks, 0 failed; all checks passed
 ...
 PASS: 20 passed, 0 failed, 0 could not be judged
 ```

@@ -2,7 +2,7 @@
 ;; SPDX-License-Identifier: MIT
 ;; `bosun sync build run`: install the locked jinn SDKs, build the app for the
 ;; iOS Simulator, install it in the booted simulator and launch it.
-;; Xcode's tools come from the caller's DEVELOPER_DIR (or xcode-select).
+;; Xcode's tools are the ones xcode-select names.
 
 module ShoppingListIos::Bosun.
 
