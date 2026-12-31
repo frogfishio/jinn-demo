@@ -1,0 +1,58 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The whole screen. The program changes the state; jinnc's generated code
+     patches what that state shows. -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" id="app" class="kit-page tracker">
+  @style("app.css")
+  @type entry { id: text, client: text, work: text, seconds: int, time: text }
+  @state entries: list of entry
+  @state client: text = "Harbour House"
+  @state work: text = ""
+  @state running: bool = false
+  @state clock: text = "0:00:00"
+  @state total: text = "0 h 00 min"
+  @state status: text = ""
+  <header class="bar">
+    <h1 class="grow">Timesheet</h1>
+    <span id="total" class="total">{{ total }}</span>
+  </header>
+
+  <form class="timer" j:class-is-running="running" j:on-submit="toggle">
+    <div class="bar fields">
+      <div class="field client">
+        <label class="field__label" for="client">Client</label>
+        <select id="client" class="select__control" name="client" j:on-input="client_changed">
+          <option value="Harbour House" selected="{{ client == 'Harbour House' }}">Harbour House</option>
+          <option value="Northwind Studio" selected="{{ client == 'Northwind Studio' }}">Northwind Studio</option>
+          <option value="Own projects" selected="{{ client == 'Own projects' }}">Own projects</option>
+        </select>
+      </div>
+      <div class="field field--text grow">
+        <label class="field__label" for="work">What are you working on?</label>
+        <input id="work" class="field__input" type="text" name="work" maxlength="200" placeholder="For example: sketch the booking page" j:bind-value="work"/>
+      </div>
+    </div>
+    <div class="bar">
+      <span id="clock" class="clock">{{ clock }}</span>
+      <button id="toggle" type="submit" class="btn btn--primary btn--regular">@if (running) {Stop} @else {Start}</button>
+    </div>
+  </form>
+
+  <ul id="entries" class="entries">
+    @if (entries.len == 0) {<li class="empty">Nothing recorded yet. Start the clock when you start working.</li>}
+    @for (entry of entries) key (entry.id) {
+      <li class="entry">
+        <div class="entry__what"><span>{{ entry.work }}</span><span class="entry__client">{{ entry.client }}</span></div>
+        <button id="{{ 'less-' + entry.id }}" type="button" class="btn btn--plain btn--small" aria-label="{{ '5 minutes less for ' + entry.work }}" j:on-activate="less(entry.id)">−5</button>
+        <span id="{{ 'time-' + entry.id }}" class="entry__time">{{ entry.time }}</span>
+        <button id="{{ 'more-' + entry.id }}" type="button" class="btn btn--plain btn--small" aria-label="{{ '5 minutes more for ' + entry.work }}" j:on-activate="more(entry.id)">+5</button>
+        <button id="{{ 'remove-' + entry.id }}" type="button" class="btn btn--plain btn--small" aria-label="{{ 'Remove ' + entry.work }}" j:on-activate="remove(entry.id)">Remove</button>
+      </li>
+    }
+  </ul>
+
+  <footer class="bar">
+    <span id="status" class="status grow" role="status">{{ status }}</span>
+    <button id="copy" type="button" class="btn btn--regular" disabled="{{ entries.len == 0 }}" j:on-activate="copy">Copy timesheet</button>
+  </footer>
+</main>

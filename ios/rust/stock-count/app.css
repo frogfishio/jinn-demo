@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* Colours come from the kit's variables, so light and dark both work, on
+ * Android and on iPhone. The program sets the page's padding: the system bars,
+ * the camera cut-out and the keyboard. */
+.stock { display: flex; flex-direction: column; align-items: stretch; gap: 0; height: 100%; box-sizing: border-box; font-size: 16px; }
+.stock h1 { margin: 0; font-size: 28px; font-weight: 700; }
+.stock p { margin: 0; }
+.stock__muted { color: var(--kit-fg-muted); font-size: 15px; }
+.stock__header { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 12px 16px; border-bottom: 1px solid var(--kit-divider); }
+.stock__title { display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.stock__header input.field__input { width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px; line-height: 42px; font-size: 16px; }
+.stock__filters { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.stock__items { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0 0 24px 0; }
+.stock__shelf { padding: 18px 16px 6px 16px; font-size: 14px; font-weight: 700; color: var(--kit-fg-muted); }
+.stock__empty { padding: 32px 16px; text-align: center; color: var(--kit-fg-muted); }
+.item { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 64px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid var(--kit-divider); }
+.item__what { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 2px; }
+.item__name { font-size: 17px; }
+.item__detail { font-size: 14px; color: var(--kit-fg-muted); }
+.item__detail--order { color: var(--kit-fg); font-weight: 700; }
+.item__count { width: 32px; text-align: center; font-size: 20px; font-weight: 700; }
+.item .btn { width: 44px; height: 44px; min-width: 0; padding: 0; box-sizing: border-box; font-size: 20px; justify-content: center; }
+[hidden] { display: none; }
+/* A phone on its side: the header becomes a column on the left. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .stock { flex-direction: row; }
+  .stock__header { width: 320px; flex-shrink: 0; overflow-y: auto; border-bottom: 0; border-right: 1px solid var(--kit-divider); }
+}

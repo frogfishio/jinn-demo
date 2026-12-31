@@ -1,0 +1,48 @@
+(* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft *)
+(* SPDX-License-Identifier: MIT *)
+MODULE Main;
+
+(* Time tracker: a desktop application with a window, in Oberon.
+
+   Pick a client, say what you are doing and press Start; the clock runs until
+   you press Stop, and the work becomes an entry you can correct, remove and
+   copy as a timesheet. The entries are kept in a text file.
+
+   Usage: time-tracker FONTS-DIR TIMESHEET-FILE [--check]
+     --check plays a short session in the window and checks it; it starts
+     without entries and overwrites the file. *)
+
+IMPORT Check, Console := IO.Console, Process, Tracker;
+
+PROCEDURE Argument(index: INTEGER): STRING;
+VAR
+  value: STRING;
+BEGIN
+  ASSERT(Process.Argument(index, value) = Process.Ok)
+  RETURN value
+END Argument;
+
+PROCEDURE main(): INTEGER;
+VAR
+  t: Tracker.Tracker;
+  count, result: INTEGER;
+  checking: BOOLEAN;
+BEGIN
+  count := Process.ArgumentCount();
+  checking := (count = 3) & (Argument(2) = "--check");
+  IF (count = 2) OR checking THEN
+    t := Tracker.Open(Argument(0), Argument(1));
+    DEFER Tracker.Close(t);
+    IF ~checking THEN
+      Tracker.Run(t)
+    ELSIF ~Check.Play(t) THEN
+      result := 1
+    END
+  ELSE
+    result := Console.ErrorLine("usage: time-tracker FONTS-DIR TIMESHEET-FILE [--check]");
+    result := 2
+  END
+  RETURN result
+END main;
+
+END Main.

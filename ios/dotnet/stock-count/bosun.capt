@@ -1,0 +1,51 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build run`: install what is locked, check and build the app for
+;; the iOS Simulator, install it in the booted simulator and launch it.
+;; Xcode's tools are the ones xcode-select names.
+
+module StockCountDotnetIos::Bosun.
+
+use Bosun::Tasks.
+
+;; Two builds of jinn-sdk come only from gritpack.lock, installed under
+;; packages/jinn-sdk/: this Mac's for the check, the iOS Simulator one for the
+;; app. The Jinn package comes from the feed in nuget.config.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDKs" program: "gritpack"
+    args: #( "sync", "--frozen", "--target", "aarch64-apple-ios-sim" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ) after: #( "Install the locked jinn SDKs" ).
+  fetchedCheck := run named: "Restore the check's packages" program: "dotnet"
+    args: #( "restore", "Check/Check.csproj" ).
+  fetchedApp := run named: "Restore the app's packages" program: "dotnet"
+    args: #( "restore", "StockCount.csproj" )
+    after: #( "Restore the check's packages" ).
+  ret "See sync, verify and restore verdicts".
+].
+
+;; A counting session on this Mac, then the app bundle for the simulator.
+export build -> Text [
+  checker := run named: "dotnet: the check" program: "dotnet"
+    args: #( "build", "Check/Check.csproj", "--no-restore", "-c", "Release", "-o", "build/check" ).
+  checked := run named: "the check: a session on this Mac" program: "dotnet"
+    args: #( "build/check/Check.dll" )
+    after: #( "dotnet: the check" ).
+  built := run named: "dotnet: the app" program: "dotnet"
+    args: #( "build", "StockCount.csproj", "--no-restore", "-c", "Release" )
+    after: #( "the check: a session on this Mac" ).
+  copied := run named: "ditto: build/StockCount.app" program: "ditto"
+    args: #( "bin/Release/net10.0-ios/iossimulator-arm64/StockCount.app", "build/StockCount.app" )
+    after: #( "dotnet: the app" ).
+  ret "See check, build and bundle verdicts".
+].
+
+;; Install the built app in the booted simulator and launch it.
+export run -> Text [
+  installed := run named: "simctl: install StockCount.app" program: "xcrun"
+    args: #( "simctl", "install", "booted", "build/StockCount.app" ).
+  launched := run named: "simctl: launch" program: "xcrun"
+    args: #( "simctl", "launch", "booted", "io.frogfish.jinn-demo.stock-count-dotnet" )
+    after: #( "simctl: install StockCount.app" ).
+  ret "See install and launch verdicts".
+].

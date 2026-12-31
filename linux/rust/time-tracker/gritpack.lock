@@ -1,0 +1,13 @@
+lock_version = 4
+roots = ["jinn-sdk"]
+
+[[packages]]
+name = "jinn-sdk"
+version = "1.0.4"
+dialect = "native/sdk"
+target = "x86_64-unknown-linux-gnu"
+storage_id = "01MB3813GCF1888FCGCPYTYF2C"
+capsule_sha256 = "9fe749f4c7002b6fdb1d3219d6406cd1c2631a481206f7ba073ed25b331665a1"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []

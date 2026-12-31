@@ -1,0 +1,51 @@
+lock_version = 4
+roots = [
+    "@oberon/jinn",
+    "@oberon/stdlib",
+    "jinn-sdk",
+    "oberon",
+]
+
+[[packages]]
+name = "@oberon/jinn"
+version = "1.0.0"
+dialect = "oberon/07z"
+encoding = "source/utf8"
+storage_id = "01MAD0JHC9ESHRTRM0PS2XJTK2"
+capsule_sha256 = "8727efa425859695ca1575e89076e8ac2ac6fd35693a0554357aaa8b41fec8eb"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages]]
+name = "@oberon/stdlib"
+version = "1.1.0"
+dialect = "oberon/07z"
+encoding = "source/utf8"
+storage_id = "01MAXB8G62EBRA9ZJ982W4FX83"
+capsule_sha256 = "7c233594b0a18acf81682c418365b8905cdc2f12eccd77e81b0503175aad6d89"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages]]
+name = "jinn-sdk"
+version = "1.0.4"
+dialect = "native/sdk"
+target = "aarch64-apple-darwin"
+storage_id = "01MB380V2HEH8TQDYGCQ5R1Z3H"
+capsule_sha256 = "382224157c5b7ac715286d227921319734d9c0687474dda9fca1d1edc1b698e8"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages]]
+name = "oberon"
+version = "1.4.1"
+dialect = "native/executable"
+target = "aarch64-apple-darwin"
+storage_id = "01MB2D5Q7MEP1RCR1QDXZSCPCB"
+capsule_sha256 = "89232bea3b7af570ffa8d26f413827a5915958c5dcd57135f366887b434194a6"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []

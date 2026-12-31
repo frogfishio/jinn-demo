@@ -1,0 +1,63 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build sdk=$ANDROID_HOME jdk=$JAVA_HOME`: install what is locked,
+;; then check, build and sign build/stock-count.apk.
+;; `bosun install run sdk=$ANDROID_HOME`: put it on the connected device and start it.
+
+module StockCountDotnetAndroid::Bosun.
+
+use Bosun::Tasks.
+
+;; Two builds of jinn-sdk come only from gritpack.lock, installed under
+;; packages/jinn-sdk/: this Mac's for the check, the Android one for the app.
+;; The Jinn package comes from the feed in nuget.config.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDKs" program: "gritpack"
+    args: #( "sync", "--frozen", "--target", "aarch64-linux-android" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ) after: #( "Install the locked jinn SDKs" ).
+  fetchedCheck := run named: "Restore the check's packages" program: "dotnet"
+    args: #( "restore", "Check/Check.csproj" ).
+  fetchedApp := run named: "Restore the app's packages" program: "dotnet"
+    args: #( "restore", "StockCount.csproj" )
+    after: #( "Restore the check's packages" ).
+  ret "See sync, verify and restore verdicts".
+].
+
+;; A counting session on this Mac, then the app, which .NET packs, aligns and
+;; signs with its debug key. The two locations are passed in because a
+;; bosun.capt cannot read the environment.
+export build sdk: Text jdk: Text -> Text [
+  checker := run named: "dotnet: the check" program: "dotnet"
+    args: #( "build", "Check/Check.csproj", "--no-restore", "-c", "Release", "-o", "build/check" ).
+  checked := run named: "the check: a session on this Mac" program: "dotnet"
+    args: #( "build/check/Check.dll" )
+    after: #( "dotnet: the check" ).
+  built := run named: "dotnet: the app" program: "dotnet"
+    args: #( "build", "StockCount.csproj", "--no-restore", "-c", "Release",
+             ("-p:AndroidSdkDirectory=" append: sdk), ("-p:JavaSdkDirectory=" append: jdk) )
+    after: #( "the check: a session on this Mac" ).
+  copied := run named: "cp: build/stock-count.apk" program: "cp"
+    args: #( "bin/Release/net10.0-android/android-arm64/io.frogfish.jinn.demo.stockcount.dotnet-Signed.apk",
+             "build/stock-count.apk" )
+    after: #( "dotnet: the app" ).
+  pages := run named: "zipalign: check 16 KB pages" program: (sdk append: "/build-tools/36.0.0/zipalign")
+    args: #( "-c", "-P", "16", "4", "build/stock-count.apk" )
+    after: #( "cp: build/stock-count.apk" ).
+  ret "See check, build and packaging verdicts".
+].
+
+;; Install (or replace) the APK on the one connected device or emulator.
+export install sdk: Text -> Text [
+  put := run named: "adb: install build/stock-count.apk" program: (sdk append: "/platform-tools/adb")
+    args: #( "install", "-r", "build/stock-count.apk" ).
+  ret "See the install verdict".
+].
+
+;; Start the app on the connected device or emulator.
+export run sdk: Text -> Text [
+  started := run named: "adb: start Stock count" program: (sdk append: "/platform-tools/adb")
+    args: #( "shell", "am", "start", "-n",
+             "io.frogfish.jinn.demo.stockcount.dotnet/io.frogfish.jinn.demo.stockcount.MainActivity" ).
+  ret "See the start verdict".
+].

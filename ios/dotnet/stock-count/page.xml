@@ -1,0 +1,24 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- One phone screen: a header that stays and a list that scrolls. Plain
+     elements wearing the kit's classes; the program adds the rows and the
+     texts of the elements that are empty here. -->
+<main xmlns="jinn:document:1" id="app" class="kit-page stock">
+  <header class="stock__header">
+    <div class="stock__title">
+      <h1>Stock count</h1>
+      <button id="clear" type="button" class="btn btn--plain btn--small"></button>
+    </div>
+    <p id="progress-text" class="stock__muted" role="status"></p>
+    <div id="progress" class="progress" role="progressbar" aria-label="Items counted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="progress__fill" style="width: 0%"></div></div>
+    <input id="search" class="field__input" type="search" aria-label="Find an item" placeholder="Find an item" autocomplete="off"/>
+    <div class="stock__filters" role="group" aria-label="Show">
+      <button id="all" type="button" class="chip"><img class="chip__tick chip__tick--light" src="kit-tick-light" alt=""/><img class="chip__tick chip__tick--dark" src="kit-tick-dark" alt=""/><span id="all-text"></span></button>
+      <button id="uncounted" type="button" class="chip"><img class="chip__tick chip__tick--light" src="kit-tick-light" alt=""/><img class="chip__tick chip__tick--dark" src="kit-tick-dark" alt=""/><span id="uncounted-text"></span></button>
+      <button id="order" type="button" class="chip"><img class="chip__tick chip__tick--light" src="kit-tick-light" alt=""/><img class="chip__tick chip__tick--dark" src="kit-tick-dark" alt=""/><span id="order-text"></span></button>
+    </div>
+  </header>
+  <ul id="items" class="stock__items" aria-label="Items">
+    <li id="empty" class="stock__empty" hidden=""></li>
+  </ul>
+</main>

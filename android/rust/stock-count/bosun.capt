@@ -1,0 +1,105 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build sdk=$ANDROID_HOME ndk=$ANDROID_NDK_HOME jdk=$JAVA_HOME`:
+;; install what is locked, then test, build and sign build/stock-count.apk.
+;; `bosun install run sdk=$ANDROID_HOME`: put it on the connected device and start it.
+
+module StockCountRust::Bosun.
+
+use Bosun::Tasks.
+
+;; Two builds of jinn-sdk come only from gritpack.lock, installed under
+;; packages/jinn-sdk/: this Mac's for the tests, the Android one for the app.
+;; The crates come only from Cargo.lock.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDKs" program: "gritpack"
+    args: #( "sync", "--frozen", "--target", "aarch64-linux-android" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  fetched := run named: "Fetch the locked crates" program: "cargo"
+    args: #( "fetch", "--locked" ).
+  ret "See sync and verify verdicts".
+].
+
+;; The application's tests on this Mac; the library with cargo and the NDK's
+;; linker; then the APK with the Android SDK's build tools and the JDK: aapt2
+;; (manifest, theme, font assets), jar (the native libraries, stored), zipalign
+;; (16 KB pages) and apksigner (a debug key kept in build/). The three
+;; locations are passed in because a bosun.capt cannot read the environment.
+export build sdk: Text ndk: Text jdk: Text -> Text [
+  jinn := "packages/jinn-sdk/aarch64-linux-android/sdk".
+  clang := ndk append: "/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android26-clang".
+  linker := ("target.aarch64-linux-android.linker='" append: clang) append: "'".
+  cc := ("env.CC_aarch64_linux_android='" append: clang) append: "'".
+  cxx := ("env.CXX_aarch64_linux_android='" append: clang) append: "++'".
+  ar := ("env.AR_aarch64_linux_android='" append: ndk) append: "/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-ar'".
+  tools := sdk append: "/build-tools/36.0.0".
+  tested := run named: "cargo test: a session on this Mac" program: "cargo"
+    args: #( "test", "--locked", "--lib",
+             "--config", "env.JINN_SDK_DIR.value='packages/jinn-sdk/aarch64-apple-darwin'",
+             "--config", "env.JINN_STATIC='1'" ).
+  linted := run named: "clippy: warnings denied" program: "cargo"
+    args: #( "clippy", "--locked", "--lib", "--target", "aarch64-linux-android",
+             "--config", linker, "--config", cc, "--config", cxx, "--config", ar, "--", "-D", "warnings" )
+    after: #( "cargo test: a session on this Mac" ).
+  built := run named: "cargo build: libstock_count.so" program: "cargo"
+    args: #( "build", "--release", "--locked", "--lib", "--target", "aarch64-linux-android",
+             "--config", linker, "--config", cc, "--config", cxx, "--config", ar )
+    after: #( "clippy: warnings denied" ).
+  dirs := run named: "mkdir: APK staging" program: "mkdir"
+    args: #( "-p", "build/apk/lib/arm64-v8a", "build/assets" ).
+  lib := run named: "cp: the native libraries" program: "cp"
+    args: #( "target/aarch64-linux-android/release/libstock_count.so", (jinn append: "/lib/libjinn.so"),
+             "build/apk/lib/arm64-v8a/" )
+    after: #( "mkdir: APK staging", "cargo build: libstock_count.so" ).
+  fonts := run named: "cp: fonts to assets" program: "cp"
+    args: #( (jinn append: "/share/jinn/fonts/NotoSans-Regular.ttf"), (jinn append: "/share/jinn/fonts/NotoSans-Bold.ttf"),
+             (jinn append: "/share/jinn/fonts/OFL.txt"), "build/assets/" )
+    after: #( "mkdir: APK staging" ).
+  res := run named: "aapt2: compile resources" program: (tools append: "/aapt2")
+    args: #( "compile", "--dir", "res", "-o", "build/res.zip" )
+    after: #( "mkdir: APK staging" ).
+  apk := run named: "aapt2: link the APK" program: (tools append: "/aapt2")
+    args: #( "link", "-o", "build/stock-count-unaligned.apk", "--manifest", "AndroidManifest.xml",
+             "-I", (sdk append: "/platforms/android-36/android.jar"), "-A", "build/assets", "build/res.zip" )
+    after: #( "aapt2: compile resources", "cp: fonts to assets" ).
+  native := run named: "jar: add the native libraries, stored" program: (jdk append: "/bin/jar")
+    args: #( "--update", "--no-manifest", "--no-compress", "--file", "build/stock-count-unaligned.apk",
+             "-C", "build/apk", "lib" )
+    after: #( "aapt2: link the APK", "cp: the native libraries" ).
+  aligned := run named: "zipalign: 16 KB pages" program: (tools append: "/zipalign")
+    args: #( "-P", "16", "-f", "4", "build/stock-count-unaligned.apk", "build/stock-count-aligned.apk" )
+    after: #( "jar: add the native libraries, stored" ).
+  ;; keytool exits 1 when the key is already there; a missing key fails signing.
+  key := run named: "keytool: debug key in build/" program: (jdk append: "/bin/keytool")
+    args: #( "-genkeypair", "-keystore", "build/debug.keystore", "-storepass", "android", "-keypass", "android",
+             "-alias", "androiddebugkey", "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
+             "-dname", "CN=Android Debug,O=Android,C=US" )
+    expectExit: #( 0, 1 ) after: #( "mkdir: APK staging" ).
+  signed := run named: "apksigner: sign build/stock-count.apk" program: (jdk append: "/bin/java")
+    args: #( "-jar", (tools append: "/lib/apksigner.jar"), "sign", "--ks", "build/debug.keystore",
+             "--ks-pass", "pass:android", "--key-pass", "pass:android",
+             "--out", "build/stock-count.apk", "build/stock-count-aligned.apk" )
+    after: #( "zipalign: 16 KB pages", "keytool: debug key in build/" ).
+  checked := run named: "apksigner: verify" program: (jdk append: "/bin/java")
+    args: #( "-jar", (tools append: "/lib/apksigner.jar"), "verify", "build/stock-count.apk" )
+    after: #( "apksigner: sign build/stock-count.apk" ).
+  pages := run named: "zipalign: check 16 KB pages" program: (tools append: "/zipalign")
+    args: #( "-c", "-P", "16", "4", "build/stock-count.apk" )
+    after: #( "apksigner: sign build/stock-count.apk" ).
+  ret "See test, compile, packaging and signing verdicts".
+].
+
+;; Install (or replace) the APK on the one connected device or emulator.
+export install sdk: Text -> Text [
+  put := run named: "adb: install build/stock-count.apk" program: (sdk append: "/platform-tools/adb")
+    args: #( "install", "-r", "build/stock-count.apk" ).
+  ret "See the install verdict".
+].
+
+;; Start the app on the connected device or emulator.
+export run sdk: Text -> Text [
+  started := run named: "adb: start Stock count" program: (sdk append: "/platform-tools/adb")
+    args: #( "shell", "am", "start", "-n", "io.frogfish.jinn.demo.stockcount.rust/android.app.NativeActivity" ).
+  ret "See the start verdict".
+].

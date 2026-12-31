@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "stock-count"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# The safe wrapper over libjinn, from the public gritpack registry (see
+# .cargo/config.toml). Its library is named `jinn`.
+[dependencies]
+jinn-rs = { version = "=1.0.4", registry = "gritpack" }
+
+# Apple's frameworks, for the host in src/main.rs.
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2 = "0.6"
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFCGTypes", "CFData", "CFString", "objc2"] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "CGColorSpace", "CGDataProvider", "CGImage", "objc2"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSDictionary", "NSGeometry", "NSNotification", "NSRunLoop", "NSSet", "NSString", "NSValue", "objc2-core-foundation"] }
+objc2-quartz-core = { version = "0.3", default-features = false, features = ["std", "CABase", "CADisplayLink", "CALayer", "CATransaction", "objc2-core-foundation"] }
+objc2-ui-kit = { version = "0.3", default-features = false, features = ["std", "UIApplication", "UIColor", "UIEvent", "UIGeometry", "UIInterface", "UIResponder", "UIScene", "UISceneOptions", "UISceneSession", "UIScreen", "UITextInput", "UITextInputTraits", "UITouch", "UITraitCollection", "UIView", "UIViewController", "UIWindow", "UIWindowScene", "objc2-core-foundation", "objc2-quartz-core"] }

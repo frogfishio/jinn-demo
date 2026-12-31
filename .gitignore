@@ -3,6 +3,11 @@
 # What a build writes: generated C, static output, binaries, frames.
 build/
 target/
+# Oberon modules that jinnc writes.
+gen/
+# What `dotnet build` writes.
+bin/
+obj/
 # Installed by `gritpack sync`.
 packages/
 .gritpack/

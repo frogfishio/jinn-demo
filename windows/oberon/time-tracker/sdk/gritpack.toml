@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# The Jinn SDK, installed on its own: the Oberon 1.4.1 compiler for Windows
+# stops when the project it builds depends on the SDK's static library.
+[package]
+name = "jinn-demo-oberon-time-tracker-sdk"
+version = "0.1.0"
+dialect = "native/sdk"
+description = "The Jinn SDK that the time-tracker example in Oberon is linked with"
+license = "MIT"
+files = []
+
+[dependencies]
+"jinn-sdk" = { version = "=1.0.4", dialect = "native/sdk", target = "x86_64-pc-windows-msvc" }

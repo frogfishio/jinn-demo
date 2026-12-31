@@ -1,0 +1,56 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked packages, then build and check time-tracker.
+
+module TimeTrackerOberon::Bosun.
+
+use Bosun::Tasks.
+
+;; The compiler, the Oberon libraries and the SDK come only from gritpack.lock,
+;; installed under packages/, and the SDK under
+;; sdk/packages/.
+export sync -> Text [
+  synced := run named: "Install the locked packages" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  library := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen", "--path", "sdk" ).
+  libraryVerified := run named: "Verify the installed SDK" program: "gritpack"
+    args: #( "verify", "--path", "sdk" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to Oberon with the SDK's jinnc, compile, then the program's own check in a window.
+;; A failed step skips everything that depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to Oberon" program: "sdk/packages/jinn-sdk/x86_64-pc-windows-msvc/bin/jinnc.exe"
+    args: #( "build", "page/app.xhtml", "--target", "oberon", "--out", "gen",
+             "--components",
+             "sdk/packages/jinn-sdk/x86_64-pc-windows-msvc/sdk/share/jinn/components" ).
+  (page passed) ifTrue: [
+    built := run named: "oberon: time-tracker" program: "packages/oberon/x86_64-pc-windows-msvc/bin/oberon.exe"
+      args: #( "build", ".", "-O", "--object",
+               "sdk/packages/jinn-sdk/x86_64-pc-windows-msvc/sdk/lib/jinn_window.dll.lib",
+               "--object",
+               "sdk/packages/jinn-sdk/x86_64-pc-windows-msvc/sdk/lib/jinn.dll.lib", "-lm",
+               "-o", "build/time-tracker.exe" ).
+    (built passed) ifTrue: [
+      jinn := run named: "jinn.dll beside the program" program: "cmd"
+        args: #( "/c", "copy", "/y",
+                 "sdk\packages\jinn-sdk\x86_64-pc-windows-msvc\sdk\lib\jinn.dll", "build" ).
+      (jinn passed) ifTrue: [
+        jinnwindow := run named: "jinn_window.dll beside the program" program: "cmd"
+          args: #( "/c", "copy", "/y",
+                   "sdk\packages\jinn-sdk\x86_64-pc-windows-msvc\sdk\lib\jinn_window.dll",
+                   "build" ).
+        (jinnwindow passed) ifTrue: [
+          ran := run named: "time-tracker: the check" program: "build/time-tracker.exe"
+            args: #( "sdk/packages/jinn-sdk/x86_64-pc-windows-msvc/sdk/share/jinn/fonts",
+                     "build/check.txt", "--check" ).
+        ].
+      ].
+    ].
+  ].
+  ret "See build and check verdicts".
+].

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+
+# The public registry that serves jinn-rs and jinn-sys. It is read anonymously:
+# no account and no token are needed.
+[registries.gritpack]
+index = "sparse+https://cargo.gritpack.org/cargo/index/"
+
+# jinn-sys links the SDK that `gritpack sync` installed under packages/.
+[env]
+JINN_SDK_DIR = { value = "packages/jinn-sdk/x86_64-pc-windows-msvc", relative = true }

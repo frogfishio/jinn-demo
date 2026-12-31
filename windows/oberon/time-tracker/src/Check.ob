@@ -1,0 +1,130 @@
+(* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft *)
+(* SPDX-License-Identifier: MIT *)
+MODULE Check;
+
+(* --check: a session played in the window, on a simulated clock, at the places
+   where the page laid its controls out. *)
+
+IMPORT Console := IO.Console, Entries, J := Jinn.Api, S := App.State, T := App.Types,
+Time, Tracker, Window;
+
+VAR
+  failures: INTEGER;
+
+PROCEDURE Print(line: STRING);
+VAR
+  ignored: INTEGER;
+BEGIN
+  ignored := Console.PrintLine(line)
+END Print;
+
+PROCEDURE Expect(good: BOOLEAN; what: STRING);
+BEGIN
+  IF good THEN
+    Print("ok   " + what)
+  ELSE
+    Print("FAIL " + what);
+    INC(failures)
+  END
+END Expect;
+
+PROCEDURE Settle(t: Tracker.Tracker);
+VAR
+  i: INTEGER;
+  open: BOOLEAN;
+BEGIN
+  FOR i := 1 TO 4 DO
+    open := Tracker.Turn(t, 10.0)
+  END
+END Settle;
+
+PROCEDURE Wait(t: Tracker.Tracker; seconds: INTEGER);
+VAR
+  time: Time.Duration;
+BEGIN
+  ASSERT(Time.Seconds(seconds, time));
+  ASSERT(Time.Advance(t.session.clock, time));
+  Settle(t)
+END Wait;
+
+PROCEDURE Click(t: Tracker.Tracker; id: STRING);
+VAR
+  node: INTEGER;
+  box: J.Rect;
+  width, height, scale, x, y: REAL;
+BEGIN
+  Tracker.Check(J.DocumentFindByAttribute(t.doc, "id", id, node), id);
+  Tracker.Check(J.RendererNodeRect(t.renderer, node, box), id);
+  Tracker.CheckWindow(Window.Size(t.window, width, height, scale), "size");
+  x := (box.x + box.w / 2.0) * scale; (* boxes are in CSS px, fed input in device px *)
+  y := (box.y + box.h / 2.0) * scale;
+  Tracker.Check(J.RendererFeedPointer(t.renderer, x, y, 0, J.PointerPhaseDown), id);
+  Tracker.Check(J.RendererFeedPointer(t.renderer, x, y, 0, J.PointerPhaseUp), id);
+  Settle(t)
+END Click;
+
+PROCEDURE Press(t: Tracker.Tracker; key: STRING);
+BEGIN
+  Tracker.Check(J.RendererFeedKeyMask(t.renderer, key, J.KeyPhaseDown, 0, FALSE, - 1.0), key);
+  Tracker.Check(J.RendererFeedKeyMask(t.renderer, key, J.KeyPhaseUp, 0, FALSE, - 1.0), key);
+  Settle(t)
+END Press;
+
+PROCEDURE Type(t: Tracker.Tracker; text: STRING);
+BEGIN
+  Tracker.Check(J.RendererFeedText(t.renderer, text), "type");
+  Settle(t)
+END Type;
+
+(* Plays the session; TRUE when every check passed. *)
+PROCEDURE Play*(t: Tracker.Tracker): BOOLEAN;
+VAR
+  start: Time.Timestamp;
+  entry: T.Entry;
+BEGIN
+  Time.FromUnixNanos(0, start);
+  Time.Simulate(t.session.clock, start);
+  Settle(t);
+  Expect(S.EntriesLen(t.page) = 0, "starts without entries");
+
+  Click(t, "work");
+  Type(t, "Sketch the booking page");
+  Press(t, "Enter");
+  Expect(S.Running(t.page), "Enter starts the clock");
+  Wait(t, 25 * 60);
+  Expect(S.Clock(t.page) = "0:25:00", "the clock shows 25 minutes");
+  Click(t, "toggle");
+  Expect(~S.Running(t.page) & (S.EntriesLen(t.page) = 1), "Stop adds an entry");
+  Expect(S.Work(t.page) = "", "and clears the field");
+
+  Click(t, "client");
+  Press(t, "ArrowDown");
+  Press(t, "Enter");
+  Expect(S.Client(t.page) = "Northwind Studio", "another client is chosen");
+  Click(t, "work");
+  Type(t, "Call about the invoices");
+  Click(t, "toggle");
+  Wait(t, 10 * 60);
+  Click(t, "toggle");
+  Click(t, "more-1");
+  Expect(S.Total(t.page) = "0 h 40 min", "5 minutes more: 40 minutes in all");
+  Click(t, "remove-0");
+  Expect(S.EntriesLen(t.page) = 1, "an entry is removed");
+
+  S.EntriesClear(t.page);
+  Tracker.Load(t); (* what the program would find when it starts again *)
+  entry := S.EntriesGet(t.page, 0);
+  Expect((entry # NIL) & (entry.client = "Northwind Studio")
+  & (entry.work = "Call about the invoices"), "the file keeps the entry");
+  Expect(Entries.Timesheet(t.page)
+  = "0 h 15 min  Northwind Studio: Call about the invoices\nTotal 0 h 15 min\n",
+  "the timesheet reads right");
+  IF failures = 0 THEN
+    Print("all checks passed")
+  ELSE
+    Print("FAILED")
+  END
+  RETURN failures = 0
+END Play;
+
+END Check.

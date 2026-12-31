@@ -1,0 +1,51 @@
+lock_version = 4
+roots = [
+    "@oberon/jinn",
+    "@oberon/stdlib",
+    "jinn-sdk",
+    "oberon",
+]
+
+[[packages]]
+name = "@oberon/jinn"
+version = "1.0.0"
+dialect = "oberon/07z"
+encoding = "source/utf8"
+storage_id = "01MAD0JHC9ESHRTRM0PS2XJTK2"
+capsule_sha256 = "8727efa425859695ca1575e89076e8ac2ac6fd35693a0554357aaa8b41fec8eb"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages]]
+name = "@oberon/stdlib"
+version = "1.1.0"
+dialect = "oberon/07z"
+encoding = "source/utf8"
+storage_id = "01MAXB8G62EBRA9ZJ982W4FX83"
+capsule_sha256 = "7c233594b0a18acf81682c418365b8905cdc2f12eccd77e81b0503175aad6d89"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages]]
+name = "jinn-sdk"
+version = "1.0.4"
+dialect = "native/sdk"
+target = "x86_64-unknown-linux-gnu"
+storage_id = "01MB3813GCF1888FCGCPYTYF2C"
+capsule_sha256 = "9fe749f4c7002b6fdb1d3219d6406cd1c2631a481206f7ba073ed25b331665a1"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages]]
+name = "oberon"
+version = "1.4.1"
+dialect = "native/executable"
+target = "x86_64-unknown-linux-gnu"
+storage_id = "01MB2D5CSMF59V1375BVYCJRAY"
+capsule_sha256 = "38d73bdbace1852c0e442d8e8a1309bb20996ee425e959585ba7f8f5b3f77067"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []

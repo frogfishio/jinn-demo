@@ -1,0 +1,33 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <ApplicationId>io.frogfish.jinn.demo.stockcount.dotnet</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <RootNamespace>StockCount</RootNamespace>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- Otherwise every library under packages/ goes into the app. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);packages/**;Check/**;build/**</DefaultItemExcludes>
+    <!-- Installed by `gritpack sync`. -->
+    <JinnSdk>packages/jinn-sdk/aarch64-linux-android/sdk</JinnSdk>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <PackageReference Include="Jinn" Version="[1.0.4]" />
+    <AndroidNativeLibrary Include="$(JinnSdk)/lib/libjinn.so" Abi="arm64-v8a" />
+    <!-- The page, its rules and the fonts travel inside the program. -->
+    <EmbeddedResource Include="page.xml;app.css;$(JinnSdk)/share/jinn/fonts/NotoSans-Regular.ttf;$(JinnSdk)/share/jinn/fonts/NotoSans-Bold.ttf" LogicalName="%(Filename)%(Extension)" />
+    <!-- The fonts' licence. -->
+    <AndroidAsset Include="$(JinnSdk)/share/jinn/fonts/OFL.txt" Link="Assets/OFL.txt" />
+  </ItemGroup>
+</Project>

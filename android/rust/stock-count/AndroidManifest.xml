@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- A NativeActivity app with no Java code: libstock_count.so is the program. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="io.frogfish.jinn.demo.stockcount.rust"
+          android:versionCode="1"
+          android:versionName="0.1.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+  <application android:label="Stock count"
+               android:hasCode="false"
+               android:extractNativeLibs="false"
+               android:theme="@style/Stock">
+    <activity android:name="android.app.NativeActivity"
+              android:exported="true"
+              android:launchMode="singleTask"
+              android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density">
+      <meta-data android:name="android.app.lib_name" android:value="stock_count"/>
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

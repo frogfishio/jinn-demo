@@ -1,0 +1,185 @@
+(* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft *)
+(* SPDX-License-Identifier: MIT *)
+MODULE Tracker;
+
+(* The page in its window, and the loop. Jinn has no event loop and calls
+   nothing back on its own: Turn is all of it. The window waits for the system
+   and feeds input to the renderer, the handlers answer the renderer's events
+   by changing the page's state, and one present shows the result. *)
+
+IMPORT App, C, Console := IO.Console, Entries, H := App.Handlers, J := Jinn.Api,
+Rt := Jinn.Rt, S := App.State, Text, Window;
+
+TYPE
+  Tracker* = POINTER TO TrackerDesc;
+  TrackerDesc* = RECORD
+    window*, renderer*, doc*: C.Pointer;
+    ids: Rt.Ids;
+    page*: App.Instance;
+    session*: H.Session
+  END;
+
+  (* Print why something failed, and end the program with exit status 1. *)
+PROCEDURE Fail(what, why: STRING);
+VAR
+  ignored: INTEGER;
+BEGIN
+  ignored := Console.ErrorLine("time-tracker: " + what + ": " + why);
+  ASSERT(FALSE)
+END Fail;
+
+PROCEDURE Check*(status: INTEGER; what: STRING);
+VAR
+  why: STRING;
+  ignored: INTEGER;
+BEGIN
+  IF status # J.StatusOk THEN
+    ignored := J.LastErrorJson(why);
+    Fail(what, why)
+  END
+END Check;
+
+PROCEDURE CheckWindow*(status: INTEGER; what: STRING);
+VAR
+  why: STRING;
+  ignored: INTEGER;
+BEGIN
+  IF status # Window.Ok THEN
+    ignored := Window.LastError(why);
+    Fail(what, why)
+  END
+END CheckWindow;
+
+(* Send what changed to the document, as one patch. *)
+PROCEDURE Flush(t: Tracker);
+VAR
+  revision: INTEGER;
+BEGIN
+  IF App.Flush(t.page, t.doc, revision) # Rt.StatusOk THEN
+    Fail("flush", App.FlushError(t.page))
+  END
+END Flush;
+
+(* The kit's look for this platform, light or dark as the window is. *)
+PROCEDURE ApplyTheme(t: Tracker);
+VAR
+  scheme: STRING;
+  ops: INT32;
+BEGIN
+  scheme := "light";
+  IF Window.IsDark(t.window) THEN
+    scheme := "dark"
+  END;
+  Check(J.KitApplyTheme(t.doc, App.Root(t.page), "auto", scheme, ops), "theme")
+END ApplyTheme;
+
+PROCEDURE ShowClock(t: Tracker);
+VAR
+  s: INTEGER;
+BEGIN
+  s := H.Running(t.page, t.session);
+  S.SetClock(t.page, Text.FromInt(s DIV 3600) + ":" + Entries.TwoDigits(s DIV 60 MOD 60)
+  + ":" + Entries.TwoDigits(s MOD 60))
+END ShowClock;
+
+(* One turn: show what changed, wait for something to happen, handle it. FALSE
+   once the user closes the window. A negative waitMs waits without limit. *)
+PROCEDURE Turn*(t: Tracker; waitMs: REAL): BOOLEAN;
+VAR
+  shown, handled: BOOLEAN;
+  happened: UINT32;
+  bits, status: INTEGER;
+  event: STRING;
+BEGIN
+  ShowClock(t);
+  Flush(t);
+  CheckWindow(Window.Present(t.window, shown), "present");
+
+  CheckWindow(Window.Poll(t.window, waitMs, happened), "poll");
+  status := J.RendererPollEventJson(t.renderer, event);
+  WHILE status = J.StatusOk DO
+    handled := App.Dispatch(t.page, Text.Encode(event)); (* runs App.Handlers *)
+    ASSERT(S.Fault(t.page) = Rt.StatusOk);
+    status := J.RendererPollEventJson(t.renderer, event)
+  END;
+  IF status # J.StatusEmpty THEN
+    Check(status, "events")
+  END;
+  bits := happened;
+  IF ODD(ASR(bits, Window.AppearanceBit)) THEN
+    ApplyTheme(t)
+  END
+  RETURN ~ODD(ASR(bits, Window.CloseBit))
+END Turn;
+
+PROCEDURE Load*(t: Tracker);
+BEGIN
+  IF ~Entries.Load(t.page, t.session.file, t.session.next) THEN
+    Fail("timesheet", t.session.file + " could not be read")
+  END
+END Load;
+
+PROCEDURE Open*(fonts, file: STRING): Tracker;
+VAR
+  t: Tracker;
+  props: S.Props;
+  style, styleText: INTEGER;
+BEGIN
+  NEW(t);
+  NEW(t.session);
+  t.session.file := file;
+  t.window := Window.Open("Time tracker", 640, 560, 0);
+  IF t.window = NIL THEN
+    CheckWindow(Window.Failed, "window")
+  END;
+  t.session.window := t.window;
+  t.renderer := J.RendererNew();
+  t.doc := J.DocumentNew();
+  Check(J.KitLoadFonts(t.renderer, fonts), "fonts");
+  Check(J.KitInstall(t.renderer), "icons");
+
+  Rt.IdsInit(t.ids, 1); (* every new node's id comes from here *)
+  S.PropsNew(props);
+  t.page := App.New(t.ids, props, t.session);
+  ASSERT(t.page # NIL);
+  App.Mount(t.page, 0, 0);
+  Flush(t);
+  style := Rt.IdsNext(t.ids);
+  styleText := Rt.IdsNext(t.ids);
+  Check(J.KitInstallStyle(t.doc, App.Root(t.page), style, styleText), "stylesheet");
+  ApplyTheme(t);
+  CheckWindow(Window.Attach(t.window, t.renderer, t.doc), "attach")
+  RETURN t
+END Open;
+
+PROCEDURE Close*(t: Tracker);
+BEGIN
+  Window.Free(t.window); (* first: it borrows the renderer and document *)
+  App.Free(t.page);
+  Rt.IdsFree(t.ids);
+  J.DocumentFree(t.doc);
+  J.RendererFree(t.renderer);
+  FREE(t.session);
+  FREE(t)
+END Close;
+
+PROCEDURE Run*(t: Tracker);
+VAR
+  open: BOOLEAN;
+BEGIN
+  Load(t);
+  (* While a job runs, wake up to move the clock; otherwise sleep until the
+     user does something. *)
+  REPEAT
+    IF S.Running(t.page) THEN
+      open := Turn(t, 250.0)
+    ELSE
+      open := Turn(t, - 1.0)
+    END
+  UNTIL ~open;
+  IF S.Running(t.page) THEN
+    H.Stop(t.page, t.session)
+  END (* closing the window ends the job *)
+END Run;
+
+END Tracker.

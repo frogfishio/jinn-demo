@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Light: no action bar, the page's background, dark status bar icons. -->
+<resources>
+  <style name="Stock" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/page</item>
+    <item name="android:windowLightStatusBar">true</item>
+  </style>
+  <color name="page">#fef7ff</color>
+</resources>

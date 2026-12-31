@@ -1,0 +1,39 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and check time-tracker.
+
+module TimeTrackerC::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to C with the SDK's jinnc, compile, then the program's own check in a
+;; window. A failed step skips everything that depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/aarch64-apple-darwin/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen", "--components",
+             "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/components" ).
+  (page passed) ifTrue: [
+    built := run named: "cc: time-tracker" program: "cc"
+      args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2", "-I",
+               "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+               "main.c", "build/gen/app.c", "-L",
+               "packages/jinn-sdk/aarch64-apple-darwin/sdk/lib", "-ljinn_window", "-ljinn",
+               "-Wl,-rpath,@executable_path/../packages/jinn-sdk/aarch64-apple-darwin/sdk/lib",
+               "-o", "build/time-tracker" ).
+    (built passed) ifTrue: [
+      ran := run named: "time-tracker: the check" program: "build/time-tracker"
+        args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts",
+                 "build/check.txt", "--check" ).
+    ].
+  ].
+  ret "See build and check verdicts".
+].

@@ -1,0 +1,31 @@
+/* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft */
+/* SPDX-License-Identifier: MIT */
+/* The application's own rules, placed after the kit's. The colours are the
+   kit's variables, so light, dark and every theme come for free. */
+.tracker { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 20px; height: 100%; }
+.tracker h1 { margin: 0; font-size: 22px; }
+.bar { display: flex; align-items: center; gap: 12px; }
+.grow { flex: 1; min-width: 0; }
+.total { font-weight: 700; }
+
+/* The job being timed. */
+.timer { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--kit-divider); border-radius: 12px; }
+.timer .field { display: flex; flex-direction: column; gap: 4px; }
+.client { width: 180px; }
+.clock { flex: 1; font-size: 34px; font-weight: 700; color: var(--kit-fg-muted); }
+.is-running .clock { color: var(--kit-fg); }
+
+/* The finished entries; the list scrolls, the rest stays put. */
+.entries { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; overflow: auto; }
+.entry { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--kit-divider); }
+.entry__what { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.entry__client { font-size: 12px; color: var(--kit-fg-muted); }
+.entry__time { width: 88px; text-align: center; font-weight: 700; }
+.empty { margin: 0; padding: 28px 0; text-align: center; color: var(--kit-fg-muted); }
+.status { font-size: 12px; color: var(--kit-fg-muted); }
+
+/* A narrow window stacks the two fields. */
+@media (max-width: 520px) {
+  .timer .bar.fields { flex-direction: column; align-items: stretch; }
+  .client { width: 100%; }
+}

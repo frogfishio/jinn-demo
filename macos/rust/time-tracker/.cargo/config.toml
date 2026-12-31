@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+
+# The public registry that serves jinn-rs and jinn-sys. It is read anonymously:
+# no account and no token are needed.
+[registries.gritpack]
+index = "sparse+https://cargo.gritpack.org/cargo/index/"
+
+# jinn-sys links the SDK that `gritpack sync` installed under packages/.
+[env]
+JINN_SDK_DIR = { value = "packages/jinn-sdk/aarch64-apple-darwin", relative = true }
+
+# libjinn.dylib and libjinn_window.dylib are found through the rpath; a dependency
+# cannot set one for this program. target/debug/<program> is two levels below
+# this folder.
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-Wl,-rpath,@executable_path/../../packages/jinn-sdk/aarch64-apple-darwin/sdk/lib"]

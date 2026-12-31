@@ -1,0 +1,41 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The whole screen, with the kit's classes. The elements that show the
+     program's state (total, clock, toggle, status) are empty here; the program
+     fills them, and adds one row to `entries` for each entry. -->
+<main xmlns="jinn:document:1" id="app" class="kit-page tracker">
+  <header class="bar">
+    <h1 class="grow">Timesheet</h1>
+    <span id="total" class="total"></span>
+  </header>
+
+  <form id="timer" class="timer">
+    <div class="bar fields">
+      <div class="field client">
+        <label class="field__label" for="client">Client</label>
+        <select id="client" class="select__control" name="client">
+          <option value="Harbour House" selected="">Harbour House</option>
+          <option value="Northwind Studio">Northwind Studio</option>
+          <option value="Own projects">Own projects</option>
+        </select>
+      </div>
+      <div class="field field--text grow">
+        <label class="field__label" for="work">What are you working on?</label>
+        <input id="work" class="field__input" type="text" name="work" maxlength="200" placeholder="For example: sketch the booking page" value=""/>
+      </div>
+    </div>
+    <div class="bar">
+      <span id="clock" class="clock"></span>
+      <button id="toggle" type="submit" class="btn btn--primary btn--regular"></button>
+    </div>
+  </form>
+
+  <ul id="entries" class="entries">
+    <li id="empty" class="empty">Nothing recorded yet. Start the clock when you start working.</li>
+  </ul>
+
+  <footer class="bar">
+    <span id="status" class="status grow" role="status"></span>
+    <button id="copy" type="button" class="btn btn--regular" disabled="">Copy timesheet</button>
+  </footer>
+</main>

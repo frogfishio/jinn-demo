@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# The libraries this program is linked with. Oberon adds the static libjinn of
+# the same package by itself.
+[link.aarch64-apple-darwin]
+system = true
+sdk = ["jinn-sdk:sdk/lib/libjinn_window.dylib"]

@@ -1,0 +1,28 @@
+(* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft *)
+(* SPDX-License-Identifier: MIT *)
+MODULE Window;
+
+(* The functions of the native window that this program uses. jinn_window.h in
+   the SDK describes each one. A status is Ok or Failed; LastError has the
+   reason. *)
+
+IMPORT C;
+
+CONST
+  Ok* = 0;
+  Failed* = 1;
+  (* What Poll reports: bit numbers. *)
+  CloseBit* = 0;
+  AppearanceBit* = 2;
+
+EXTERN "C" PROCEDURE Open*(title: STRING; width, height, flags: UINT32): C.Pointer["jinn_window_open"];
+EXTERN "C" PROCEDURE Free*(w: C.Pointer) ["jinn_window_free"];
+EXTERN "C" PROCEDURE Attach*(w, renderer, doc: C.Pointer): UINT32["jinn_window_attach"];
+EXTERN "C" PROCEDURE Present*(w: C.Pointer; VAR shown: BOOLEAN): UINT32["jinn_window_present"];
+EXTERN "C" PROCEDURE Poll*(w: C.Pointer; waitMs: REAL; VAR happened: UINT32): UINT32["jinn_window_poll"];
+EXTERN "C" PROCEDURE Size*(w: C.Pointer; VAR width, height, scale: REAL): UINT32["jinn_window_size"];
+EXTERN "C" PROCEDURE IsDark*(w: C.Pointer): BOOLEAN["jinn_window_is_dark"];
+EXTERN "C" PROCEDURE SetClipboard*(w: C.Pointer; text: STRING): UINT32["jinn_window_set_clipboard"];
+EXTERN "C" PROCEDURE LastError*(VAR why: STRING): UINT32["jinn_window_last_error"];
+
+END Window.

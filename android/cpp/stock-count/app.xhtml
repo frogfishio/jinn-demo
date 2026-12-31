@@ -1,0 +1,55 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- One phone screen: a header that stays and a list that scrolls. The program
+     changes the state; jinnc's generated code patches what that state shows. -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" id="app" class="kit-page stock" style="padding: {{ inset_top }}px {{ inset_right }}px {{ inset_bottom }}px {{ inset_left }}px">
+  @style("app.css")
+  @type row { id: text, heading: bool, name: text, detail: text, order: bool, count: text }
+  @state rows: list of row
+  @state filter: text = "all"
+  @state progress: int = 0
+  @state progress_text: text = ""
+  @state counted: int = 0
+  @state clear_text: text = ""
+  @state all_text: text = ""
+  @state uncounted_text: text = ""
+  @state order_text: text = ""
+  @state empty_text: text = ""
+  {{-- What the system bars, the camera cut-out and the keyboard cover, in
+       CSS px, set by the program. --}}
+  @state inset_top: float = 0.0
+  @state inset_right: float = 0.0
+  @state inset_bottom: float = 0.0
+  @state inset_left: float = 0.0
+  <header class="stock__header">
+    <div class="stock__title">
+      <h1>Stock count</h1>
+      <kit-button id="clear" variant="plain" size="small" disabled="{{ counted == 0 }}" j:on-press="clear">{{ clear_text }}</kit-button>
+    </div>
+    <p class="stock__muted" role="status">{{ progress_text }}</p>
+    <kit-progress label="Items counted" value="{{ progress }}"/>
+    <input id="search" class="field__input" type="search" aria-label="Find an item" placeholder="Find an item" autocomplete="off" j:on-input="search"/>
+    <div class="stock__filters" role="group" aria-label="Show">
+      <span id="all"><kit-chip selected="{{ filter == 'all' }}" j:on-press="show('all')">{{ all_text }}</kit-chip></span>
+      <span id="uncounted"><kit-chip selected="{{ filter == 'uncounted' }}" j:on-press="show('uncounted')">{{ uncounted_text }}</kit-chip></span>
+      <span id="order"><kit-chip selected="{{ filter == 'order' }}" j:on-press="show('order')">{{ order_text }}</kit-chip></span>
+    </div>
+  </header>
+  <ul id="items" class="stock__items" aria-label="Items">
+    @if (rows.len == 0) {<li class="stock__empty">{{ empty_text }}</li>}
+    @for (r of rows) key (r.id) {
+      @if (r.heading) {<li class="stock__shelf">{{ r.name }}</li>}
+      @else {
+        <li class="item">
+          <div class="item__what">
+            <span class="item__name">{{ r.name }}</span>
+            <span class="item__detail" j:class-item__detail--order="r.order">{{ r.detail }}</span>
+          </div>
+          <kit-button id="{{ 'less-' + r.id }}" icon="−" label="{{ 'One less: ' + r.name }}" j:on-press="less(r.id)"/>
+          <span class="item__count">{{ r.count }}</span>
+          <kit-button id="{{ 'more-' + r.id }}" icon="+" label="{{ 'One more: ' + r.name }}" j:on-press="more(r.id)"/>
+        </li>
+      }
+    }
+  </ul>
+</main>

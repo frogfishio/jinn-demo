@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+[package]
+name = "jinn-demo-dotnet-time-tracker"
+version = "0.1.0"
+dialect = "dotnet/net10.0"
+description = "Jinn example in C#: time-tracker, a desktop app with a window"
+license = "MIT"
+files = []
+
+[dependencies]
+"jinn-sdk" = { version = "=1.0.4", dialect = "native/sdk", target = "aarch64-apple-darwin" }

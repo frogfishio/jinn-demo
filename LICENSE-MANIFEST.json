@@ -1,0 +1,3274 @@
+{
+  "schema": 1,
+  "description": "The files in this repository that are under the MIT licence, by path and SHA-256. A file not listed under `files` is not covered.",
+  "license": "MIT",
+  "copyright": "Copyright (C) Alexander R. Croft",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "18c745520abde90056c4b069efde40546aa7941487354459be9186d00b4294c3"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2c377b39267d8a58d8072e44a6663db62a5e54f01558937f0d300556821f9cd8"
+    },
+    {
+      "path": "android/README.md",
+      "sha256": "542bc5780f43977c84ba493d79efc7fb2f8a266397680f11a7633465c317e277"
+    },
+    {
+      "path": "android/c/home-climate/AndroidManifest.xml",
+      "sha256": "5703d08fa632c8bf53b55fb3c15db2d6b3dd5cfdfcc17a80f318014467510873"
+    },
+    {
+      "path": "android/c/home-climate/README.md",
+      "sha256": "059e7c169adde5409c374a7af17a1a85cde51254836ab080fe17d44148e99d2a"
+    },
+    {
+      "path": "android/c/home-climate/app.css",
+      "sha256": "9d4350df07bdda25ea30af0ece3b3da43cce90c8b9b21c3b6e816c932f6308f9"
+    },
+    {
+      "path": "android/c/home-climate/app.xhtml",
+      "sha256": "08e3f8e35e4e703d1ae1bce14bdc34a14ee431a654f59540d230d09a7bee9c92"
+    },
+    {
+      "path": "android/c/home-climate/bosun.capt",
+      "sha256": "7628fa1dea3f7f41cc5485fd8f570c7cc71c76738019433fc4892a4404d31edd"
+    },
+    {
+      "path": "android/c/home-climate/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "android/c/home-climate/gritpack.toml",
+      "sha256": "fedd38465a87b8e053555a068dbc606953060b7ef255010728fed1777a6b604d"
+    },
+    {
+      "path": "android/c/home-climate/host.c",
+      "sha256": "31b6b386b63d69f108cfb8a69ca1c9464ae8fd023b9d54d0b83b5c69e90296d0"
+    },
+    {
+      "path": "android/c/home-climate/host.h",
+      "sha256": "44ab3ab989515e68a8b911f44a06880f11a9a769f94f878ef0282f4983d7121b"
+    },
+    {
+      "path": "android/c/home-climate/main.c",
+      "sha256": "3e9ec973420cd431d1e494fe6a0e77c45d56adc9728b7e0013843d15067c8799"
+    },
+    {
+      "path": "android/c/home-climate/res/values-v27/themes.xml",
+      "sha256": "e5569cc50fd1d563020c6d93e1cc9429480db8f9925375c5001adfb10b991239"
+    },
+    {
+      "path": "android/c/home-climate/res/values/themes.xml",
+      "sha256": "9d3d939ae0667d70051455d0c638f9b81703ef508e05c27cecfbac935d1d4fa1"
+    },
+    {
+      "path": "android/c/watering-round/AndroidManifest.xml",
+      "sha256": "72500e49109abcd163332c75d2015442e243ff9e7377c73d19fcc3c88ee30465"
+    },
+    {
+      "path": "android/c/watering-round/README.md",
+      "sha256": "89cfacf57d95efb92281f6a708fa4104573fea59ba8cc0e1bf46d51412a25c33"
+    },
+    {
+      "path": "android/c/watering-round/app.css",
+      "sha256": "1197f1ecdf638d1845649b4056bb9e8ab81ad0302f714d4b8b643583c8c40a95"
+    },
+    {
+      "path": "android/c/watering-round/app.xhtml",
+      "sha256": "51f2d942f8e9fb7bc58f11d1832ac4c5626ae59d19e3198be1a61c9b503d15ec"
+    },
+    {
+      "path": "android/c/watering-round/bosun.capt",
+      "sha256": "a5d6989dabb0051f40eefdf5c9f885d101ba1c59301a0e411d4a452b0998af76"
+    },
+    {
+      "path": "android/c/watering-round/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "android/c/watering-round/gritpack.toml",
+      "sha256": "f55ddf38ecd270402d26e2c3befa1c25ec1f55f5e9b24e3c147471d02c1a1c69"
+    },
+    {
+      "path": "android/c/watering-round/host.c",
+      "sha256": "31b6b386b63d69f108cfb8a69ca1c9464ae8fd023b9d54d0b83b5c69e90296d0"
+    },
+    {
+      "path": "android/c/watering-round/host.h",
+      "sha256": "44ab3ab989515e68a8b911f44a06880f11a9a769f94f878ef0282f4983d7121b"
+    },
+    {
+      "path": "android/c/watering-round/main.c",
+      "sha256": "db5fc12017a14f76aa41ec0d0ac8a40a869ce696058f540e3b32181a9a4f22d9"
+    },
+    {
+      "path": "android/c/watering-round/res/values-night-v27/themes.xml",
+      "sha256": "e95becb3eb3cf6d201a9bd97297b5630f72d929dd07a502e2edff461d1d32290"
+    },
+    {
+      "path": "android/c/watering-round/res/values-night/themes.xml",
+      "sha256": "eb9734ad687f4d1b450c7058f54a250603d69c43181febc70d8835d3ca8179b8"
+    },
+    {
+      "path": "android/c/watering-round/res/values-v27/themes.xml",
+      "sha256": "1d6f2d2753fc7f8161e68e59f94fdbb0e589c03da99a679092dafde3aa4f5514"
+    },
+    {
+      "path": "android/c/watering-round/res/values/themes.xml",
+      "sha256": "53dd430b278b14e3ba9fd630f6ef61795e72de9dfc3e3ed7a21751a4420addbc"
+    },
+    {
+      "path": "android/cpp/stock-count/AndroidManifest.xml",
+      "sha256": "f1d893b539957d0457d254f94440dc8214d1cad783bdfcb0616dd85fd6656116"
+    },
+    {
+      "path": "android/cpp/stock-count/README.md",
+      "sha256": "717329fc861e78335de38db42ba87ede953ac9b3ca82f4a8133faf6fb714f58d"
+    },
+    {
+      "path": "android/cpp/stock-count/app.css",
+      "sha256": "73032a02e09f82283865cb5cf9a249bef44fe7e4017e72227f8c86b46631c753"
+    },
+    {
+      "path": "android/cpp/stock-count/app.xhtml",
+      "sha256": "e177fe6ae82b443fa853fd013b3c7eed7f905d955b0df5d48732d461ca094ed1"
+    },
+    {
+      "path": "android/cpp/stock-count/bosun.capt",
+      "sha256": "bb3edad2ec00ee2c3650dc1154b9537c90f4e7467dc77358c4a0185106095f06"
+    },
+    {
+      "path": "android/cpp/stock-count/check.cpp",
+      "sha256": "f71b34d46dc1d757dfbf5e4d0cbe428f7be887648c8591cd5038608e7164e337"
+    },
+    {
+      "path": "android/cpp/stock-count/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "android/cpp/stock-count/gritpack.toml",
+      "sha256": "472aa565ae5807bebec2015122416089dd077bd80610546616aeb87506511972"
+    },
+    {
+      "path": "android/cpp/stock-count/host.cpp",
+      "sha256": "71c5b9f28d497fe33f91a4c8de0008fa2dd0235af1c3579da9128c09195a1f96"
+    },
+    {
+      "path": "android/cpp/stock-count/res/values-night-v27/themes.xml",
+      "sha256": "00952b903fc58822c16aee553fa95184b8f86fef57302edfb9e30f30cce7a955"
+    },
+    {
+      "path": "android/cpp/stock-count/res/values-night/themes.xml",
+      "sha256": "0e6ea4e0da8fb0d13c810529a6fade01791a90916ac4788c341091ce61680418"
+    },
+    {
+      "path": "android/cpp/stock-count/res/values-v27/themes.xml",
+      "sha256": "aa6a5bc5e1b9fcc7d7ae2a97a772829d504cb09786d0d96484b87923dbaf9ef1"
+    },
+    {
+      "path": "android/cpp/stock-count/res/values/themes.xml",
+      "sha256": "04356a0a2357b64f5d12326696193263c9558f44db8877988083edea07c483ba"
+    },
+    {
+      "path": "android/cpp/stock-count/screen.cpp",
+      "sha256": "2c62d31ec28e6eabc5a5c58565d1e720c1781eddea4e4ef25427b2c2685c7419"
+    },
+    {
+      "path": "android/cpp/stock-count/screen.hpp",
+      "sha256": "2f6b83d23ffdde6b8fc6c76e4b6e048de395a5c34dd949ce8ca2d2d375435eab"
+    },
+    {
+      "path": "android/cpp/stock-count/stock.cpp",
+      "sha256": "39af40c220b73cd3db3d72b7d46cf0c1530d6af0893c2e2a4abc59a61a07c6a6"
+    },
+    {
+      "path": "android/cpp/stock-count/stock.hpp",
+      "sha256": "301d7ad564a1013dbf470fef0c7e2b359d15eb3ec2c846edeab118ca644264e5"
+    },
+    {
+      "path": "android/dotnet/stock-count/Check/Check.csproj",
+      "sha256": "156eed362a837449deeeb7cd3eec69aea026ae0c5b0241d7fccbf551461f7c3f"
+    },
+    {
+      "path": "android/dotnet/stock-count/Check/Program.cs",
+      "sha256": "318438db25e552959f5de8ee9767761eedfbfe60bf70f284c1cc1835b4ed2fe4"
+    },
+    {
+      "path": "android/dotnet/stock-count/MainActivity.cs",
+      "sha256": "a8ce8238df42e6a5373142401e01fcce73009c000cdc8b0cd408520dd24313ae"
+    },
+    {
+      "path": "android/dotnet/stock-count/Page.cs",
+      "sha256": "b22ba4c815d7609f262ceb354956cef2589817bb7a5a836fa02b67b1e99681a3"
+    },
+    {
+      "path": "android/dotnet/stock-count/PageView.cs",
+      "sha256": "bf88f79e7153bb7fa931ef67091a0e6dd17b2c21fce8473b1823b38120c7fe5f"
+    },
+    {
+      "path": "android/dotnet/stock-count/README.md",
+      "sha256": "f2684dedccc13f1e52b882ffd9918615bb97fcba98ac9ffd1aca8bb69f290464"
+    },
+    {
+      "path": "android/dotnet/stock-count/Resources/values-night/styles.xml",
+      "sha256": "0cdf883a9ef3de4dc977f670eeaebc1f31c9bba0e831e58bfcbd8deb0cff65c0"
+    },
+    {
+      "path": "android/dotnet/stock-count/Resources/values/styles.xml",
+      "sha256": "2187469c13911d3b8a36880af72ef847c226f43b3a6cf740be1f241a17fe15a6"
+    },
+    {
+      "path": "android/dotnet/stock-count/Screen.cs",
+      "sha256": "5af4a018201c7ad01366805fe72fcdb909f8f7fff42836a4523cc61911c01c22"
+    },
+    {
+      "path": "android/dotnet/stock-count/Stock.cs",
+      "sha256": "37a879f249a9ee7173baccb0fdf8515a8fcf924908a0256adcf053d27bfa4678"
+    },
+    {
+      "path": "android/dotnet/stock-count/StockCount.csproj",
+      "sha256": "560e14f41e0e3b94daa3ab90c297345ea1bce4c18f69503c73e8afcbc914d742"
+    },
+    {
+      "path": "android/dotnet/stock-count/app.css",
+      "sha256": "6131a8ce489c712f9b064014a7d7eb2a4c570db9c711422af29b41cd41078c9e"
+    },
+    {
+      "path": "android/dotnet/stock-count/bosun.capt",
+      "sha256": "ff85ba717f5ce13d46ea8940c1c3c542d8477c2d92907c88a45385af3050a667"
+    },
+    {
+      "path": "android/dotnet/stock-count/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "android/dotnet/stock-count/gritpack.toml",
+      "sha256": "72b78cb7b62de5312c5f14de723742790be6d4240ff6e5a61deecf6c1aaf635b"
+    },
+    {
+      "path": "android/dotnet/stock-count/nuget.config",
+      "sha256": "d39a491df81a3084e12c9b4a0741c27f090996c1a1f58f368c7ff80979ce7cb5"
+    },
+    {
+      "path": "android/dotnet/stock-count/page.xml",
+      "sha256": "2e51a3685bb91ea6418dfa6c998d91f5531a51416c55fe4dc9bd1d8948d6fea3"
+    },
+    {
+      "path": "android/rust/stock-count/.cargo/config.toml",
+      "sha256": "c22f5fc1dcc26e994a316dfc27ad5475c1752ae978aa6aa3306882a2085a281b"
+    },
+    {
+      "path": "android/rust/stock-count/AndroidManifest.xml",
+      "sha256": "07561ad11db8a69f6ce7026416a97816c304b6b2eaadb6459a9249926269710f"
+    },
+    {
+      "path": "android/rust/stock-count/Cargo.lock",
+      "sha256": "a4ed8d5a9edd8ce71dbd9e98754298f6c0a9d372ea071ba8fe73b876f16f6587"
+    },
+    {
+      "path": "android/rust/stock-count/Cargo.toml",
+      "sha256": "85e176037c2d5271f9cf30a85452b31433eee465292c6b0d4dad7ef5077f7f4f"
+    },
+    {
+      "path": "android/rust/stock-count/README.md",
+      "sha256": "62d8919e0768da91981249680b4ae1d84a15d26420297d41a96955e5c5661c54"
+    },
+    {
+      "path": "android/rust/stock-count/app.css",
+      "sha256": "6131a8ce489c712f9b064014a7d7eb2a4c570db9c711422af29b41cd41078c9e"
+    },
+    {
+      "path": "android/rust/stock-count/bosun.capt",
+      "sha256": "56dc630604f1ec7e77ee4b54a633d5cc13317f10c7166c96c8bf3391ff513cf5"
+    },
+    {
+      "path": "android/rust/stock-count/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "android/rust/stock-count/gritpack.toml",
+      "sha256": "4fe6185580f1f26f8245cce41278dafa2f142aa6460a34edff32f1cec1d9ce72"
+    },
+    {
+      "path": "android/rust/stock-count/page.xml",
+      "sha256": "2e51a3685bb91ea6418dfa6c998d91f5531a51416c55fe4dc9bd1d8948d6fea3"
+    },
+    {
+      "path": "android/rust/stock-count/res/values-night-v27/themes.xml",
+      "sha256": "00952b903fc58822c16aee553fa95184b8f86fef57302edfb9e30f30cce7a955"
+    },
+    {
+      "path": "android/rust/stock-count/res/values-night/themes.xml",
+      "sha256": "0e6ea4e0da8fb0d13c810529a6fade01791a90916ac4788c341091ce61680418"
+    },
+    {
+      "path": "android/rust/stock-count/res/values-v27/themes.xml",
+      "sha256": "aa6a5bc5e1b9fcc7d7ae2a97a772829d504cb09786d0d96484b87923dbaf9ef1"
+    },
+    {
+      "path": "android/rust/stock-count/res/values/themes.xml",
+      "sha256": "04356a0a2357b64f5d12326696193263c9558f44db8877988083edea07c483ba"
+    },
+    {
+      "path": "android/rust/stock-count/src/host.rs",
+      "sha256": "ead8df239a4d333ca07c2286251f29a4cb3411fe2807bb7c47cf4b46ff486c26"
+    },
+    {
+      "path": "android/rust/stock-count/src/lib.rs",
+      "sha256": "c9d42c386bcd38aa5e1fa25c3dd535130ee15cac335aceebda583d2a5d98353a"
+    },
+    {
+      "path": "android/rust/stock-count/src/page.rs",
+      "sha256": "7b30bfd58b3c16aa034c9a11d67e6b47f5265072eced03ae31f29ca4013377e3"
+    },
+    {
+      "path": "android/rust/stock-count/src/screen.rs",
+      "sha256": "3736e58b1eec184927448fdca1cc1833345999e9d65a2e7054e0e4eda9ad7eff"
+    },
+    {
+      "path": "android/rust/stock-count/src/stock.rs",
+      "sha256": "e38f3ab29addec0a3978c29fcb36b8def5374169dec2569ea66d4cd5f5b2a06e"
+    },
+    {
+      "path": "android/rust/stock-count/src/tests.rs",
+      "sha256": "32b734c7a003884485903690e35cf70c74b177e36514adb94fc481d9931e9c14"
+    },
+    {
+      "path": "docs/images/fieldnotes.png",
+      "sha256": "eac4e44d18db35c6ae55789cb108580ad3064bb168036733744aedd17ad00690"
+    },
+    {
+      "path": "docs/images/gallery-dark.png",
+      "sha256": "581f32f050e8c03db1acbe7df15d8de7839441e5e02a8df3a58a47e532b5258b"
+    },
+    {
+      "path": "docs/images/gallery.png",
+      "sha256": "6dcd148bce05475736c6dfc743ab58b31542ae79c87df90efa7063eeef534373"
+    },
+    {
+      "path": "docs/images/guest-checkin.png",
+      "sha256": "e3305f07b6b3877f11def7e04e54a1206066f47e67e94815d55f5b6e7702b14c"
+    },
+    {
+      "path": "docs/images/home-climate.png",
+      "sha256": "05431108fd34b11682f2f7f8dd5db565f97498135969df3989a92830fa33e690"
+    },
+    {
+      "path": "docs/images/phone-support-desk.png",
+      "sha256": "1ff7d9383c92244ed6bbd55d68ea0bba2e8d25a48c9fe9349d44d240f6200e19"
+    },
+    {
+      "path": "docs/images/time-tracker.png",
+      "sha256": "78c27575aa8d86e452e79baad6c785cbfcd67aebbd947cbd5c119fe1a3f1f5a1"
+    },
+    {
+      "path": "docs/images/trip-planner.png",
+      "sha256": "67a9933def142e63fe621291814905485898f431ff5394497833f900e69a4e0b"
+    },
+    {
+      "path": "docs/images/workshop-signup.png",
+      "sha256": "59197aa7413553c1752c95107668c14cdb808e13dfbfb55889889688dd85c88b"
+    },
+    {
+      "path": "ios/README.md",
+      "sha256": "e98a448eb49d0c48d32b27ffe390bb9fef2e0632e98b1f205848f01c2549cf72"
+    },
+    {
+      "path": "ios/cpp/stock-count/Info.plist",
+      "sha256": "87303f73a86503ddff1ebdc4016cea4dadde8b19bae49e3d067601682393b1f5"
+    },
+    {
+      "path": "ios/cpp/stock-count/README.md",
+      "sha256": "50c40e9a1dfab25295cb45a28bedb8c2524a7f4b54db208f527355b7f84532cd"
+    },
+    {
+      "path": "ios/cpp/stock-count/app.css",
+      "sha256": "73032a02e09f82283865cb5cf9a249bef44fe7e4017e72227f8c86b46631c753"
+    },
+    {
+      "path": "ios/cpp/stock-count/app.xhtml",
+      "sha256": "e177fe6ae82b443fa853fd013b3c7eed7f905d955b0df5d48732d461ca094ed1"
+    },
+    {
+      "path": "ios/cpp/stock-count/bosun.capt",
+      "sha256": "c5879b80c38845539e715aa7c9b16cd4767e16f088b081a1348e879a35cfb4cd"
+    },
+    {
+      "path": "ios/cpp/stock-count/check.cpp",
+      "sha256": "f71b34d46dc1d757dfbf5e4d0cbe428f7be887648c8591cd5038608e7164e337"
+    },
+    {
+      "path": "ios/cpp/stock-count/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "ios/cpp/stock-count/gritpack.toml",
+      "sha256": "b26f118330a6eb7ff55d562eb69b3f52636919ecce8abfdab1427c5dee8206a3"
+    },
+    {
+      "path": "ios/cpp/stock-count/main.mm",
+      "sha256": "cce50e1fe064e0f7ab825aa7460f97f0dfc94ec4567a14f7485811b8ec36e47b"
+    },
+    {
+      "path": "ios/cpp/stock-count/screen.cpp",
+      "sha256": "2c62d31ec28e6eabc5a5c58565d1e720c1781eddea4e4ef25427b2c2685c7419"
+    },
+    {
+      "path": "ios/cpp/stock-count/screen.hpp",
+      "sha256": "2f6b83d23ffdde6b8fc6c76e4b6e048de395a5c34dd949ce8ca2d2d375435eab"
+    },
+    {
+      "path": "ios/cpp/stock-count/stock.cpp",
+      "sha256": "39af40c220b73cd3db3d72b7d46cf0c1530d6af0893c2e2a4abc59a61a07c6a6"
+    },
+    {
+      "path": "ios/cpp/stock-count/stock.hpp",
+      "sha256": "301d7ad564a1013dbf470fef0c7e2b359d15eb3ec2c846edeab118ca644264e5"
+    },
+    {
+      "path": "ios/dotnet/stock-count/Check/Check.csproj",
+      "sha256": "156eed362a837449deeeb7cd3eec69aea026ae0c5b0241d7fccbf551461f7c3f"
+    },
+    {
+      "path": "ios/dotnet/stock-count/Check/Program.cs",
+      "sha256": "318438db25e552959f5de8ee9767761eedfbfe60bf70f284c1cc1835b4ed2fe4"
+    },
+    {
+      "path": "ios/dotnet/stock-count/Info.plist",
+      "sha256": "87197cf2779b0c8282d4f84646d7aefed63c530ae89375ba6a879e4adf02aba4"
+    },
+    {
+      "path": "ios/dotnet/stock-count/Main.cs",
+      "sha256": "78b5b91e98f806c4b43c4c06ea09d2319030b7cd91b63b2a5a995c2232e43023"
+    },
+    {
+      "path": "ios/dotnet/stock-count/Page.cs",
+      "sha256": "b22ba4c815d7609f262ceb354956cef2589817bb7a5a836fa02b67b1e99681a3"
+    },
+    {
+      "path": "ios/dotnet/stock-count/PageView.cs",
+      "sha256": "c9a62385ac799e351cd855b28da13118f006e065201f2e9817659c3946937a5e"
+    },
+    {
+      "path": "ios/dotnet/stock-count/README.md",
+      "sha256": "51bff253bd117c4b538ef36d5fd4d9da429ce44bc74d2efa0abe8ebea3acbca2"
+    },
+    {
+      "path": "ios/dotnet/stock-count/Screen.cs",
+      "sha256": "5af4a018201c7ad01366805fe72fcdb909f8f7fff42836a4523cc61911c01c22"
+    },
+    {
+      "path": "ios/dotnet/stock-count/Stock.cs",
+      "sha256": "37a879f249a9ee7173baccb0fdf8515a8fcf924908a0256adcf053d27bfa4678"
+    },
+    {
+      "path": "ios/dotnet/stock-count/StockCount.csproj",
+      "sha256": "53a93525f31c03ee0a5f3978fc841961481cf8da744bf1484c56756a22411865"
+    },
+    {
+      "path": "ios/dotnet/stock-count/app.css",
+      "sha256": "6131a8ce489c712f9b064014a7d7eb2a4c570db9c711422af29b41cd41078c9e"
+    },
+    {
+      "path": "ios/dotnet/stock-count/bosun.capt",
+      "sha256": "a4314c15b8046ae0d36af79593bfedcba9a926ab24911ec9949c8bf3556b30b8"
+    },
+    {
+      "path": "ios/dotnet/stock-count/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "ios/dotnet/stock-count/gritpack.toml",
+      "sha256": "ba99c6941b7a08da8aee9ebbf97f4d4bd2ba9078704f4f1c351f4d7e095e17ae"
+    },
+    {
+      "path": "ios/dotnet/stock-count/nuget.config",
+      "sha256": "d39a491df81a3084e12c9b4a0741c27f090996c1a1f58f368c7ff80979ce7cb5"
+    },
+    {
+      "path": "ios/dotnet/stock-count/page.xml",
+      "sha256": "2e51a3685bb91ea6418dfa6c998d91f5531a51416c55fe4dc9bd1d8948d6fea3"
+    },
+    {
+      "path": "ios/objc/shopping-list/Info.plist",
+      "sha256": "7b7c21b0ed67ce60f8dc5c1b8293ef332c0b5863084872b11facce05240ba51e"
+    },
+    {
+      "path": "ios/objc/shopping-list/README.md",
+      "sha256": "645b23f0e18dea47a46be9bfafc83658e819ced944bc1ba8d74ef2d766296f30"
+    },
+    {
+      "path": "ios/objc/shopping-list/app.css",
+      "sha256": "ce01e385eafc128136e086c99233161b0271202138e247f26d51345424da29b7"
+    },
+    {
+      "path": "ios/objc/shopping-list/app.xhtml",
+      "sha256": "178c7cc5e47e82880fae83d38ebc63ffa1231de023298cabbeb0b963832e7036"
+    },
+    {
+      "path": "ios/objc/shopping-list/bosun.capt",
+      "sha256": "931cdfb15bb413cf15e256b2db3dc16512f4b5fdc157095a5f77a3bbeecedece"
+    },
+    {
+      "path": "ios/objc/shopping-list/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "ios/objc/shopping-list/gritpack.toml",
+      "sha256": "f66c78f56aaca930b93a3f5ec50878753a4466eeb6fde1449aac883f09b7e1fa"
+    },
+    {
+      "path": "ios/objc/shopping-list/main.m",
+      "sha256": "1c4072f0f5e695142cd1129472fd3bcbd509a0c6db16543ea40240f881a71f42"
+    },
+    {
+      "path": "ios/objc/shopping-list/screen.c",
+      "sha256": "1d79c827769730cfe0cc1a1ffa8726235fe8e381c4dc206a34217884df8b9b1d"
+    },
+    {
+      "path": "ios/objc/shopping-list/screen.h",
+      "sha256": "d0212b72854d65db0531746d0ed259af31dd483a70a80e5cbf383a539bc484fa"
+    },
+    {
+      "path": "ios/objc/shopping-list/shopping.c",
+      "sha256": "73f251cce78df25b12ab25455c76ccca76ed8c0a3358030f6d11b4125679c8ac"
+    },
+    {
+      "path": "ios/objc/shopping-list/shopping.h",
+      "sha256": "57c0265b989636324e36431940d48f5f55b5310c6641801b92c83b043e80d1db"
+    },
+    {
+      "path": "ios/objc/trip-planner/Info.plist",
+      "sha256": "42ab7ce83d983b57a56a6a53cbaafb3d5f664466ad12fa0b4bace41a836ace48"
+    },
+    {
+      "path": "ios/objc/trip-planner/README.md",
+      "sha256": "3f5097034efa231c1a7bba311927ee4fe93031173125c9a3312b7682eb9d4510"
+    },
+    {
+      "path": "ios/objc/trip-planner/app.css",
+      "sha256": "3132a2fc3837783b41fb708b82596393700bfcd88033562b27e2b845ab90aae6"
+    },
+    {
+      "path": "ios/objc/trip-planner/app.xhtml",
+      "sha256": "185c36d629c0626632179e72c642f443b171a39af947a35cf8888e7cf1175e30"
+    },
+    {
+      "path": "ios/objc/trip-planner/bosun.capt",
+      "sha256": "dbcf4f0025111ea432300a661f08e90dd3b121866429e1a9773a6453ef5d2948"
+    },
+    {
+      "path": "ios/objc/trip-planner/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "ios/objc/trip-planner/gritpack.toml",
+      "sha256": "899d52d2076ca1220d1efe1dfd6f7c494e243ffaec4747e6405eaa35f13954b0"
+    },
+    {
+      "path": "ios/objc/trip-planner/main.m",
+      "sha256": "aa95d10ba8e1ab16663288ec426460bf85e4e960a4489a6ee8818e2cafa99f6d"
+    },
+    {
+      "path": "ios/objc/trip-planner/screen.c",
+      "sha256": "34eaac0f1a13954081ef7d8c09ad0d43bc51164fba7ff14728386759619d0605"
+    },
+    {
+      "path": "ios/objc/trip-planner/screen.h",
+      "sha256": "acefce03ff9730caf46610a16cb089753c17690a2d9ea7c7ad44421b6a612c89"
+    },
+    {
+      "path": "ios/objc/trip-planner/trip.c",
+      "sha256": "8f862ec180734225c114798aee1901e3e0e663676c6a73562aebb18addc6bde7"
+    },
+    {
+      "path": "ios/objc/trip-planner/trip.h",
+      "sha256": "1cf2f64a0b2955337fb73d3187ad9dd3c88e81ffb09b4fb80afd32d997017266"
+    },
+    {
+      "path": "ios/rust/stock-count/.cargo/config.toml",
+      "sha256": "394c7989ada525ed9dcfdad2daf5657df64542a8b1b64dc030dae6df3122be24"
+    },
+    {
+      "path": "ios/rust/stock-count/Cargo.lock",
+      "sha256": "d435c7772a8f4545983fd75d85c9a85b5097ea34feab5b1d0412e20ac9ac7b9d"
+    },
+    {
+      "path": "ios/rust/stock-count/Cargo.toml",
+      "sha256": "82d0ed9c64afe7fffc5fcccecb93f5592d52180ae293fd5c5dfa31d209367d2b"
+    },
+    {
+      "path": "ios/rust/stock-count/Info.plist",
+      "sha256": "319464ce05d0b854856d37c13b83599e00a7a14590e4739ef85bb2fc5b74474c"
+    },
+    {
+      "path": "ios/rust/stock-count/README.md",
+      "sha256": "463dc8c3f0d5070c4406d48fef53509506309bad7a758bde9c2ca630705d0994"
+    },
+    {
+      "path": "ios/rust/stock-count/app.css",
+      "sha256": "6131a8ce489c712f9b064014a7d7eb2a4c570db9c711422af29b41cd41078c9e"
+    },
+    {
+      "path": "ios/rust/stock-count/bosun.capt",
+      "sha256": "d789d5e5b3144dcbea3c56a2c6e5dc7ad388752f38dee1850c2ab3569820b355"
+    },
+    {
+      "path": "ios/rust/stock-count/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "ios/rust/stock-count/gritpack.toml",
+      "sha256": "bba0fbb4a44874e0b8864f4c42611aa7d543a7df5b3a8a0dad7bd5dc1c344035"
+    },
+    {
+      "path": "ios/rust/stock-count/page.xml",
+      "sha256": "2e51a3685bb91ea6418dfa6c998d91f5531a51416c55fe4dc9bd1d8948d6fea3"
+    },
+    {
+      "path": "ios/rust/stock-count/src/lib.rs",
+      "sha256": "dc8920e761d05faefffe153782c16c3825b82a0d07b6493eace4c41273808daf"
+    },
+    {
+      "path": "ios/rust/stock-count/src/main.rs",
+      "sha256": "ddb44835817b1892b20d5495791107def5a9b6ffc3e5539df55d918f86f44bba"
+    },
+    {
+      "path": "ios/rust/stock-count/src/page.rs",
+      "sha256": "7b30bfd58b3c16aa034c9a11d67e6b47f5265072eced03ae31f29ca4013377e3"
+    },
+    {
+      "path": "ios/rust/stock-count/src/screen.rs",
+      "sha256": "3736e58b1eec184927448fdca1cc1833345999e9d65a2e7054e0e4eda9ad7eff"
+    },
+    {
+      "path": "ios/rust/stock-count/src/stock.rs",
+      "sha256": "e38f3ab29addec0a3978c29fcb36b8def5374169dec2569ea66d4cd5f5b2a06e"
+    },
+    {
+      "path": "ios/rust/stock-count/src/tests.rs",
+      "sha256": "32b734c7a003884485903690e35cf70c74b177e36514adb94fc481d9931e9c14"
+    },
+    {
+      "path": "linux/README.md",
+      "sha256": "cee3a335a332c8c5006ace10c978b267abdc33ea8d8f0521ada4e88a9192470d"
+    },
+    {
+      "path": "linux/c/components/README.md",
+      "sha256": "9eb9d606edb4c38915bc8edb9a274f3778f2b7bd7836797fccc7659817a7f4ea"
+    },
+    {
+      "path": "linux/c/components/app.xhtml",
+      "sha256": "336355393731491c7fb6cc3ac01a8e89118a0d12e5eebb776f3d3dcbf8c4868e"
+    },
+    {
+      "path": "linux/c/components/bosun.capt",
+      "sha256": "1ec98f124c7f7448c08034ab672f8fcd2b0ebb42ee2b1c1d57b10417cc0bcae7"
+    },
+    {
+      "path": "linux/c/components/check.c",
+      "sha256": "b8ec411428b417ddf5e543763516c393583adc4ef363f419b35205f48334627c"
+    },
+    {
+      "path": "linux/c/components/components/icon-button/icon-button.c",
+      "sha256": "bc3dc38ce83091cc2376166fa0415d6e9cf68d263bd3fa3078fd086989b1d2f1"
+    },
+    {
+      "path": "linux/c/components/components/icon-button/icon-button.css",
+      "sha256": "91406052d74d77000aadd5cb3ec49f626904e2edee2d286e7478d617682c05bd"
+    },
+    {
+      "path": "linux/c/components/components/icon-button/icon-button.xhtml",
+      "sha256": "c4dba0a57a1b0b58a667b441b18e11cd4b21353c5bca029f891c4cc691e29380"
+    },
+    {
+      "path": "linux/c/components/components/todo-item/todo-item.css",
+      "sha256": "77f8924f970f0894a49ba1567a7cce3796a17a61a429f8385917edd3d0ddff62"
+    },
+    {
+      "path": "linux/c/components/components/todo-item/todo-item.xhtml",
+      "sha256": "c83a48d1f0e6b510859cec70cd7edd796269c0d28abea2f7a4a441566ffbcd38"
+    },
+    {
+      "path": "linux/c/components/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/components/gritpack.toml",
+      "sha256": "5d37c14a738bffd4e8fee3e8f8c71192dae3cfd04e95b33f20c130278dfdc222"
+    },
+    {
+      "path": "linux/c/components/partials/header.xhtml",
+      "sha256": "5033a799e8374e93dae64c4c3b1910d34d2309e25e77c5e5fdf6a35963d5b6b0"
+    },
+    {
+      "path": "linux/c/forms/README.md",
+      "sha256": "44e6215e0eb839f1a1ba850383420dd2f4d8facf13817d56e6849c2794fe3389"
+    },
+    {
+      "path": "linux/c/forms/app.css",
+      "sha256": "5d89776a7009f5b1bbfded167db593e45164183f88c7a5466c2f984068beeada"
+    },
+    {
+      "path": "linux/c/forms/app.xhtml",
+      "sha256": "7b257b6568e9a40c31c1b93c5e0d5c290f29f1588cd0efbcebe4a559706fe429"
+    },
+    {
+      "path": "linux/c/forms/bosun.capt",
+      "sha256": "15fd8f62c3362e510a7ea643aa9af9c9b0af52f01e045c503aa0146de48e3b72"
+    },
+    {
+      "path": "linux/c/forms/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/forms/gritpack.toml",
+      "sha256": "07e048b884b14f4589e781a67e3baf421736770b2c3408ad088bba15a988386a"
+    },
+    {
+      "path": "linux/c/forms/main.c",
+      "sha256": "4736dc8f18a94c8cd71d94685abb082dbfac97e47364b03ae18f55fe86d03b59"
+    },
+    {
+      "path": "linux/c/gallery/README.md",
+      "sha256": "62b7daa97628c9f398d4fce731b16c133de7e3d94e80d58685ed3dad34daf0c6"
+    },
+    {
+      "path": "linux/c/gallery/app.css",
+      "sha256": "6a3d22be84f66d22d3451b1fa82a1742ed17e6bcc33ed46e84d78714fa999dfe"
+    },
+    {
+      "path": "linux/c/gallery/app.xhtml",
+      "sha256": "65d0d843682d922f5406d344e3297dd8ebcdad14d12dd30a55eb7ce66f107a58"
+    },
+    {
+      "path": "linux/c/gallery/bosun.capt",
+      "sha256": "b76eb51e7d9c22297230ededfcc8a637dd0743715449debe8217649d7b6c1bc9"
+    },
+    {
+      "path": "linux/c/gallery/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/gallery/gritpack.toml",
+      "sha256": "c3b02e9d8e0401d295d6b3d5d6a97b0627c6d62cf74505fcc8fd8b0f89cf038a"
+    },
+    {
+      "path": "linux/c/gallery/main.c",
+      "sha256": "a7186270c2fe66c36db10f38ca9760245b148c9b30e652d734bfd8df6ec4dc49"
+    },
+    {
+      "path": "linux/c/guest-checkin/README.md",
+      "sha256": "4e1af66e844dc64a30ed1560f97558d3156b6d44d0645aec56642f469e921716"
+    },
+    {
+      "path": "linux/c/guest-checkin/app.css",
+      "sha256": "d6150a5e06569b505452795553f9651ccfba368c81576bd40235c9ef312cd7ed"
+    },
+    {
+      "path": "linux/c/guest-checkin/app.xhtml",
+      "sha256": "3ab1a2e440588cb6f926c5e053e583f9cd31805def942dcc14a64d0a36efb78f"
+    },
+    {
+      "path": "linux/c/guest-checkin/bosun.capt",
+      "sha256": "c0bd04774a47b01895651196c41ca676a1a80a72ae69fefa8e7b9b74969d5205"
+    },
+    {
+      "path": "linux/c/guest-checkin/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/guest-checkin/gritpack.toml",
+      "sha256": "498455231d1d733879d04fc106ce0ced080d1437dfc18f00a842eaed51b112ec"
+    },
+    {
+      "path": "linux/c/guest-checkin/handlers.c",
+      "sha256": "c7a0d89d7adcd2a0f52b11a16ad4e32d716a8ecf773ceecb04f0b69a8095a08b"
+    },
+    {
+      "path": "linux/c/guest-checkin/handlers.h",
+      "sha256": "00c71e7071c73abb6f4f21af62b637a1c972dcb6a1e90c9579fecceec47b9dcf"
+    },
+    {
+      "path": "linux/c/guest-checkin/main.c",
+      "sha256": "cde7591fedefc60012450df83ac1e82f9eb85e55306ec5f0759d769ebccfb7ba"
+    },
+    {
+      "path": "linux/c/guest-checkin/model.c",
+      "sha256": "72e07d99dff0e3ca98f96d9b4890decabd3897692a719bfaaa89ff1f01de17bc"
+    },
+    {
+      "path": "linux/c/guest-checkin/model.h",
+      "sha256": "4334d291f40a22182e364f7506e7f1a34385914acd7977995e82ba362bb513bd"
+    },
+    {
+      "path": "linux/c/hello-c/README.md",
+      "sha256": "837affdf80483ac922fe4cd68c35c4045f2025c1510b1ad917325c26c72d168d"
+    },
+    {
+      "path": "linux/c/hello-c/app.xhtml",
+      "sha256": "64bad7b9b628b6fd0db19be93c143c558f8e519e047dc6debea908aaf54821f7"
+    },
+    {
+      "path": "linux/c/hello-c/bosun.capt",
+      "sha256": "c3c83b4d4abf1b89d95ba9d93adb1013b203a41f3b963ec7f074ed812be1f012"
+    },
+    {
+      "path": "linux/c/hello-c/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/hello-c/gritpack.toml",
+      "sha256": "6c24c275efe70d66ef00061fcd1105a97c5ede2a85b3d8d6dc364d069ce790b5"
+    },
+    {
+      "path": "linux/c/hello-c/main.c",
+      "sha256": "1a300d02529c00468fa9452e73ad94ed9862e046fca37e9690d33a05814ab14b"
+    },
+    {
+      "path": "linux/c/home-climate/README.md",
+      "sha256": "4f6efee493537a214bc5c8d8d28dc935732eb06a9d388001df6a260b20d97801"
+    },
+    {
+      "path": "linux/c/home-climate/app.css",
+      "sha256": "0d9f727b9d3661c205f8e8d52a6856b8a3540cb3235c97d6fa4ed82452e70f33"
+    },
+    {
+      "path": "linux/c/home-climate/app.xhtml",
+      "sha256": "fc39277ed59b6cf4c49decc0fc3e0ab0e435e32c7d1e742ed95c3a329e3f27f3"
+    },
+    {
+      "path": "linux/c/home-climate/bosun.capt",
+      "sha256": "358f6fc32917e3a9d86cf9e4cb882dfd763e8475890998c699821e5520aacf45"
+    },
+    {
+      "path": "linux/c/home-climate/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/home-climate/gritpack.toml",
+      "sha256": "e2ad2f20006a8e378482a3b0eb9da5f134171b8a8242bd218867988c26bbfce2"
+    },
+    {
+      "path": "linux/c/home-climate/main.c",
+      "sha256": "a2fe60536ee7be3f385cbc0ca254eb560082df9175a7715e053395751ccc0fa7"
+    },
+    {
+      "path": "linux/c/lesson-01-first-app/README.md",
+      "sha256": "36c0d1d579d6c35f5bf826a223203decf1eca9b31b748c96892baf08fbaf15f1"
+    },
+    {
+      "path": "linux/c/lesson-01-first-app/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-01-first-app/app.xhtml",
+      "sha256": "0dd13aa9083204e4c12989a50bfd89e6dd82d32e3c8079c7ba2320591a10a702"
+    },
+    {
+      "path": "linux/c/lesson-01-first-app/bosun.capt",
+      "sha256": "583b0c275ee73f30bd9b0311a422394601c53f622893b2200d53e8c52b41ed1b"
+    },
+    {
+      "path": "linux/c/lesson-01-first-app/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-01-first-app/gritpack.toml",
+      "sha256": "f8cace0742d5fbd0ee5ce24585edd501778186e7b51846ce974fab9e71574928"
+    },
+    {
+      "path": "linux/c/lesson-01-first-app/main.c",
+      "sha256": "a2523fd1a986d349bebed33af0d29569d79dfe615e28450ec3ebb6232da2dc96"
+    },
+    {
+      "path": "linux/c/lesson-02-actions/README.md",
+      "sha256": "3c58e4d6245bb9fa45c9d13d454a8ac60ebe7097db9b77fa66acabbb48672b1c"
+    },
+    {
+      "path": "linux/c/lesson-02-actions/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-02-actions/app.xhtml",
+      "sha256": "1837c30835ce29c7471b4d3a9c727a3b029c7bfd1d3ed071b53f378ee369b775"
+    },
+    {
+      "path": "linux/c/lesson-02-actions/bosun.capt",
+      "sha256": "aad485434b2b893c198f16fcfe13906bbf90fe16db8164c68f487e300c6aa201"
+    },
+    {
+      "path": "linux/c/lesson-02-actions/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-02-actions/gritpack.toml",
+      "sha256": "c40de8a8b7b440c028e6bb8c3ba78ac35b20cd20e337110d4dd190de5323064f"
+    },
+    {
+      "path": "linux/c/lesson-02-actions/main.c",
+      "sha256": "95c1604fb9c33cf7f53a4e7a6e5e6172f173e5cb141f82b382c945f12eccc098"
+    },
+    {
+      "path": "linux/c/lesson-03-text-entry/README.md",
+      "sha256": "39217385e5854ab532021d8cb015465ffa13e546692d11e7ceef6e364664c205"
+    },
+    {
+      "path": "linux/c/lesson-03-text-entry/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-03-text-entry/app.xhtml",
+      "sha256": "e21dc1bf89dab60834174e25cf85a6bf7299fc49a35b97ea4d74171fb2729f54"
+    },
+    {
+      "path": "linux/c/lesson-03-text-entry/bosun.capt",
+      "sha256": "dc0d9358ffc3fd8a19162e2b1587fdc43173ac732fa58428bb9cfc5f42def481"
+    },
+    {
+      "path": "linux/c/lesson-03-text-entry/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-03-text-entry/gritpack.toml",
+      "sha256": "1e8ad71baa42dd2741f82ee806eebe1946326a8b5ba58a35a714f64eb2fc9213"
+    },
+    {
+      "path": "linux/c/lesson-03-text-entry/main.c",
+      "sha256": "695448a6e3600ee50625e3652ff6f2e9f21c04d9e7047717aa72d90ea57c6c3a"
+    },
+    {
+      "path": "linux/c/lesson-04-choices/README.md",
+      "sha256": "0f54584960d794e31b51ccbca8a2419086a32f0d2b77a66655ec17cc1a4c847b"
+    },
+    {
+      "path": "linux/c/lesson-04-choices/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-04-choices/app.xhtml",
+      "sha256": "3cb7f6974244abaa7e4b96217f9644a540fa408edd0c97a059be5acf9fe3f753"
+    },
+    {
+      "path": "linux/c/lesson-04-choices/bosun.capt",
+      "sha256": "13a7a8d2bd976c9299e6f8267146cbeab1923a995f8d4517cf4716e09361cfde"
+    },
+    {
+      "path": "linux/c/lesson-04-choices/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-04-choices/gritpack.toml",
+      "sha256": "ef70cb4efe9ccde4b4e07c0e9df9c2b430847ada8dfc88d71c0697213ec6328d"
+    },
+    {
+      "path": "linux/c/lesson-04-choices/main.c",
+      "sha256": "4bb64c55d8954d79949a7af2e4114cf1985c15f424b794f51d140e20239c5e01"
+    },
+    {
+      "path": "linux/c/lesson-05-keyed-lists/README.md",
+      "sha256": "be053893f7deee2a95cfd9b844e52e9e734d5e834ac30f829f92536bba30567c"
+    },
+    {
+      "path": "linux/c/lesson-05-keyed-lists/app.css",
+      "sha256": "e9e7f02c51d353b63cc2b6704bb336ecbf2162561b877e4b160b1aa9131c6295"
+    },
+    {
+      "path": "linux/c/lesson-05-keyed-lists/app.xhtml",
+      "sha256": "5d185d940bb6e52286dcdda20d24765808c760bbd54054320b9eb359e76d663f"
+    },
+    {
+      "path": "linux/c/lesson-05-keyed-lists/bosun.capt",
+      "sha256": "1983bdf77f3c106dae814d91ecf9a1377fa0f969bfe6b0ada93c909cffe31aa7"
+    },
+    {
+      "path": "linux/c/lesson-05-keyed-lists/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-05-keyed-lists/gritpack.toml",
+      "sha256": "1412be11bb56bb30c6fc0801b996e60aa4d0ded71e2ab52b74df354b2732fadb"
+    },
+    {
+      "path": "linux/c/lesson-05-keyed-lists/main.c",
+      "sha256": "038de4122c5141eedf26ada76557735ee0f5af3d3978d87773514d06fcc7a4cf"
+    },
+    {
+      "path": "linux/c/lesson-06-tabs/README.md",
+      "sha256": "3cda485dd1c2cb3af1945d5b1a9132011785229d597aeb39553744681e12fec8"
+    },
+    {
+      "path": "linux/c/lesson-06-tabs/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-06-tabs/app.xhtml",
+      "sha256": "de2f10f94c88546ea5ae9399915e42b9e29e87e0300a3d0c3ad0206b7df1b9a8"
+    },
+    {
+      "path": "linux/c/lesson-06-tabs/bosun.capt",
+      "sha256": "5fb8b27f8a9499b6bfabc8269d4e5dc5670b1131b0fa168a45ceb73b00379f75"
+    },
+    {
+      "path": "linux/c/lesson-06-tabs/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-06-tabs/gritpack.toml",
+      "sha256": "f2883bb5bea4f435610dd80479ebf278b48e84bf0a4157f83e3da1fda2226c34"
+    },
+    {
+      "path": "linux/c/lesson-06-tabs/main.c",
+      "sha256": "460e0d0a3747ffaeeb5c27cd950578ce433f623eb459ad24a7a265a9fe829002"
+    },
+    {
+      "path": "linux/c/lesson-07-dialogs/README.md",
+      "sha256": "cfda64b095c44c2493d8c82b0261db52378cab8d6258d28325b1574f342210d7"
+    },
+    {
+      "path": "linux/c/lesson-07-dialogs/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-07-dialogs/app.xhtml",
+      "sha256": "2e5889bbe8b439e56e5c86dd3cdfbd4072d622ed32cfb85db1035ee56bf22021"
+    },
+    {
+      "path": "linux/c/lesson-07-dialogs/bosun.capt",
+      "sha256": "846451fa4c12246a0ddd4f1b2fc9517110ac4bece3ae02d5ae169c7b93d8419a"
+    },
+    {
+      "path": "linux/c/lesson-07-dialogs/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-07-dialogs/gritpack.toml",
+      "sha256": "7369b96f6c1746f9109eae9cf1e65ece02d84a50093aceb769791a4eef24d755"
+    },
+    {
+      "path": "linux/c/lesson-07-dialogs/main.c",
+      "sha256": "ec462aa07e846e40e7da472f4415e675756bdbd173e0a420fc82d24ab854df70"
+    },
+    {
+      "path": "linux/c/lesson-08-numbers/README.md",
+      "sha256": "5123d24a2b3ccd3f704d67a13e4785eccfc5d5a4fea5c64e82928d585f299cff"
+    },
+    {
+      "path": "linux/c/lesson-08-numbers/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-08-numbers/app.xhtml",
+      "sha256": "00de9893c0376d0c26649029f473df02bc87a9e93bec160a543f53a8b65bdd9c"
+    },
+    {
+      "path": "linux/c/lesson-08-numbers/bosun.capt",
+      "sha256": "fd605caa10d1d163fa375b612e8175dbb715ca93700346c6a306bbdea8e3e575"
+    },
+    {
+      "path": "linux/c/lesson-08-numbers/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-08-numbers/gritpack.toml",
+      "sha256": "cb7dfa7c8805b5fb31813ba63b4c6a4ce1075c70c7d3e11bd53111535b6d34ca"
+    },
+    {
+      "path": "linux/c/lesson-08-numbers/main.c",
+      "sha256": "9339db922081af2a61c81a30f33a193815c32830b1d5c99253fc8e0c6fdd31e8"
+    },
+    {
+      "path": "linux/c/lesson-09-sliders/README.md",
+      "sha256": "4a7118865ecd5ad3fb7f465cb84e433e4504acb2ce3ed7c87703eed8a9236fd8"
+    },
+    {
+      "path": "linux/c/lesson-09-sliders/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-09-sliders/app.xhtml",
+      "sha256": "542961b83f9d63b403d6e8246de9c456b6d5731a6a038e894cefd25bbd2aefbc"
+    },
+    {
+      "path": "linux/c/lesson-09-sliders/bosun.capt",
+      "sha256": "32b59158c4fdd388c1c2dff736c447cd15584b67be68555b4ee2faeae2df828c"
+    },
+    {
+      "path": "linux/c/lesson-09-sliders/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-09-sliders/gritpack.toml",
+      "sha256": "21e95897807b00a870c648eebc61c20d8c1cc9767a1fbdef033b02084623f1a2"
+    },
+    {
+      "path": "linux/c/lesson-09-sliders/main.c",
+      "sha256": "238a092d70356d7d8fa0d68ae9a8d58ab06453dfaa4e21ac4a96ad64db730580"
+    },
+    {
+      "path": "linux/c/lesson-10-calendar/README.md",
+      "sha256": "0ba80463d8abe6662653f03cd1644d59a8d2b7f3e52209806a5f03a44f51db7b"
+    },
+    {
+      "path": "linux/c/lesson-10-calendar/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-10-calendar/app.xhtml",
+      "sha256": "d4831f76176791c3a8da732ee260a6800ccfe2b8eb752e7b9687f517d6aceedb"
+    },
+    {
+      "path": "linux/c/lesson-10-calendar/bosun.capt",
+      "sha256": "8ff7dca0cbe42b0ac066ae87300298594e9e8e353ce3493d120151b583dd6d8e"
+    },
+    {
+      "path": "linux/c/lesson-10-calendar/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-10-calendar/gritpack.toml",
+      "sha256": "636d51c5234aa8570027e5aa3f858761e3f5c0a544b6004af6dca86fe5887a98"
+    },
+    {
+      "path": "linux/c/lesson-10-calendar/main.c",
+      "sha256": "3dcc20f25295f7f571d430f616bd770f05c98912c271904dbda7be4804e3404d"
+    },
+    {
+      "path": "linux/c/lesson-11-suggestions/README.md",
+      "sha256": "559b006715bb6b9c90b6048bf62eeb0e0be5bec030f86c7bb67bb0d279d732c5"
+    },
+    {
+      "path": "linux/c/lesson-11-suggestions/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-11-suggestions/app.xhtml",
+      "sha256": "dc158e11e124ff514481b8437442fa79292def5e5a3666717504e34aa0bc2217"
+    },
+    {
+      "path": "linux/c/lesson-11-suggestions/bosun.capt",
+      "sha256": "f60baf2f3c2126799d13f430bce6a1b496de143675c89da6ef327aa0a7ca02d5"
+    },
+    {
+      "path": "linux/c/lesson-11-suggestions/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-11-suggestions/gritpack.toml",
+      "sha256": "715a68320a8e15255f2f1bb877f417fcbb6c9c62457b0eb2125c98633dd7670d"
+    },
+    {
+      "path": "linux/c/lesson-11-suggestions/main.c",
+      "sha256": "640c45fd087173ba8d63f25d87d667ff0691d858ca2a276e8eb817d0308a9149"
+    },
+    {
+      "path": "linux/c/lesson-12-workspace/README.md",
+      "sha256": "d1beceecdb5c8ed947d4c967125a00c874982c73a3178b76a04301e055f64ecd"
+    },
+    {
+      "path": "linux/c/lesson-12-workspace/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-12-workspace/app.xhtml",
+      "sha256": "df461452e1027ec1aa7e78c6adaf33c13e1ed11acae61c9f6f9b38327ed8f594"
+    },
+    {
+      "path": "linux/c/lesson-12-workspace/bosun.capt",
+      "sha256": "b03bc9c39ec12fca4a1bebfc3b9732c1d2d77acde594576278a8fd5500585b71"
+    },
+    {
+      "path": "linux/c/lesson-12-workspace/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-12-workspace/gritpack.toml",
+      "sha256": "eb682b62d4936ae6376621d989d1055d6a0895f25ca4a83f7f818ee126a1f737"
+    },
+    {
+      "path": "linux/c/lesson-12-workspace/main.c",
+      "sha256": "52fe48f614ece28ecb503371385c7606f4968cb598bac7308dd173f3d25fa048"
+    },
+    {
+      "path": "linux/c/lesson-13-theme-switching/README.md",
+      "sha256": "724d897b17cf1d800d3458e499484075d21c1ca4300fdf3591fba221ac4fb1b9"
+    },
+    {
+      "path": "linux/c/lesson-13-theme-switching/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "linux/c/lesson-13-theme-switching/app.xhtml",
+      "sha256": "021b691abd059bbbfbaf82c2d5cb096fd0c05a3a03f5b4a6f6926a9599cd8c97"
+    },
+    {
+      "path": "linux/c/lesson-13-theme-switching/bosun.capt",
+      "sha256": "da112a4cc81e90e7fedf78eb787d3877c1bcf8e7cd406ab20114075b0416e2b4"
+    },
+    {
+      "path": "linux/c/lesson-13-theme-switching/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-13-theme-switching/gritpack.toml",
+      "sha256": "53eee74739d1edef037838e06bf397d3e7aad38e8282ef59e5d299028ecf4237"
+    },
+    {
+      "path": "linux/c/lesson-13-theme-switching/main.c",
+      "sha256": "ac21d20ae7f936e6caca70c9c6091c623099393d7bdee292a4121301ab61791f"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/README.md",
+      "sha256": "d34b9cb023d374d4138f0bed6034d8db216bffbb5a751cfd91aa7a8e940a5e5a"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/app.css",
+      "sha256": "f7e6dfb8bec1ea7cfd73a00aacd83a3cbfa6a2a70b73a695a3d85bc5fd16a223"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/app.xhtml",
+      "sha256": "011ea3db7e62c6e9e0d5fbf0a5303773546eb3fa00aaec18ddac8dd7c4f8b936"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/bosun.capt",
+      "sha256": "79e7d9ca3f46596eb41de93a58f0f0c95121d3f1cbd2ea310ef844c11b2068dc"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/gritpack.toml",
+      "sha256": "961ad82bf02dcf77f44a972cd07267da3364a5b9dfc401b96bd62c381a294606"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/handlers.c",
+      "sha256": "a137e4ee7a86fb9ea57c59b913a0b819a8a17732424a7a14e61727458351c89e"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/handlers.h",
+      "sha256": "3a8aef1a75a4380ad4d433bb7c3757088c73b6e815ff15ae5b15f212b3f4082c"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/json.c",
+      "sha256": "87b8926c8bdddf077ae266d2307f15ddbabc27e19ecc07bed6120d032c348df8"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/json.h",
+      "sha256": "41adddfdc7586acc387efe3e0a0be4238c474c08ed8e1bef4c7fea648d2e26bb"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/main.c",
+      "sha256": "ad1503928bdc365878df415baddf09959f78e6cf0a5eda6ea1201e6e4be76fb9"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/notebook.c",
+      "sha256": "0ea92371747ac8f77f01974f8162d797a6fc1b7668abe043e8547fd6859df1fe"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/notebook.h",
+      "sha256": "f5d5bc30bd2324f0cefc3e4e63ac35dc64b1e7dfee371afc9cf000cbc8ab848f"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/storage.c",
+      "sha256": "92bfe0c38ae738bfe7d6a8f438c84414701482109fab6313c5d3c2d7dbaf80a1"
+    },
+    {
+      "path": "linux/c/lesson-14-notes-app/storage.h",
+      "sha256": "c998de1daa9435cc6d295b00d959acf19f885b3fc2aee040c90ed9ea18589658"
+    },
+    {
+      "path": "linux/c/notebook/README.md",
+      "sha256": "e30750c6fdcd1b4058b9f8b3598c8005e426e5af0d39eec86fc5fadd42697cbe"
+    },
+    {
+      "path": "linux/c/notebook/app.css",
+      "sha256": "ba5969fbe32620a0f3e8e8d056fcffb9805756d7812eba3d2f2b1a124082eaea"
+    },
+    {
+      "path": "linux/c/notebook/app.xhtml",
+      "sha256": "5db971e05d9b8dbec6c28cef08fd53c2e5a4f4321f37c7d4242b8617b4071095"
+    },
+    {
+      "path": "linux/c/notebook/bosun.capt",
+      "sha256": "5706c03ade6192130d7e1f641821e9d7c5709d2cf7e5c9e6abe844c1c6f4584c"
+    },
+    {
+      "path": "linux/c/notebook/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/notebook/gritpack.toml",
+      "sha256": "a99360e43e107817e2797d560cadae1cb5365544b3bfb10db51b5fb433331b76"
+    },
+    {
+      "path": "linux/c/notebook/main.c",
+      "sha256": "a8cd28006c1891d9596eea494c983f1ded42ed3e7ba9d3b9264d11b75fea6434"
+    },
+    {
+      "path": "linux/c/phone-support-desk/README.md",
+      "sha256": "9db8ef34cd87f2f15a1fdb24b8d8aa2e45b8f7c7e2a2388cd7f88286c5d2830c"
+    },
+    {
+      "path": "linux/c/phone-support-desk/app.css",
+      "sha256": "183647ffbc420a88f7964fcf3c92257e7af24e87c9fe942df6baae7d5c52fdbc"
+    },
+    {
+      "path": "linux/c/phone-support-desk/app.xhtml",
+      "sha256": "d5f16e7cf3078f0e81cbdf4c33cfd125bb3541eccac87270fa9c86c2664a5e74"
+    },
+    {
+      "path": "linux/c/phone-support-desk/bosun.capt",
+      "sha256": "15ef6e89cf8a6caaf6b8a077a6e1a28e67b484b8edae12500f725120e8160e0f"
+    },
+    {
+      "path": "linux/c/phone-support-desk/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/phone-support-desk/gritpack.toml",
+      "sha256": "6ef56e6cc06b619e4286ec130bc8813883ed5d038fa0ab546dc1070023165d83"
+    },
+    {
+      "path": "linux/c/phone-support-desk/handlers.c",
+      "sha256": "bff5c2f9bd091c1caf91c2c4f922baa646e724d1fbe1ce7f4d0d22456d68fa0a"
+    },
+    {
+      "path": "linux/c/phone-support-desk/handlers.h",
+      "sha256": "5a0f088630683e108fba15408451c5806ea8f805ec89e37de9b4a595b0d9e524"
+    },
+    {
+      "path": "linux/c/phone-support-desk/main.c",
+      "sha256": "0151f031eeb25e82cef1f359dc87118700667501e89159086a766f2ddd65b19f"
+    },
+    {
+      "path": "linux/c/phone-support-desk/model.c",
+      "sha256": "9f6be9a82104fa3dde87aeee4016e31c3af6c423e8d92eab0da331bf270dd180"
+    },
+    {
+      "path": "linux/c/phone-support-desk/model.h",
+      "sha256": "b31c44f7960ce496f2c3d16d9b2907a45ff6f8a4a2fc4703d3186f83c24382a0"
+    },
+    {
+      "path": "linux/c/render/README.md",
+      "sha256": "6205b17ea9d9b5ed355dafd9c0e055e66f58ec82b17881391f334a971d7cdc9d"
+    },
+    {
+      "path": "linux/c/render/bosun.capt",
+      "sha256": "b51637384d2fb6a6b84143ad6e329b415678beb67ca0995fe29b432eee94da45"
+    },
+    {
+      "path": "linux/c/render/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/render/gritpack.toml",
+      "sha256": "ac30ec88dc7c43d2fb69ad67bb6cc57e078a598b1a1c99dfb0db23a38d18e6b5"
+    },
+    {
+      "path": "linux/c/render/render.c",
+      "sha256": "28150d51d4e76200e1552411972568552ff328c5f6413d194a21d355c95e4073"
+    },
+    {
+      "path": "linux/c/render/samples/hello.xhtml",
+      "sha256": "7dc8b3d06d9ef56971212d78c0c37cfc15350b34b79d42e0e8d4a486334985c3"
+    },
+    {
+      "path": "linux/c/render/samples/page.xhtml",
+      "sha256": "75c04e4b261b5c0b8a13aa27454ee63b614f72c4f7bab5f868d4ccaa9c2afdcd"
+    },
+    {
+      "path": "linux/c/render/samples/wrong-style.xhtml",
+      "sha256": "2970cdf12a4e1f5330942074390c7363d299935eea40bff2c64e7adbb639194d"
+    },
+    {
+      "path": "linux/c/time-tracker/README.md",
+      "sha256": "68b622f46eeb6c500d230fc255547c08da2eaaa8af52d87db3ad7a1ba49cec5f"
+    },
+    {
+      "path": "linux/c/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "linux/c/time-tracker/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "linux/c/time-tracker/bosun.capt",
+      "sha256": "6de12991d68f19da9d7699c56fa879cb9540a784a6b95e2d60540d25c9ccf88e"
+    },
+    {
+      "path": "linux/c/time-tracker/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/time-tracker/gritpack.toml",
+      "sha256": "85d00f69e1feab1f5a2afe511809f7ee84dc65f80fff7edc5888c8f954203cd7"
+    },
+    {
+      "path": "linux/c/time-tracker/main.c",
+      "sha256": "a8e5898ab8efdabb931d50ebba904303d9b7e94040ceeb743a49b5e11a568bc8"
+    },
+    {
+      "path": "linux/c/todo-c/README.md",
+      "sha256": "fb32832cd1a26e3087ca8c40b39aac1a189688d9d90a8ea996186730a3e69837"
+    },
+    {
+      "path": "linux/c/todo-c/bosun.capt",
+      "sha256": "0b3528f3895fccb3a0d855c7265b376271bcbaf4f9d19d09344395de81ad9900"
+    },
+    {
+      "path": "linux/c/todo-c/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/todo-c/gritpack.toml",
+      "sha256": "c832e1210c3208407beb6567439a162ed0513118eb4d4cdadfebde58c903fa6f"
+    },
+    {
+      "path": "linux/c/todo-c/main.c",
+      "sha256": "2bbf9e7a3d2b502cb723e5cebf07204f85c842ab48ec708c0d7a297f147f32d1"
+    },
+    {
+      "path": "linux/c/todo-c/todo.xhtml",
+      "sha256": "c32d6af446e62cfecc3a4e607f9fa2233fdfff009a0867d237069798bea36a66"
+    },
+    {
+      "path": "linux/c/todo-rc/README.md",
+      "sha256": "af86888836a852af5ead71e53792ad93a9756b5bb3148dd0d5b36be9f3b61a36"
+    },
+    {
+      "path": "linux/c/todo-rc/bosun.capt",
+      "sha256": "847956e2de0dabddf2be9d1317d9886c9d7f2500d71ee19b9746a271b75bd997"
+    },
+    {
+      "path": "linux/c/todo-rc/components/app-header/app-header.xhtml",
+      "sha256": "0e8ff4f12e6f3d966162ca88bd325370fefdcd5d67f52eb711abfc7fcbedbb02"
+    },
+    {
+      "path": "linux/c/todo-rc/components/todo-row/todo-row.css",
+      "sha256": "dc95f5c827c11b2c4408daceb8ba9b82388384aefc45c9682db1ecc5530934a8"
+    },
+    {
+      "path": "linux/c/todo-rc/components/todo-row/todo-row.xhtml",
+      "sha256": "4d9756b4f7b5376c5be3edabb2729585f3e11120329ec43ec783825abe737ba0"
+    },
+    {
+      "path": "linux/c/todo-rc/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/todo-rc/gritpack.toml",
+      "sha256": "ba6dcfdf5a5be2e2395b0adc032194604ac490b7fd656f20b51f281023f99f38"
+    },
+    {
+      "path": "linux/c/todo-rc/main.c",
+      "sha256": "fcb1e864d2ce7e5a8c0b430f8f94f65212ff6d1de31c5dfdf7438edae649c5a6"
+    },
+    {
+      "path": "linux/c/todo-rc/todo.css",
+      "sha256": "c3940715cc4a6cd850d48f51067db3d739c66f2990e1a03995d4151f07cd7756"
+    },
+    {
+      "path": "linux/c/todo-rc/todo.xhtml",
+      "sha256": "b1a1d9f1e24f6f438458a391d840b4ef526f63c5702a0d101c9283dfd2f97532"
+    },
+    {
+      "path": "linux/c/trip-planner/README.md",
+      "sha256": "b210df136126e782280485743eee1265a37b4fb46fbb47cee281bb1ab9434c53"
+    },
+    {
+      "path": "linux/c/trip-planner/app.css",
+      "sha256": "f1a4dbac7233f4cbc2a063c1d86695d4c110364404ed465224542744bf1916c9"
+    },
+    {
+      "path": "linux/c/trip-planner/app.xhtml",
+      "sha256": "b5fa1c7ddb3f97a0d21ae8a4894f6ef9482329f4d1ea9bf146b6d90937a1f7e9"
+    },
+    {
+      "path": "linux/c/trip-planner/bosun.capt",
+      "sha256": "364d649f81e9afadfb1f2fc39647bbcd8f1746a9fea7cdd3c87913f33dca3c55"
+    },
+    {
+      "path": "linux/c/trip-planner/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/trip-planner/gritpack.toml",
+      "sha256": "0ab28d1d98ff87b0d177048c2f336882cea31fecf3b4db5891a759a3f9b9d192"
+    },
+    {
+      "path": "linux/c/trip-planner/handlers.c",
+      "sha256": "eb9339a3b53a37b9836e8c2ccdf40551b3326d3183405c01039a9aa31507aaba"
+    },
+    {
+      "path": "linux/c/trip-planner/handlers.h",
+      "sha256": "d42cbcc183a330263b4ea551a85b226a9060bf7212c5d984d042a7c8087eeb44"
+    },
+    {
+      "path": "linux/c/trip-planner/main.c",
+      "sha256": "bcb775285c906bf11d5f683554e85d1c535e42c7c13e6cac18e4bbf84191f284"
+    },
+    {
+      "path": "linux/c/workshop-signup/README.md",
+      "sha256": "c1c8bb6d85d4ca5837d9edf8498fd55c54653d208743577093b5aaf17fd5dd45"
+    },
+    {
+      "path": "linux/c/workshop-signup/app.css",
+      "sha256": "40b5d3687a7b2f4f01f22900d6d6a56c87098eda91f65094885a6cd88ce970cc"
+    },
+    {
+      "path": "linux/c/workshop-signup/app.xhtml",
+      "sha256": "c1b69541fd9fc2521c908f86cc0c21bfd3aa40af94016dd777eebd26c0e3738d"
+    },
+    {
+      "path": "linux/c/workshop-signup/bosun.capt",
+      "sha256": "db5fb99de529cbd23e264f2ac784f09bcfa298811475dd5f02bc15bf1ebe73fe"
+    },
+    {
+      "path": "linux/c/workshop-signup/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/workshop-signup/gritpack.toml",
+      "sha256": "4ed816c72efb704a97d5bfa75a0176b482e33b76984f92643da301808e3870e3"
+    },
+    {
+      "path": "linux/c/workshop-signup/main.c",
+      "sha256": "9fb0fa43887c951a0bba13e65884282d1a3f4a774b6d6f168f99f7ba932ddd11"
+    },
+    {
+      "path": "linux/cpp/time-tracker/README.md",
+      "sha256": "6cc4e64115098fd02ed38fad02e0aab4f04be897a62f5958ae557e35eb5e1b1c"
+    },
+    {
+      "path": "linux/cpp/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "linux/cpp/time-tracker/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "linux/cpp/time-tracker/bosun.capt",
+      "sha256": "5fb9124544d596997cbb9b0ee679b5e0812c0231d5eb721caf46f3a04280605c"
+    },
+    {
+      "path": "linux/cpp/time-tracker/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/cpp/time-tracker/gritpack.toml",
+      "sha256": "fb84e4ae6f8efcc1a0839f6c3cf7c6d0ffd6d9aed75314d2bbcde2bfd2c36dd3"
+    },
+    {
+      "path": "linux/cpp/time-tracker/main.cpp",
+      "sha256": "100c887888499e25b2f63698938d306273149c5c341be3240976e2080929df40"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/Check.cs",
+      "sha256": "ed7a27d599f5a19ba327e7ceb161ab642d791ce586708fd59804c6b36ddb0a63"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/Entry.cs",
+      "sha256": "f4ccd01c4aaf2f56e8c6f6e6ff17cf8b7fdc613ee9195d65d4d1d854f6b89d6b"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/Program.cs",
+      "sha256": "b0c482f7e37f38e3acd9d9781933319d09a1ca78e0f179cd90c4711886ba22ab"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/README.md",
+      "sha256": "70a3fb862731d48ed4e02d1844e4fc4f3fe7d0dabfc290d39e2cd6937ea70999"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/TimeTracker.csproj",
+      "sha256": "a774ab5fa52df857436ea1aceabaafc97b17d5e4cac12087ded7f1fd0f7957ec"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/Tracker.cs",
+      "sha256": "5f631e144300e99eeed60e21c24f332f9f8036163d571b286a6e112a63aae52b"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/bosun.capt",
+      "sha256": "66aee05ef2e09800f459b24ef2618e0976bb1f917db7ffb05a97c4cef1b9fa75"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/gritpack.toml",
+      "sha256": "74853248901bbb75253f059205fd0f4e2a2eabb0911f8b10c1cfddf29fcb19ad"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/nuget.config",
+      "sha256": "91e76e8c3bf4ca4414c7ca54aa9c0ba8a417861dca8deaf7f1e705d15712cc1a"
+    },
+    {
+      "path": "linux/dotnet/time-tracker/page.xml",
+      "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "linux/oberon/time-tracker/README.md",
+      "sha256": "255d2edbec143094f891bfa8db3b0b18c0073f77bc23c9688e6f798af6a5ad5e"
+    },
+    {
+      "path": "linux/oberon/time-tracker/bosun.capt",
+      "sha256": "4644b133e0a0e9ec2b912071e271ee4d08fa34e325d0c1600147fb3beb32ec4d"
+    },
+    {
+      "path": "linux/oberon/time-tracker/gritpack.lock",
+      "sha256": "80eb6961d85a5aeaa260c2a3569af1ef2b89f963ddc4a4b1478cb2c66b502286"
+    },
+    {
+      "path": "linux/oberon/time-tracker/gritpack.toml",
+      "sha256": "2732e94a5d3f6ae7c58f15652ef0a693320671e63d06c05b7ac44bf33fa7c7aa"
+    },
+    {
+      "path": "linux/oberon/time-tracker/oberon.toml",
+      "sha256": "a48c29af3965f53c46cdba0e0b3068c56d1b24c7e63942e233e33f73f97c9866"
+    },
+    {
+      "path": "linux/oberon/time-tracker/page/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "linux/oberon/time-tracker/page/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "linux/oberon/time-tracker/src/App/Handlers.ob",
+      "sha256": "efc4566daf2b5e2a9607aa1ff7d44eb92e3ae9065a363cb67a2546a9fa1fb5dc"
+    },
+    {
+      "path": "linux/oberon/time-tracker/src/Check.ob",
+      "sha256": "81e801facf0b81afb50d4cd775607cfe9dff71b6d3815e756d3704fa4cd1a3b9"
+    },
+    {
+      "path": "linux/oberon/time-tracker/src/Entries.ob",
+      "sha256": "1fc70dd39564b2386f5f64a3519f6cb76695eed827e38c00ef044cbc6a844284"
+    },
+    {
+      "path": "linux/oberon/time-tracker/src/Main.ob",
+      "sha256": "46bb286e9d23dedfd5670b745dd1fdafa0d39cca2c05e64f2e0d75b3985aeb9f"
+    },
+    {
+      "path": "linux/oberon/time-tracker/src/Tracker.ob",
+      "sha256": "881e46ae3300f1fc29b1daf705897c0196c7a336d9ad047172c7cfaacd39ec2c"
+    },
+    {
+      "path": "linux/oberon/time-tracker/src/Window.ob",
+      "sha256": "4134456786b40db4ceaa6dab0abcc37638e25d4858f29b3d3d860081cda78a90"
+    },
+    {
+      "path": "linux/rust/time-tracker/.cargo/config.toml",
+      "sha256": "5471f7b6c758515b332bc68cb73a9bb394b229c8bd07ebbd0882cff1f3deddc0"
+    },
+    {
+      "path": "linux/rust/time-tracker/Cargo.lock",
+      "sha256": "51f1a5156a3356d92a7ac441a218451691dea02984fc93a963d71efcca9de51a"
+    },
+    {
+      "path": "linux/rust/time-tracker/Cargo.toml",
+      "sha256": "db74d6005906e11e150c24bc3f0bee7afa678a7143b261f17db84ee16516a20e"
+    },
+    {
+      "path": "linux/rust/time-tracker/README.md",
+      "sha256": "1e8242d8de907650debbf47f7ec2419a837a9c47d23080dbdeb6952cedf15b45"
+    },
+    {
+      "path": "linux/rust/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "linux/rust/time-tracker/bosun.capt",
+      "sha256": "b0951e6bf165e971ea37a6ce0e3a008a53ea87ebad82248f752189cb0d679c69"
+    },
+    {
+      "path": "linux/rust/time-tracker/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/rust/time-tracker/gritpack.toml",
+      "sha256": "0d0cceed3bdf121c06c206958a803952758c776cd32e6cb7af2a1f5707458a1c"
+    },
+    {
+      "path": "linux/rust/time-tracker/page.xml",
+      "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "linux/rust/time-tracker/src/check.rs",
+      "sha256": "c8fd36030f2706590d433b1dc65e26df201b2ac8548dede47de6bd22a22d3104"
+    },
+    {
+      "path": "linux/rust/time-tracker/src/entries.rs",
+      "sha256": "3fb943da8ea59d3c382c8b0d1332ec96ecf2c1add7851b78aa42642df23d62ec"
+    },
+    {
+      "path": "linux/rust/time-tracker/src/main.rs",
+      "sha256": "527c34351f17a352a2a3c05f0099351268328e78cdae36f56039b4ce622244ed"
+    },
+    {
+      "path": "linux/rust/time-tracker/src/tracker.rs",
+      "sha256": "70a8e37d97609e23e279aca80643915b1299245660ad6051a2bd4f19754685c4"
+    },
+    {
+      "path": "macos/README.md",
+      "sha256": "7bd71b2fb7a3c0fe20aa74ae700317a60a55c664b5b447b609af553845dbd7f8"
+    },
+    {
+      "path": "macos/c/components/README.md",
+      "sha256": "14a38e9e57cb6df24a62623f966f8ae518c8645aebeecc92061f458b0ec3f193"
+    },
+    {
+      "path": "macos/c/components/app.xhtml",
+      "sha256": "336355393731491c7fb6cc3ac01a8e89118a0d12e5eebb776f3d3dcbf8c4868e"
+    },
+    {
+      "path": "macos/c/components/bosun.capt",
+      "sha256": "5b5868113fd2ccb2ca7c637b55a3cd8cb7c6b9d67e8992672fef44107f8d4738"
+    },
+    {
+      "path": "macos/c/components/check.c",
+      "sha256": "b8ec411428b417ddf5e543763516c393583adc4ef363f419b35205f48334627c"
+    },
+    {
+      "path": "macos/c/components/components/icon-button/icon-button.c",
+      "sha256": "bc3dc38ce83091cc2376166fa0415d6e9cf68d263bd3fa3078fd086989b1d2f1"
+    },
+    {
+      "path": "macos/c/components/components/icon-button/icon-button.css",
+      "sha256": "91406052d74d77000aadd5cb3ec49f626904e2edee2d286e7478d617682c05bd"
+    },
+    {
+      "path": "macos/c/components/components/icon-button/icon-button.xhtml",
+      "sha256": "c4dba0a57a1b0b58a667b441b18e11cd4b21353c5bca029f891c4cc691e29380"
+    },
+    {
+      "path": "macos/c/components/components/todo-item/todo-item.css",
+      "sha256": "77f8924f970f0894a49ba1567a7cce3796a17a61a429f8385917edd3d0ddff62"
+    },
+    {
+      "path": "macos/c/components/components/todo-item/todo-item.xhtml",
+      "sha256": "c83a48d1f0e6b510859cec70cd7edd796269c0d28abea2f7a4a441566ffbcd38"
+    },
+    {
+      "path": "macos/c/components/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/components/gritpack.toml",
+      "sha256": "68ffa807d73c6c9bce7a78406195bab173f408c057e031ea6971d9e972e8e209"
+    },
+    {
+      "path": "macos/c/components/partials/header.xhtml",
+      "sha256": "5033a799e8374e93dae64c4c3b1910d34d2309e25e77c5e5fdf6a35963d5b6b0"
+    },
+    {
+      "path": "macos/c/forms/README.md",
+      "sha256": "68b16774b8ccd789dd160508f8d7c9b17033704acf276ff7b6a752af58a11672"
+    },
+    {
+      "path": "macos/c/forms/app.css",
+      "sha256": "5d89776a7009f5b1bbfded167db593e45164183f88c7a5466c2f984068beeada"
+    },
+    {
+      "path": "macos/c/forms/app.xhtml",
+      "sha256": "7b257b6568e9a40c31c1b93c5e0d5c290f29f1588cd0efbcebe4a559706fe429"
+    },
+    {
+      "path": "macos/c/forms/bosun.capt",
+      "sha256": "83789b1938bbba2402e2800efbb304d13f4593e61e0026f7d6388489dc909aaf"
+    },
+    {
+      "path": "macos/c/forms/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/forms/gritpack.toml",
+      "sha256": "0f310471e232b17a24c3d5cf4e60a722e72332bf9019f04547a285be32d43535"
+    },
+    {
+      "path": "macos/c/forms/main.c",
+      "sha256": "4736dc8f18a94c8cd71d94685abb082dbfac97e47364b03ae18f55fe86d03b59"
+    },
+    {
+      "path": "macos/c/gallery/README.md",
+      "sha256": "d99889f17d0db393b1476d66d57bae231a2cb67909939c1d8b7080759321ea28"
+    },
+    {
+      "path": "macos/c/gallery/app.css",
+      "sha256": "6a3d22be84f66d22d3451b1fa82a1742ed17e6bcc33ed46e84d78714fa999dfe"
+    },
+    {
+      "path": "macos/c/gallery/app.xhtml",
+      "sha256": "65d0d843682d922f5406d344e3297dd8ebcdad14d12dd30a55eb7ce66f107a58"
+    },
+    {
+      "path": "macos/c/gallery/bosun.capt",
+      "sha256": "8c24394bb0bdab515470ad5d5e36741a4de7a6f52f9e7eacfb5eeef43408169f"
+    },
+    {
+      "path": "macos/c/gallery/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/gallery/gritpack.toml",
+      "sha256": "7b9e548cda3f699ee52b75fb9f8c467a9ed4494c96653e218c81bdcfcf7114bb"
+    },
+    {
+      "path": "macos/c/gallery/main.c",
+      "sha256": "a7186270c2fe66c36db10f38ca9760245b148c9b30e652d734bfd8df6ec4dc49"
+    },
+    {
+      "path": "macos/c/guest-checkin/README.md",
+      "sha256": "08c0ec595c89c16b3e863d79983c29d3f69dd98e53c31de0a9f3c8b3e9ecb893"
+    },
+    {
+      "path": "macos/c/guest-checkin/app.css",
+      "sha256": "d6150a5e06569b505452795553f9651ccfba368c81576bd40235c9ef312cd7ed"
+    },
+    {
+      "path": "macos/c/guest-checkin/app.xhtml",
+      "sha256": "3ab1a2e440588cb6f926c5e053e583f9cd31805def942dcc14a64d0a36efb78f"
+    },
+    {
+      "path": "macos/c/guest-checkin/bosun.capt",
+      "sha256": "9b12bcc2a76081129932ea1bdfe9bddc80e315b36b2632e87923692aa90552b6"
+    },
+    {
+      "path": "macos/c/guest-checkin/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/guest-checkin/gritpack.toml",
+      "sha256": "a028ce4e31818186a65e2f478f17a1ec7da893e5eca1a283a830f708c10095ca"
+    },
+    {
+      "path": "macos/c/guest-checkin/handlers.c",
+      "sha256": "c7a0d89d7adcd2a0f52b11a16ad4e32d716a8ecf773ceecb04f0b69a8095a08b"
+    },
+    {
+      "path": "macos/c/guest-checkin/handlers.h",
+      "sha256": "00c71e7071c73abb6f4f21af62b637a1c972dcb6a1e90c9579fecceec47b9dcf"
+    },
+    {
+      "path": "macos/c/guest-checkin/main.c",
+      "sha256": "cde7591fedefc60012450df83ac1e82f9eb85e55306ec5f0759d769ebccfb7ba"
+    },
+    {
+      "path": "macos/c/guest-checkin/model.c",
+      "sha256": "72e07d99dff0e3ca98f96d9b4890decabd3897692a719bfaaa89ff1f01de17bc"
+    },
+    {
+      "path": "macos/c/guest-checkin/model.h",
+      "sha256": "4334d291f40a22182e364f7506e7f1a34385914acd7977995e82ba362bb513bd"
+    },
+    {
+      "path": "macos/c/hello-c/README.md",
+      "sha256": "e810c9ed497e2850d3174023260189e99cd2780e8fa57a4b4a2ed4f485cb0985"
+    },
+    {
+      "path": "macos/c/hello-c/app.xhtml",
+      "sha256": "64bad7b9b628b6fd0db19be93c143c558f8e519e047dc6debea908aaf54821f7"
+    },
+    {
+      "path": "macos/c/hello-c/bosun.capt",
+      "sha256": "aa9855f8420ef2a13f3e04d96bb38e290bef52fa3ccd4bea8ab5faeaf9c7b9d2"
+    },
+    {
+      "path": "macos/c/hello-c/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/hello-c/gritpack.toml",
+      "sha256": "3bf8cfab57e58589b3208b3a98ee9c9454142f8a9b4c5635f89cb0abfb7377b8"
+    },
+    {
+      "path": "macos/c/hello-c/main.c",
+      "sha256": "1a300d02529c00468fa9452e73ad94ed9862e046fca37e9690d33a05814ab14b"
+    },
+    {
+      "path": "macos/c/home-climate/README.md",
+      "sha256": "e405c92cec4406f0369ca4864b1a5ae4f8820141514214605f55491d3b82fe2f"
+    },
+    {
+      "path": "macos/c/home-climate/app.css",
+      "sha256": "0d9f727b9d3661c205f8e8d52a6856b8a3540cb3235c97d6fa4ed82452e70f33"
+    },
+    {
+      "path": "macos/c/home-climate/app.xhtml",
+      "sha256": "fc39277ed59b6cf4c49decc0fc3e0ab0e435e32c7d1e742ed95c3a329e3f27f3"
+    },
+    {
+      "path": "macos/c/home-climate/bosun.capt",
+      "sha256": "a51cd7193971d1706f0924db33ca945dc5c3cded2f4b17b52d1e5b0c6919c6af"
+    },
+    {
+      "path": "macos/c/home-climate/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/home-climate/gritpack.toml",
+      "sha256": "0fc411bc52b109847a9b2f0211d89199399aa39cb08f92ba04bf86d8f534f368"
+    },
+    {
+      "path": "macos/c/home-climate/main.c",
+      "sha256": "a2fe60536ee7be3f385cbc0ca254eb560082df9175a7715e053395751ccc0fa7"
+    },
+    {
+      "path": "macos/c/lesson-01-first-app/README.md",
+      "sha256": "1a6d7ef6cf2e292c4ed4089ac015c1fbc1fd78129943d2838fa60eecbfa84e99"
+    },
+    {
+      "path": "macos/c/lesson-01-first-app/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-01-first-app/app.xhtml",
+      "sha256": "0dd13aa9083204e4c12989a50bfd89e6dd82d32e3c8079c7ba2320591a10a702"
+    },
+    {
+      "path": "macos/c/lesson-01-first-app/bosun.capt",
+      "sha256": "42ce291d0f74f497599bf41133d398dd6f33152ce98c16775c61f2c93168a0fd"
+    },
+    {
+      "path": "macos/c/lesson-01-first-app/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-01-first-app/gritpack.toml",
+      "sha256": "2c1562168b860e86d5453d658d75079d77ef6fe449ac060814571e004979ad7a"
+    },
+    {
+      "path": "macos/c/lesson-01-first-app/main.c",
+      "sha256": "a2523fd1a986d349bebed33af0d29569d79dfe615e28450ec3ebb6232da2dc96"
+    },
+    {
+      "path": "macos/c/lesson-02-actions/README.md",
+      "sha256": "66e3e72c297075e36fe6b11dbd39de6353fdc41ea95d791910569b4c158cb401"
+    },
+    {
+      "path": "macos/c/lesson-02-actions/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-02-actions/app.xhtml",
+      "sha256": "1837c30835ce29c7471b4d3a9c727a3b029c7bfd1d3ed071b53f378ee369b775"
+    },
+    {
+      "path": "macos/c/lesson-02-actions/bosun.capt",
+      "sha256": "ae0d9dd14a1085a5a0d8a3347cf99f86c36cf68e65612d934c4b8b805cb446ed"
+    },
+    {
+      "path": "macos/c/lesson-02-actions/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-02-actions/gritpack.toml",
+      "sha256": "16c5e1606b090d9ceed77f20482bf46dea0ac7132e01046f0574eaccd9f993a1"
+    },
+    {
+      "path": "macos/c/lesson-02-actions/main.c",
+      "sha256": "95c1604fb9c33cf7f53a4e7a6e5e6172f173e5cb141f82b382c945f12eccc098"
+    },
+    {
+      "path": "macos/c/lesson-03-text-entry/README.md",
+      "sha256": "55a6fc030f89e921fecc7cf2c7204373757eb3311f092ebebf7e1e588be7e21d"
+    },
+    {
+      "path": "macos/c/lesson-03-text-entry/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-03-text-entry/app.xhtml",
+      "sha256": "e21dc1bf89dab60834174e25cf85a6bf7299fc49a35b97ea4d74171fb2729f54"
+    },
+    {
+      "path": "macos/c/lesson-03-text-entry/bosun.capt",
+      "sha256": "da6a56e4efc7c7c55134a325c375335e7e2e67df32b8dbff76802c15220babc1"
+    },
+    {
+      "path": "macos/c/lesson-03-text-entry/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-03-text-entry/gritpack.toml",
+      "sha256": "cd6caf7a7c701543b413a481851e66cdccb9bb0467779886d84c9b508e5c8bba"
+    },
+    {
+      "path": "macos/c/lesson-03-text-entry/main.c",
+      "sha256": "695448a6e3600ee50625e3652ff6f2e9f21c04d9e7047717aa72d90ea57c6c3a"
+    },
+    {
+      "path": "macos/c/lesson-04-choices/README.md",
+      "sha256": "627ff48e658d5ed89bfd27c0e5459660e9f50aee9b4c77d5697d2799f3f41570"
+    },
+    {
+      "path": "macos/c/lesson-04-choices/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-04-choices/app.xhtml",
+      "sha256": "3cb7f6974244abaa7e4b96217f9644a540fa408edd0c97a059be5acf9fe3f753"
+    },
+    {
+      "path": "macos/c/lesson-04-choices/bosun.capt",
+      "sha256": "6f9d8479dec8b349115019315cdf9a6a8fb89fcf25900946d2828bec5059adc5"
+    },
+    {
+      "path": "macos/c/lesson-04-choices/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-04-choices/gritpack.toml",
+      "sha256": "8a07138e8502ed705b4ac0e42e8c25742fdbdc09191c016aad67c5f29a21fd20"
+    },
+    {
+      "path": "macos/c/lesson-04-choices/main.c",
+      "sha256": "4bb64c55d8954d79949a7af2e4114cf1985c15f424b794f51d140e20239c5e01"
+    },
+    {
+      "path": "macos/c/lesson-05-keyed-lists/README.md",
+      "sha256": "d49ab4f078ebd7be3bf35689bae0a4bf15096f152f716597c3bce4e4be96040c"
+    },
+    {
+      "path": "macos/c/lesson-05-keyed-lists/app.css",
+      "sha256": "e9e7f02c51d353b63cc2b6704bb336ecbf2162561b877e4b160b1aa9131c6295"
+    },
+    {
+      "path": "macos/c/lesson-05-keyed-lists/app.xhtml",
+      "sha256": "5d185d940bb6e52286dcdda20d24765808c760bbd54054320b9eb359e76d663f"
+    },
+    {
+      "path": "macos/c/lesson-05-keyed-lists/bosun.capt",
+      "sha256": "36e51f08f246447ec2bec936da5c5cf95911a978683257de12a74aaad0039763"
+    },
+    {
+      "path": "macos/c/lesson-05-keyed-lists/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-05-keyed-lists/gritpack.toml",
+      "sha256": "d6974aa86934025e66846d5081cf6c1302cc52fd49c6ccd118af72ba0e100123"
+    },
+    {
+      "path": "macos/c/lesson-05-keyed-lists/main.c",
+      "sha256": "038de4122c5141eedf26ada76557735ee0f5af3d3978d87773514d06fcc7a4cf"
+    },
+    {
+      "path": "macos/c/lesson-06-tabs/README.md",
+      "sha256": "93fda59c8e3d83b0787eb2a57839473123e1c7b67a7dd18cb8e36ce988b9a378"
+    },
+    {
+      "path": "macos/c/lesson-06-tabs/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-06-tabs/app.xhtml",
+      "sha256": "de2f10f94c88546ea5ae9399915e42b9e29e87e0300a3d0c3ad0206b7df1b9a8"
+    },
+    {
+      "path": "macos/c/lesson-06-tabs/bosun.capt",
+      "sha256": "507bdca32989fd0ecabbdce329982d98f7bd9201b054544e5bc0c1df99270984"
+    },
+    {
+      "path": "macos/c/lesson-06-tabs/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-06-tabs/gritpack.toml",
+      "sha256": "1d6d9878e20f00286c38dc9a241dfcb24995abb366b066ac18572fc261cb431f"
+    },
+    {
+      "path": "macos/c/lesson-06-tabs/main.c",
+      "sha256": "460e0d0a3747ffaeeb5c27cd950578ce433f623eb459ad24a7a265a9fe829002"
+    },
+    {
+      "path": "macos/c/lesson-07-dialogs/README.md",
+      "sha256": "05c172dac744f4d1be6bd36658175af47a541795f6b39a01450359c551134865"
+    },
+    {
+      "path": "macos/c/lesson-07-dialogs/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-07-dialogs/app.xhtml",
+      "sha256": "2e5889bbe8b439e56e5c86dd3cdfbd4072d622ed32cfb85db1035ee56bf22021"
+    },
+    {
+      "path": "macos/c/lesson-07-dialogs/bosun.capt",
+      "sha256": "772631b47412c175a887769eb2e86dac8f5c54cfdf1044a78bfb2abfdcd2ce91"
+    },
+    {
+      "path": "macos/c/lesson-07-dialogs/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-07-dialogs/gritpack.toml",
+      "sha256": "5a24afcc02f71e413c1e6604cd2c6605a974868b41837d84cf736467f3374b7d"
+    },
+    {
+      "path": "macos/c/lesson-07-dialogs/main.c",
+      "sha256": "ec462aa07e846e40e7da472f4415e675756bdbd173e0a420fc82d24ab854df70"
+    },
+    {
+      "path": "macos/c/lesson-08-numbers/README.md",
+      "sha256": "7cd180b4be0f2e7bd8677aa8b71541f4e06593f0e10b28c61ff9382aad8e09e0"
+    },
+    {
+      "path": "macos/c/lesson-08-numbers/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-08-numbers/app.xhtml",
+      "sha256": "00de9893c0376d0c26649029f473df02bc87a9e93bec160a543f53a8b65bdd9c"
+    },
+    {
+      "path": "macos/c/lesson-08-numbers/bosun.capt",
+      "sha256": "1e6f33885fc1f6972114e43b164fd005a4a11ec6470f8e5203e1b1d7f87eb1c5"
+    },
+    {
+      "path": "macos/c/lesson-08-numbers/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-08-numbers/gritpack.toml",
+      "sha256": "8591a642959f55955b04139146aa0720ce4920fe03daf629ccfeb33523726f40"
+    },
+    {
+      "path": "macos/c/lesson-08-numbers/main.c",
+      "sha256": "9339db922081af2a61c81a30f33a193815c32830b1d5c99253fc8e0c6fdd31e8"
+    },
+    {
+      "path": "macos/c/lesson-09-sliders/README.md",
+      "sha256": "ed74962fa2a7a8921f5874676b91819944a261530025476ab18325d6443b30ce"
+    },
+    {
+      "path": "macos/c/lesson-09-sliders/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-09-sliders/app.xhtml",
+      "sha256": "542961b83f9d63b403d6e8246de9c456b6d5731a6a038e894cefd25bbd2aefbc"
+    },
+    {
+      "path": "macos/c/lesson-09-sliders/bosun.capt",
+      "sha256": "2329f937937ec2d8c704a90ad74b2302ff44426c9d7a708da91e6708e5326b04"
+    },
+    {
+      "path": "macos/c/lesson-09-sliders/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-09-sliders/gritpack.toml",
+      "sha256": "45a90d85420109fad7dd85dafee540c2b0f2c818a1b31c0968be462e8a75fcaa"
+    },
+    {
+      "path": "macos/c/lesson-09-sliders/main.c",
+      "sha256": "238a092d70356d7d8fa0d68ae9a8d58ab06453dfaa4e21ac4a96ad64db730580"
+    },
+    {
+      "path": "macos/c/lesson-10-calendar/README.md",
+      "sha256": "9e8f57f92cbe68b341e0a8b4400d25ab8c1e9e1fdef8351e248be19ae2ac0fb1"
+    },
+    {
+      "path": "macos/c/lesson-10-calendar/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-10-calendar/app.xhtml",
+      "sha256": "d4831f76176791c3a8da732ee260a6800ccfe2b8eb752e7b9687f517d6aceedb"
+    },
+    {
+      "path": "macos/c/lesson-10-calendar/bosun.capt",
+      "sha256": "177daf32f870a4e2092e21f99a190b137d8b5dc2d4d95c3cb33969f6ed61b7cb"
+    },
+    {
+      "path": "macos/c/lesson-10-calendar/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-10-calendar/gritpack.toml",
+      "sha256": "331d12df9da923f073c5d771a270ee604bd2d73d9873ada14b9c90a2d291c77f"
+    },
+    {
+      "path": "macos/c/lesson-10-calendar/main.c",
+      "sha256": "3dcc20f25295f7f571d430f616bd770f05c98912c271904dbda7be4804e3404d"
+    },
+    {
+      "path": "macos/c/lesson-11-suggestions/README.md",
+      "sha256": "f127949c9ff30e65781f3708a8d33844072b0ed8cd4cd00233562c2f8d8522aa"
+    },
+    {
+      "path": "macos/c/lesson-11-suggestions/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-11-suggestions/app.xhtml",
+      "sha256": "dc158e11e124ff514481b8437442fa79292def5e5a3666717504e34aa0bc2217"
+    },
+    {
+      "path": "macos/c/lesson-11-suggestions/bosun.capt",
+      "sha256": "adf7661c92624213b257f989be38eb4971d1e68e8f11ecdcc6f1995810d302ed"
+    },
+    {
+      "path": "macos/c/lesson-11-suggestions/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-11-suggestions/gritpack.toml",
+      "sha256": "9be05059639e4ecc6b5c9566448e8b0d524797d43f204c3ec03f6ca7678bf128"
+    },
+    {
+      "path": "macos/c/lesson-11-suggestions/main.c",
+      "sha256": "640c45fd087173ba8d63f25d87d667ff0691d858ca2a276e8eb817d0308a9149"
+    },
+    {
+      "path": "macos/c/lesson-12-workspace/README.md",
+      "sha256": "22c303f389b844d1a5af77d89f31e1b3a1c937a0007ab9f1860767318e9c9a06"
+    },
+    {
+      "path": "macos/c/lesson-12-workspace/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-12-workspace/app.xhtml",
+      "sha256": "df461452e1027ec1aa7e78c6adaf33c13e1ed11acae61c9f6f9b38327ed8f594"
+    },
+    {
+      "path": "macos/c/lesson-12-workspace/bosun.capt",
+      "sha256": "af3039f4fbaa86e4bb91dca26a0583f8be8505a5b470c48408cea766d3de6f1d"
+    },
+    {
+      "path": "macos/c/lesson-12-workspace/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-12-workspace/gritpack.toml",
+      "sha256": "635658da61da7031177b5fbc0885a432de5def654a22323f83f2b73da8d673d1"
+    },
+    {
+      "path": "macos/c/lesson-12-workspace/main.c",
+      "sha256": "52fe48f614ece28ecb503371385c7606f4968cb598bac7308dd173f3d25fa048"
+    },
+    {
+      "path": "macos/c/lesson-13-theme-switching/README.md",
+      "sha256": "de40cd2401512790b213b1b4241479c8166ee9d102a568b504aac388f372725e"
+    },
+    {
+      "path": "macos/c/lesson-13-theme-switching/app.css",
+      "sha256": "e1c6f43a46077f60259a2bb094e1c12e700c7777cba2feb45ffb44c475aa1c90"
+    },
+    {
+      "path": "macos/c/lesson-13-theme-switching/app.xhtml",
+      "sha256": "021b691abd059bbbfbaf82c2d5cb096fd0c05a3a03f5b4a6f6926a9599cd8c97"
+    },
+    {
+      "path": "macos/c/lesson-13-theme-switching/bosun.capt",
+      "sha256": "1dcffbcac98fd3719c989d8e28614289013e72e2b434bbb1559f5442ca690e50"
+    },
+    {
+      "path": "macos/c/lesson-13-theme-switching/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-13-theme-switching/gritpack.toml",
+      "sha256": "9ff1233cc6c6f0708d247ea09dcb753d4fa92b0c1787696f88be10167d12edd1"
+    },
+    {
+      "path": "macos/c/lesson-13-theme-switching/main.c",
+      "sha256": "ac21d20ae7f936e6caca70c9c6091c623099393d7bdee292a4121301ab61791f"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/README.md",
+      "sha256": "29720930320cc94b02428bbf7f7e0ecc2b9eab145ffe9ccddf628926d4e7781f"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/app.css",
+      "sha256": "f7e6dfb8bec1ea7cfd73a00aacd83a3cbfa6a2a70b73a695a3d85bc5fd16a223"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/app.xhtml",
+      "sha256": "011ea3db7e62c6e9e0d5fbf0a5303773546eb3fa00aaec18ddac8dd7c4f8b936"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/bosun.capt",
+      "sha256": "5042bc70fd91a98fb04553b8cf0f11dfa57b0b25ef39ea97db3b58be34599854"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/gritpack.toml",
+      "sha256": "66fdbcef722602e2b8552176800662a4b89680e31d6f7c5e772378581eaea8b0"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/handlers.c",
+      "sha256": "a137e4ee7a86fb9ea57c59b913a0b819a8a17732424a7a14e61727458351c89e"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/handlers.h",
+      "sha256": "3a8aef1a75a4380ad4d433bb7c3757088c73b6e815ff15ae5b15f212b3f4082c"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/json.c",
+      "sha256": "87b8926c8bdddf077ae266d2307f15ddbabc27e19ecc07bed6120d032c348df8"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/json.h",
+      "sha256": "41adddfdc7586acc387efe3e0a0be4238c474c08ed8e1bef4c7fea648d2e26bb"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/main.c",
+      "sha256": "ad1503928bdc365878df415baddf09959f78e6cf0a5eda6ea1201e6e4be76fb9"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/notebook.c",
+      "sha256": "0ea92371747ac8f77f01974f8162d797a6fc1b7668abe043e8547fd6859df1fe"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/notebook.h",
+      "sha256": "f5d5bc30bd2324f0cefc3e4e63ac35dc64b1e7dfee371afc9cf000cbc8ab848f"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/storage.c",
+      "sha256": "92bfe0c38ae738bfe7d6a8f438c84414701482109fab6313c5d3c2d7dbaf80a1"
+    },
+    {
+      "path": "macos/c/lesson-14-notes-app/storage.h",
+      "sha256": "c998de1daa9435cc6d295b00d959acf19f885b3fc2aee040c90ed9ea18589658"
+    },
+    {
+      "path": "macos/c/notebook/README.md",
+      "sha256": "d7980355f3276df3974a49075907b05b7cd13fbe2d410aeb2b64beb3d74fbf18"
+    },
+    {
+      "path": "macos/c/notebook/app.css",
+      "sha256": "ba5969fbe32620a0f3e8e8d056fcffb9805756d7812eba3d2f2b1a124082eaea"
+    },
+    {
+      "path": "macos/c/notebook/app.xhtml",
+      "sha256": "5db971e05d9b8dbec6c28cef08fd53c2e5a4f4321f37c7d4242b8617b4071095"
+    },
+    {
+      "path": "macos/c/notebook/bosun.capt",
+      "sha256": "c4f9134d1b9e76628391c14a5a2af7d28c3099c9ed05830eebc88c156d801aa7"
+    },
+    {
+      "path": "macos/c/notebook/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/notebook/gritpack.toml",
+      "sha256": "4d58b4579b8d66d81faeb1e47aaf98ccf99b780c8e4463e6e7bd7362cb51d25c"
+    },
+    {
+      "path": "macos/c/notebook/main.c",
+      "sha256": "a8cd28006c1891d9596eea494c983f1ded42ed3e7ba9d3b9264d11b75fea6434"
+    },
+    {
+      "path": "macos/c/phone-support-desk/README.md",
+      "sha256": "a07c6b9060e1f21fcecd615ff628a8481376d261cd399cae1bc242b83e32a6d6"
+    },
+    {
+      "path": "macos/c/phone-support-desk/app.css",
+      "sha256": "183647ffbc420a88f7964fcf3c92257e7af24e87c9fe942df6baae7d5c52fdbc"
+    },
+    {
+      "path": "macos/c/phone-support-desk/app.xhtml",
+      "sha256": "d5f16e7cf3078f0e81cbdf4c33cfd125bb3541eccac87270fa9c86c2664a5e74"
+    },
+    {
+      "path": "macos/c/phone-support-desk/bosun.capt",
+      "sha256": "eb985f086ee15b3bc0a5e0e19ef8a739c74849db62ab5190a1836e6c19744a47"
+    },
+    {
+      "path": "macos/c/phone-support-desk/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/phone-support-desk/gritpack.toml",
+      "sha256": "b807afdfcef25df583a22e5d91cf10f10c001cf6ab9a4f88d108885d3a4ac8b6"
+    },
+    {
+      "path": "macos/c/phone-support-desk/handlers.c",
+      "sha256": "bff5c2f9bd091c1caf91c2c4f922baa646e724d1fbe1ce7f4d0d22456d68fa0a"
+    },
+    {
+      "path": "macos/c/phone-support-desk/handlers.h",
+      "sha256": "5a0f088630683e108fba15408451c5806ea8f805ec89e37de9b4a595b0d9e524"
+    },
+    {
+      "path": "macos/c/phone-support-desk/main.c",
+      "sha256": "0151f031eeb25e82cef1f359dc87118700667501e89159086a766f2ddd65b19f"
+    },
+    {
+      "path": "macos/c/phone-support-desk/model.c",
+      "sha256": "9f6be9a82104fa3dde87aeee4016e31c3af6c423e8d92eab0da331bf270dd180"
+    },
+    {
+      "path": "macos/c/phone-support-desk/model.h",
+      "sha256": "b31c44f7960ce496f2c3d16d9b2907a45ff6f8a4a2fc4703d3186f83c24382a0"
+    },
+    {
+      "path": "macos/c/render/README.md",
+      "sha256": "860c46e174b0a9f0fb44c8948d01c1ce81f45e7291cf60405184fc43981fb85b"
+    },
+    {
+      "path": "macos/c/render/bosun.capt",
+      "sha256": "e8f95b602158e70fe68d83737fbb6d687e0cc7edb12e8ebdc42296630848a869"
+    },
+    {
+      "path": "macos/c/render/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/render/gritpack.toml",
+      "sha256": "2cfe8ea6a93d1343ec5d9deb4d1826c031cba77f4d7fe75f4cfb791827b21007"
+    },
+    {
+      "path": "macos/c/render/render.c",
+      "sha256": "28150d51d4e76200e1552411972568552ff328c5f6413d194a21d355c95e4073"
+    },
+    {
+      "path": "macos/c/render/samples/hello.xhtml",
+      "sha256": "7dc8b3d06d9ef56971212d78c0c37cfc15350b34b79d42e0e8d4a486334985c3"
+    },
+    {
+      "path": "macos/c/render/samples/page.xhtml",
+      "sha256": "75c04e4b261b5c0b8a13aa27454ee63b614f72c4f7bab5f868d4ccaa9c2afdcd"
+    },
+    {
+      "path": "macos/c/render/samples/wrong-style.xhtml",
+      "sha256": "2970cdf12a4e1f5330942074390c7363d299935eea40bff2c64e7adbb639194d"
+    },
+    {
+      "path": "macos/c/time-tracker/README.md",
+      "sha256": "e71cf42b09d510398016a4be4b7b96c7d7c1a83ae3410713edf22ddcd4d48e5d"
+    },
+    {
+      "path": "macos/c/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "macos/c/time-tracker/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "macos/c/time-tracker/bosun.capt",
+      "sha256": "5dbc43585d4f5da951cce188d6f3e98a1caec93deab9ca3a1b97f25e7b234338"
+    },
+    {
+      "path": "macos/c/time-tracker/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/time-tracker/gritpack.toml",
+      "sha256": "82463e8fd73d30783123d110d8d72e907ee52f100bb2e9e4113bb917b4d28d8f"
+    },
+    {
+      "path": "macos/c/time-tracker/main.c",
+      "sha256": "a8e5898ab8efdabb931d50ebba904303d9b7e94040ceeb743a49b5e11a568bc8"
+    },
+    {
+      "path": "macos/c/todo-c/README.md",
+      "sha256": "d966b6203c7c5c8c70c42b5b623edbe71b08df6182bc4fa8c3b4e87034673981"
+    },
+    {
+      "path": "macos/c/todo-c/bosun.capt",
+      "sha256": "9a87b37066233a1a477832ee9d54bf6a0939cac81f0dd88265d729bd6ec152b9"
+    },
+    {
+      "path": "macos/c/todo-c/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/todo-c/gritpack.toml",
+      "sha256": "a7b130983b46e7b35773cd0567969c82b73f25b05abd0ebe4196299b2e0ab2ce"
+    },
+    {
+      "path": "macos/c/todo-c/main.c",
+      "sha256": "2bbf9e7a3d2b502cb723e5cebf07204f85c842ab48ec708c0d7a297f147f32d1"
+    },
+    {
+      "path": "macos/c/todo-c/todo.xhtml",
+      "sha256": "c32d6af446e62cfecc3a4e607f9fa2233fdfff009a0867d237069798bea36a66"
+    },
+    {
+      "path": "macos/c/todo-rc/README.md",
+      "sha256": "1ee629bcc8478a2dbc25834790919cc8ab765c6881706b53ad7456981cc09d3c"
+    },
+    {
+      "path": "macos/c/todo-rc/bosun.capt",
+      "sha256": "c096c24efb504bcc9fa55a8ad41cbca742d93723b9e70019f1411e463b8f334d"
+    },
+    {
+      "path": "macos/c/todo-rc/components/app-header/app-header.xhtml",
+      "sha256": "0e8ff4f12e6f3d966162ca88bd325370fefdcd5d67f52eb711abfc7fcbedbb02"
+    },
+    {
+      "path": "macos/c/todo-rc/components/todo-row/todo-row.css",
+      "sha256": "dc95f5c827c11b2c4408daceb8ba9b82388384aefc45c9682db1ecc5530934a8"
+    },
+    {
+      "path": "macos/c/todo-rc/components/todo-row/todo-row.xhtml",
+      "sha256": "4d9756b4f7b5376c5be3edabb2729585f3e11120329ec43ec783825abe737ba0"
+    },
+    {
+      "path": "macos/c/todo-rc/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/todo-rc/gritpack.toml",
+      "sha256": "4a50e8de7b29c07d563399f3accbb95418a23a8d5da034900472ddd5d2f95877"
+    },
+    {
+      "path": "macos/c/todo-rc/main.c",
+      "sha256": "fcb1e864d2ce7e5a8c0b430f8f94f65212ff6d1de31c5dfdf7438edae649c5a6"
+    },
+    {
+      "path": "macos/c/todo-rc/todo.css",
+      "sha256": "c3940715cc4a6cd850d48f51067db3d739c66f2990e1a03995d4151f07cd7756"
+    },
+    {
+      "path": "macos/c/todo-rc/todo.xhtml",
+      "sha256": "b1a1d9f1e24f6f438458a391d840b4ef526f63c5702a0d101c9283dfd2f97532"
+    },
+    {
+      "path": "macos/c/trip-planner/README.md",
+      "sha256": "007db1b927991bae4da91d46e7a523578f31139c9938cc713c4a3350a58f24f4"
+    },
+    {
+      "path": "macos/c/trip-planner/app.css",
+      "sha256": "f1a4dbac7233f4cbc2a063c1d86695d4c110364404ed465224542744bf1916c9"
+    },
+    {
+      "path": "macos/c/trip-planner/app.xhtml",
+      "sha256": "b5fa1c7ddb3f97a0d21ae8a4894f6ef9482329f4d1ea9bf146b6d90937a1f7e9"
+    },
+    {
+      "path": "macos/c/trip-planner/bosun.capt",
+      "sha256": "0959ff0c6873524e95456b8e651c9c41da0bbdb198e2a2bd5335ddbbc92b708b"
+    },
+    {
+      "path": "macos/c/trip-planner/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/trip-planner/gritpack.toml",
+      "sha256": "d05a1baab7d4e8817c809ee2288bb93b6571cdeeb19d19c9c0fe99eccead138f"
+    },
+    {
+      "path": "macos/c/trip-planner/handlers.c",
+      "sha256": "eb9339a3b53a37b9836e8c2ccdf40551b3326d3183405c01039a9aa31507aaba"
+    },
+    {
+      "path": "macos/c/trip-planner/handlers.h",
+      "sha256": "d42cbcc183a330263b4ea551a85b226a9060bf7212c5d984d042a7c8087eeb44"
+    },
+    {
+      "path": "macos/c/trip-planner/main.c",
+      "sha256": "bcb775285c906bf11d5f683554e85d1c535e42c7c13e6cac18e4bbf84191f284"
+    },
+    {
+      "path": "macos/c/workshop-signup/README.md",
+      "sha256": "f93fc75b275958c915c3ebfbda22ede53fc94f02430c5f36827f216c8262e669"
+    },
+    {
+      "path": "macos/c/workshop-signup/app.css",
+      "sha256": "40b5d3687a7b2f4f01f22900d6d6a56c87098eda91f65094885a6cd88ce970cc"
+    },
+    {
+      "path": "macos/c/workshop-signup/app.xhtml",
+      "sha256": "c1b69541fd9fc2521c908f86cc0c21bfd3aa40af94016dd777eebd26c0e3738d"
+    },
+    {
+      "path": "macos/c/workshop-signup/bosun.capt",
+      "sha256": "4f60eb9b267216a03f6532a403422cb28464ab86310dda8d6a1d17290ab7c7cd"
+    },
+    {
+      "path": "macos/c/workshop-signup/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/workshop-signup/gritpack.toml",
+      "sha256": "73208c154dbf5d94081fb33fb1f47041f3f48704d63e22178854eafc6819a32a"
+    },
+    {
+      "path": "macos/c/workshop-signup/main.c",
+      "sha256": "9fb0fa43887c951a0bba13e65884282d1a3f4a774b6d6f168f99f7ba932ddd11"
+    },
+    {
+      "path": "macos/cpp/time-tracker/README.md",
+      "sha256": "ef9d319d71784d94df76386c52ff92dfd925da520db759d3687954dd77a97886"
+    },
+    {
+      "path": "macos/cpp/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "macos/cpp/time-tracker/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "macos/cpp/time-tracker/bosun.capt",
+      "sha256": "5f85c8a659b73b7a43a3517a654daf2c147b04dafafb3d66144bbe5751bd1f07"
+    },
+    {
+      "path": "macos/cpp/time-tracker/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/cpp/time-tracker/gritpack.toml",
+      "sha256": "2ee8c0d1db07ff2e9a908e25c6c3c07de66332a05c7ca65a9a3a113a86065d74"
+    },
+    {
+      "path": "macos/cpp/time-tracker/main.cpp",
+      "sha256": "100c887888499e25b2f63698938d306273149c5c341be3240976e2080929df40"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/Check.cs",
+      "sha256": "ed7a27d599f5a19ba327e7ceb161ab642d791ce586708fd59804c6b36ddb0a63"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/Entry.cs",
+      "sha256": "f4ccd01c4aaf2f56e8c6f6e6ff17cf8b7fdc613ee9195d65d4d1d854f6b89d6b"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/Program.cs",
+      "sha256": "b0c482f7e37f38e3acd9d9781933319d09a1ca78e0f179cd90c4711886ba22ab"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/README.md",
+      "sha256": "3f9f2eb2200cdb5fd049591f07dc5671ffa797888a0a43135f34216f0d10b832"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/TimeTracker.csproj",
+      "sha256": "36e765d01d94744c5cc9ade34729ba29b8510459aab3490556460957e6826913"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/Tracker.cs",
+      "sha256": "5f631e144300e99eeed60e21c24f332f9f8036163d571b286a6e112a63aae52b"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/bosun.capt",
+      "sha256": "66aee05ef2e09800f459b24ef2618e0976bb1f917db7ffb05a97c4cef1b9fa75"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/gritpack.toml",
+      "sha256": "2ab66e38557c94988f793e332ef7d3aece6d15c63bbdf15c45665f3baa19ff22"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/nuget.config",
+      "sha256": "91e76e8c3bf4ca4414c7ca54aa9c0ba8a417861dca8deaf7f1e705d15712cc1a"
+    },
+    {
+      "path": "macos/dotnet/time-tracker/page.xml",
+      "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "macos/oberon/time-tracker/README.md",
+      "sha256": "6f17f3ac42d4ff7bf11e6f64275c06601992f3a9d637b0cb1f94ba7f9026defd"
+    },
+    {
+      "path": "macos/oberon/time-tracker/bosun.capt",
+      "sha256": "bc0f1a711854b0a976504330839859259b2a09e20f98d6e7603284ac6f1cd850"
+    },
+    {
+      "path": "macos/oberon/time-tracker/gritpack.lock",
+      "sha256": "8dacba78998c3f748a8109143603334ec8ca8fb65ce4aa5a42fdd310ef4f7fb7"
+    },
+    {
+      "path": "macos/oberon/time-tracker/gritpack.toml",
+      "sha256": "48492c92618267c68f9bf5ee35d07abeb3f2cd44596ce4a9bbc6a6f3318b1fa2"
+    },
+    {
+      "path": "macos/oberon/time-tracker/oberon.toml",
+      "sha256": "0cd141c4a5c1f70aa3d7400b61445acd0659c73dc494fc7e411b75cb508aff81"
+    },
+    {
+      "path": "macos/oberon/time-tracker/page/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "macos/oberon/time-tracker/page/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "macos/oberon/time-tracker/src/App/Handlers.ob",
+      "sha256": "efc4566daf2b5e2a9607aa1ff7d44eb92e3ae9065a363cb67a2546a9fa1fb5dc"
+    },
+    {
+      "path": "macos/oberon/time-tracker/src/Check.ob",
+      "sha256": "81e801facf0b81afb50d4cd775607cfe9dff71b6d3815e756d3704fa4cd1a3b9"
+    },
+    {
+      "path": "macos/oberon/time-tracker/src/Entries.ob",
+      "sha256": "1fc70dd39564b2386f5f64a3519f6cb76695eed827e38c00ef044cbc6a844284"
+    },
+    {
+      "path": "macos/oberon/time-tracker/src/Main.ob",
+      "sha256": "46bb286e9d23dedfd5670b745dd1fdafa0d39cca2c05e64f2e0d75b3985aeb9f"
+    },
+    {
+      "path": "macos/oberon/time-tracker/src/Tracker.ob",
+      "sha256": "881e46ae3300f1fc29b1daf705897c0196c7a336d9ad047172c7cfaacd39ec2c"
+    },
+    {
+      "path": "macos/oberon/time-tracker/src/Window.ob",
+      "sha256": "4134456786b40db4ceaa6dab0abcc37638e25d4858f29b3d3d860081cda78a90"
+    },
+    {
+      "path": "macos/rust/guest-checkin/.cargo/config.toml",
+      "sha256": "f7ad200c9d86b6241b47f59caa0873b31e430b7231a65f8d11331b53021be72b"
+    },
+    {
+      "path": "macos/rust/guest-checkin/Cargo.lock",
+      "sha256": "98cd2c27b57b97c16d5f50528c35900c4a7e5346255592a982611c7c351d900f"
+    },
+    {
+      "path": "macos/rust/guest-checkin/Cargo.toml",
+      "sha256": "4a8be8e53251dbbf0cba10a436bc914259789af94611e0348179ef58230ecaf7"
+    },
+    {
+      "path": "macos/rust/guest-checkin/README.md",
+      "sha256": "aefa7872872b76c955e77e4acede26aa9094a411f61ecb4440ae255ac945bb42"
+    },
+    {
+      "path": "macos/rust/guest-checkin/app.css",
+      "sha256": "dd846531a8c2dfcae19b1bb298060d90a1ba0bb9815f17357a9b442edd3c67cf"
+    },
+    {
+      "path": "macos/rust/guest-checkin/bosun.capt",
+      "sha256": "e40d5ec082aa0ea8c412373ea909239f8a60d5be73bb401cc6c3f97c3910b679"
+    },
+    {
+      "path": "macos/rust/guest-checkin/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/rust/guest-checkin/gritpack.toml",
+      "sha256": "36f3849a4201d8142c6154cc195ac923008e77a6055112d0d70ce0d051a4ae6d"
+    },
+    {
+      "path": "macos/rust/guest-checkin/page.xml",
+      "sha256": "ea8899205d6639bdbcaa3e52b149ef664e146fef7c8b510c53641f530973d92d"
+    },
+    {
+      "path": "macos/rust/guest-checkin/src/desk.rs",
+      "sha256": "43680f3b9db93949b32117b4780144b27b05cdc52a17a491a82052d802cb09bb"
+    },
+    {
+      "path": "macos/rust/guest-checkin/src/form.rs",
+      "sha256": "66eead34175af58bfee584df6b28c86302bdbc83374c8882bdc6fa5f491169c4"
+    },
+    {
+      "path": "macos/rust/guest-checkin/src/main.rs",
+      "sha256": "d9b51be6b855398f37bf401ce97100e842ae7a23e0872dd01e84800c7b64e43a"
+    },
+    {
+      "path": "macos/rust/guest-checkin/src/screen.rs",
+      "sha256": "519b6be2e430a4cbd027d26d99d7cd6c0a51cbf078b5aa996d9392284aed0a24"
+    },
+    {
+      "path": "macos/rust/hello-rust/.cargo/config.toml",
+      "sha256": "f7ad200c9d86b6241b47f59caa0873b31e430b7231a65f8d11331b53021be72b"
+    },
+    {
+      "path": "macos/rust/hello-rust/Cargo.lock",
+      "sha256": "6724a3068eb9c9a5082d6ead55718a2afd7667e93007229d1f7acf284f3fd27f"
+    },
+    {
+      "path": "macos/rust/hello-rust/Cargo.toml",
+      "sha256": "eff094551afe0e1e53e06b383030a6ba17835943fac07fc7b41703de7ad85687"
+    },
+    {
+      "path": "macos/rust/hello-rust/README.md",
+      "sha256": "7e55e329aeed4802fa8f451b5426621f0708afa271f9b5b17ee51b3cd84c4443"
+    },
+    {
+      "path": "macos/rust/hello-rust/app.css",
+      "sha256": "de67888c25ef5ce93df542f4fd6da1bfefc986320ce216c009e07fbe5f61745b"
+    },
+    {
+      "path": "macos/rust/hello-rust/bosun.capt",
+      "sha256": "7d983569567968805b6c5a204ba918b607689e5f679e050a6a38890d88c4133f"
+    },
+    {
+      "path": "macos/rust/hello-rust/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/rust/hello-rust/gritpack.toml",
+      "sha256": "5211201e8e8e19857571d0921cb28a487fef40e0e2f1d7ff0f46ec033af83683"
+    },
+    {
+      "path": "macos/rust/hello-rust/page.xml",
+      "sha256": "ab81e80967ea1197e430bd752ec1165684f887e47b4d0f34d67dea9a96bcad81"
+    },
+    {
+      "path": "macos/rust/hello-rust/src/main.rs",
+      "sha256": "387504f7e353c1634c051d931cd1de939209f392ec455dcd6afb68b3c966c161"
+    },
+    {
+      "path": "macos/rust/hello-rust/src/screen.rs",
+      "sha256": "bbaf9e76dfe1ae6be3d370df0f822e87138c17ff345836e8442f2ead058f1112"
+    },
+    {
+      "path": "macos/rust/notebook/.cargo/config.toml",
+      "sha256": "f7ad200c9d86b6241b47f59caa0873b31e430b7231a65f8d11331b53021be72b"
+    },
+    {
+      "path": "macos/rust/notebook/Cargo.lock",
+      "sha256": "be3c3c44cbf2f6b768d6817653b979147a12ef79096e0be98cea313217a3f5c3"
+    },
+    {
+      "path": "macos/rust/notebook/Cargo.toml",
+      "sha256": "bc269a41d3712fffba29fe4ff2482ea7c6f30165d037ca3e5d4d1e41c870c229"
+    },
+    {
+      "path": "macos/rust/notebook/README.md",
+      "sha256": "c1ee0b93a160d6b08d9082e47e46abbf9151d7336076dc07f8caecacc1b60639"
+    },
+    {
+      "path": "macos/rust/notebook/app.css",
+      "sha256": "c8336df4b49a4bd441eecec8c978a1a7dac199dcd7f6613fc4ef9f3872b48216"
+    },
+    {
+      "path": "macos/rust/notebook/bosun.capt",
+      "sha256": "a6df3722adee13398c5520b4ba32aec5f9d8b976e21a32ce487995f219364643"
+    },
+    {
+      "path": "macos/rust/notebook/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/rust/notebook/gritpack.toml",
+      "sha256": "05d81bae81be49eb0639dbfe73e85f5816389bdfebdaeb5c3391217d576e789f"
+    },
+    {
+      "path": "macos/rust/notebook/page.xml",
+      "sha256": "8978667e6965b66af370b9a2b647e807f3aa7d58d06b4b6010c1d2923aae51dc"
+    },
+    {
+      "path": "macos/rust/notebook/src/main.rs",
+      "sha256": "e36d631f02b2ffdab35ee27745b543231be26662b92139a584a66718f53051d4"
+    },
+    {
+      "path": "macos/rust/notebook/src/notebook.rs",
+      "sha256": "3477775a8e0b02442b33f8de7ef5a067c186e29ce3e155fa71916a81a0d1cd06"
+    },
+    {
+      "path": "macos/rust/notebook/src/screen.rs",
+      "sha256": "1e08eb688290b850d50863efe0ead2a63fde7fd6324834147792b9abdb6bcc12"
+    },
+    {
+      "path": "macos/rust/time-tracker/.cargo/config.toml",
+      "sha256": "50ae6fff76d543123ef4c3c1494453aa82fd194824923965deabe976129ca211"
+    },
+    {
+      "path": "macos/rust/time-tracker/Cargo.lock",
+      "sha256": "51f1a5156a3356d92a7ac441a218451691dea02984fc93a963d71efcca9de51a"
+    },
+    {
+      "path": "macos/rust/time-tracker/Cargo.toml",
+      "sha256": "db74d6005906e11e150c24bc3f0bee7afa678a7143b261f17db84ee16516a20e"
+    },
+    {
+      "path": "macos/rust/time-tracker/README.md",
+      "sha256": "a19b0dd488c65f969eace8ce79f7239d939739cf2ed46708fbbc2261fb371a6a"
+    },
+    {
+      "path": "macos/rust/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "macos/rust/time-tracker/bosun.capt",
+      "sha256": "bcc8e181923a17dc2ee74b1ff1a8223872698f1c88095a33bac58a406deada16"
+    },
+    {
+      "path": "macos/rust/time-tracker/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/rust/time-tracker/gritpack.toml",
+      "sha256": "9e30e73d09f307f2d94eefc02802338fcf6919c96404707e8398a52f10d04071"
+    },
+    {
+      "path": "macos/rust/time-tracker/page.xml",
+      "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "macos/rust/time-tracker/src/check.rs",
+      "sha256": "c8fd36030f2706590d433b1dc65e26df201b2ac8548dede47de6bd22a22d3104"
+    },
+    {
+      "path": "macos/rust/time-tracker/src/entries.rs",
+      "sha256": "3fb943da8ea59d3c382c8b0d1332ec96ecf2c1add7851b78aa42642df23d62ec"
+    },
+    {
+      "path": "macos/rust/time-tracker/src/main.rs",
+      "sha256": "527c34351f17a352a2a3c05f0099351268328e78cdae36f56039b4ce622244ed"
+    },
+    {
+      "path": "macos/rust/time-tracker/src/tracker.rs",
+      "sha256": "70a8e37d97609e23e279aca80643915b1299245660ad6051a2bd4f19754685c4"
+    },
+    {
+      "path": "macos/rust/todo-rs/.cargo/config.toml",
+      "sha256": "f7ad200c9d86b6241b47f59caa0873b31e430b7231a65f8d11331b53021be72b"
+    },
+    {
+      "path": "macos/rust/todo-rs/Cargo.lock",
+      "sha256": "04b6d34533bdec95b94fc0169cc9e969d388a12974d07922b6f619d6d6b669c5"
+    },
+    {
+      "path": "macos/rust/todo-rs/Cargo.toml",
+      "sha256": "7eeac14fc699ecf9fba28cade5644b437ec48dd943df3bb3ad468b57da6c9edd"
+    },
+    {
+      "path": "macos/rust/todo-rs/README.md",
+      "sha256": "2976d3e078a6b8d302c4cd2a7e67b1aa20a10df8d3465f8d848c6be11ae050ae"
+    },
+    {
+      "path": "macos/rust/todo-rs/app.css",
+      "sha256": "5ef04b51fbac995292bf3006e501377420166d6a2772b02fd8f14e30eeba7bc8"
+    },
+    {
+      "path": "macos/rust/todo-rs/bosun.capt",
+      "sha256": "eb81f87a9ede08f3ff4d5fcb8f32d0db07e71ca3e0628593056fff184a86c11d"
+    },
+    {
+      "path": "macos/rust/todo-rs/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/rust/todo-rs/gritpack.toml",
+      "sha256": "2ee90e75ea710291b9e0f8879369245fb2d113fa642d709d4811182978d71e72"
+    },
+    {
+      "path": "macos/rust/todo-rs/page.xml",
+      "sha256": "dd9d4a13bc53042ab55447fb75563030e4f4f4400da48694971c3eeee0d1135e"
+    },
+    {
+      "path": "macos/rust/todo-rs/src/main.rs",
+      "sha256": "074137692d8e306c90b0cad2ef1bb1955ee89c3146c75461bf4b0ed6ea647998"
+    },
+    {
+      "path": "macos/rust/todo-rs/src/screen.rs",
+      "sha256": "519b6be2e430a4cbd027d26d99d7cd6c0a51cbf078b5aa996d9392284aed0a24"
+    },
+    {
+      "path": "macos/rust/todo-rs/src/todo.rs",
+      "sha256": "6982df6e9fcd9e478b28ab82db2ee084531ded8be259809d2ef22f71118cf2fd"
+    },
+    {
+      "path": "macos/rust/trip-planner/.cargo/config.toml",
+      "sha256": "f7ad200c9d86b6241b47f59caa0873b31e430b7231a65f8d11331b53021be72b"
+    },
+    {
+      "path": "macos/rust/trip-planner/Cargo.lock",
+      "sha256": "99b26b37d857944223d3696ca2930864f09fd83d488390f72711fc31865fd2f7"
+    },
+    {
+      "path": "macos/rust/trip-planner/Cargo.toml",
+      "sha256": "c098fee4f36044ab1869c15810ebfb9fffd9d062428ed6b258459414e757341e"
+    },
+    {
+      "path": "macos/rust/trip-planner/README.md",
+      "sha256": "50090e70f4d2d032f40e97077f5049f238694a2a8f992c019c70875862d8cdd4"
+    },
+    {
+      "path": "macos/rust/trip-planner/app.css",
+      "sha256": "8e1c2417a46d25eaf6974e5df7152bda71d2f3ec62a568b455b2e1c71881f153"
+    },
+    {
+      "path": "macos/rust/trip-planner/bosun.capt",
+      "sha256": "28b9f7a3e176d9aa19e0bdf5b035c38952edecaf479d6bc6471bb8d892b4f8dc"
+    },
+    {
+      "path": "macos/rust/trip-planner/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/rust/trip-planner/gritpack.toml",
+      "sha256": "6d3f5a1a8a37b7b3da995463773a5ea0a7d5617f80be93229a97cca9a795b54a"
+    },
+    {
+      "path": "macos/rust/trip-planner/page.xml",
+      "sha256": "6737c69db9120fbfb851903e210e6106c19645f89be7ef26ae8e2f6d64661faa"
+    },
+    {
+      "path": "macos/rust/trip-planner/src/main.rs",
+      "sha256": "4292ecd35c61a0184a8caf7cd3ad941125a233e10a24827b33788b1b5444bfb2"
+    },
+    {
+      "path": "macos/rust/trip-planner/src/screen.rs",
+      "sha256": "1f2ff332883d6f83649d87ac85d4aafb544b25fa3662bea9538ef7bb2213cc16"
+    },
+    {
+      "path": "macos/rust/trip-planner/src/trip.rs",
+      "sha256": "e80aaf76d81ec91a28d70572839ad24f593b8d5a0bcba6324eb094f4c118c2d0"
+    },
+    {
+      "path": "macos/rust/trip-planner/src/view.rs",
+      "sha256": "76638e755099dd8b0f45796168e7ace4e996a3e45240532e6fac6d198317aa56"
+    },
+    {
+      "path": "windows/c/time-tracker/README.md",
+      "sha256": "072a50d99fcca4fbc05f1b26acdce07b064b2368304e953669e32f4c79f660ae"
+    },
+    {
+      "path": "windows/c/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "windows/c/time-tracker/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "windows/c/time-tracker/bosun.capt",
+      "sha256": "4db65dba7ba7848da2bb8bc06bc7b0055d63d3e0c61f292896131cd50c9de30c"
+    },
+    {
+      "path": "windows/c/time-tracker/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/c/time-tracker/gritpack.toml",
+      "sha256": "7e339c87750c9233743a79d075e0ef52dfac87b4021340ee4cbb71beab4cf2bb"
+    },
+    {
+      "path": "windows/c/time-tracker/main.c",
+      "sha256": "a8e5898ab8efdabb931d50ebba904303d9b7e94040ceeb743a49b5e11a568bc8"
+    },
+    {
+      "path": "windows/cpp/time-tracker/README.md",
+      "sha256": "46dc6cd6391582a597262d444a41c94da63f076c6737af78e58a7060c0c7e66c"
+    },
+    {
+      "path": "windows/cpp/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "windows/cpp/time-tracker/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "windows/cpp/time-tracker/bosun.capt",
+      "sha256": "644577d88c21178199cda1be7c2c62d6cdd32c50b0e0e1a55f1abe0a7373a89e"
+    },
+    {
+      "path": "windows/cpp/time-tracker/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/cpp/time-tracker/gritpack.toml",
+      "sha256": "61d95531d3e6708ea19cec3810f3d915feee2b2885e8869d07c6348f9edc2ab9"
+    },
+    {
+      "path": "windows/cpp/time-tracker/main.cpp",
+      "sha256": "100c887888499e25b2f63698938d306273149c5c341be3240976e2080929df40"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/Check.cs",
+      "sha256": "ed7a27d599f5a19ba327e7ceb161ab642d791ce586708fd59804c6b36ddb0a63"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/Entry.cs",
+      "sha256": "f4ccd01c4aaf2f56e8c6f6e6ff17cf8b7fdc613ee9195d65d4d1d854f6b89d6b"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/Program.cs",
+      "sha256": "b0c482f7e37f38e3acd9d9781933319d09a1ca78e0f179cd90c4711886ba22ab"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/README.md",
+      "sha256": "03e0c45139a2d83a19ac3902b572abb6f0513637a48166a8a87a16518b094861"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/TimeTracker.csproj",
+      "sha256": "baf6ccf8d733addf34f51d5167878027036c00fe3431b33286a78a42b8ea3c35"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/Tracker.cs",
+      "sha256": "5f631e144300e99eeed60e21c24f332f9f8036163d571b286a6e112a63aae52b"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/bosun.capt",
+      "sha256": "66aee05ef2e09800f459b24ef2618e0976bb1f917db7ffb05a97c4cef1b9fa75"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/gritpack.toml",
+      "sha256": "f7582226cbf6a6635f7c3eeea1bb6a8c245d5e6af91a98721db2356dc4ba63ed"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/nuget.config",
+      "sha256": "91e76e8c3bf4ca4414c7ca54aa9c0ba8a417861dca8deaf7f1e705d15712cc1a"
+    },
+    {
+      "path": "windows/dotnet/time-tracker/page.xml",
+      "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "windows/oberon/time-tracker/README.md",
+      "sha256": "a04f8fcd7d02205d15d02c6f63bccac7396907cfd8f6a1651a76a4c37a0ef80d"
+    },
+    {
+      "path": "windows/oberon/time-tracker/bosun.capt",
+      "sha256": "55c86725b82c4caa8fe61698da222f7a96727ae4514348369416bf140508821d"
+    },
+    {
+      "path": "windows/oberon/time-tracker/gritpack.lock",
+      "sha256": "cd6ba463922e524fc673ab392bb85e921f44a9617df10c70655bdde6e12ad296"
+    },
+    {
+      "path": "windows/oberon/time-tracker/gritpack.toml",
+      "sha256": "919adc3c7ac9fbffd15d7e3837ad720f8d11d136ceb35fd2d5997062de7a64be"
+    },
+    {
+      "path": "windows/oberon/time-tracker/page/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "windows/oberon/time-tracker/page/app.xhtml",
+      "sha256": "e6aa4036879cd3d3d8cbf4b9b5b05e71150cb8cbca4e1698580443e3f40a975e"
+    },
+    {
+      "path": "windows/oberon/time-tracker/sdk/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/oberon/time-tracker/sdk/gritpack.toml",
+      "sha256": "48f6f84b4443877c29ff683b3a72dc85876d16aaf20eee22fc469f784893de17"
+    },
+    {
+      "path": "windows/oberon/time-tracker/src/App/Handlers.ob",
+      "sha256": "efc4566daf2b5e2a9607aa1ff7d44eb92e3ae9065a363cb67a2546a9fa1fb5dc"
+    },
+    {
+      "path": "windows/oberon/time-tracker/src/Check.ob",
+      "sha256": "81e801facf0b81afb50d4cd775607cfe9dff71b6d3815e756d3704fa4cd1a3b9"
+    },
+    {
+      "path": "windows/oberon/time-tracker/src/Entries.ob",
+      "sha256": "1fc70dd39564b2386f5f64a3519f6cb76695eed827e38c00ef044cbc6a844284"
+    },
+    {
+      "path": "windows/oberon/time-tracker/src/Main.ob",
+      "sha256": "46bb286e9d23dedfd5670b745dd1fdafa0d39cca2c05e64f2e0d75b3985aeb9f"
+    },
+    {
+      "path": "windows/oberon/time-tracker/src/Tracker.ob",
+      "sha256": "881e46ae3300f1fc29b1daf705897c0196c7a336d9ad047172c7cfaacd39ec2c"
+    },
+    {
+      "path": "windows/oberon/time-tracker/src/Window.ob",
+      "sha256": "4134456786b40db4ceaa6dab0abcc37638e25d4858f29b3d3d860081cda78a90"
+    },
+    {
+      "path": "windows/rust/time-tracker/.cargo/config.toml",
+      "sha256": "b467319ddd017d18fa14daa422cb5ec3d737c497550596a61e0cdad1353917b1"
+    },
+    {
+      "path": "windows/rust/time-tracker/Cargo.lock",
+      "sha256": "51f1a5156a3356d92a7ac441a218451691dea02984fc93a963d71efcca9de51a"
+    },
+    {
+      "path": "windows/rust/time-tracker/Cargo.toml",
+      "sha256": "200f9124134ce8bf468fd21f2ec78c2353a81a86265b5c11ceb40562dbeee8e4"
+    },
+    {
+      "path": "windows/rust/time-tracker/README.md",
+      "sha256": "baf67a6d6d4598ff03b01cb196e1365dd70e18b3474958a9241798fa7b881508"
+    },
+    {
+      "path": "windows/rust/time-tracker/app.css",
+      "sha256": "e1a783003b1a02bb85df9611e9974fe517a1f91ad3b1d5434f41178dff6a4496"
+    },
+    {
+      "path": "windows/rust/time-tracker/bosun.capt",
+      "sha256": "482faa41716e6b6a73947b6aa7b8abaabfffd97acf31cfb65a6f86f8247de02c"
+    },
+    {
+      "path": "windows/rust/time-tracker/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/rust/time-tracker/gritpack.toml",
+      "sha256": "0d71de3d17ecd812a83885b081f4c170a41dbd34224e7fc5154301d2131cee28"
+    },
+    {
+      "path": "windows/rust/time-tracker/page.xml",
+      "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "windows/rust/time-tracker/src/check.rs",
+      "sha256": "c8fd36030f2706590d433b1dc65e26df201b2ac8548dede47de6bd22a22d3104"
+    },
+    {
+      "path": "windows/rust/time-tracker/src/entries.rs",
+      "sha256": "3fb943da8ea59d3c382c8b0d1332ec96ecf2c1add7851b78aa42642df23d62ec"
+    },
+    {
+      "path": "windows/rust/time-tracker/src/main.rs",
+      "sha256": "527c34351f17a352a2a3c05f0099351268328e78cdae36f56039b4ce622244ed"
+    },
+    {
+      "path": "windows/rust/time-tracker/src/tracker.rs",
+      "sha256": "70a8e37d97609e23e279aca80643915b1299245660ad6051a2bd4f19754685c4"
+    }
+  ],
+  "third_party": [
+    {
+      "path": "linux/c/guest-checkin/fonts/NotoSansArabic.ttf",
+      "sha256": "ee489b994b3e62def9874c918145e32b133b625abaf98cec60502bdb40102c56",
+      "license": "OFL-1.1",
+      "origin": "https://github.com/notofonts/arabic"
+    },
+    {
+      "path": "linux/c/guest-checkin/fonts/OFL.txt",
+      "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96",
+      "license": "OFL-1.1",
+      "origin": "https://github.com/notofonts/arabic"
+    },
+    {
+      "path": "macos/c/guest-checkin/fonts/NotoSansArabic.ttf",
+      "sha256": "ee489b994b3e62def9874c918145e32b133b625abaf98cec60502bdb40102c56",
+      "license": "OFL-1.1",
+      "origin": "https://github.com/notofonts/arabic"
+    },
+    {
+      "path": "macos/c/guest-checkin/fonts/OFL.txt",
+      "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96",
+      "license": "OFL-1.1",
+      "origin": "https://github.com/notofonts/arabic"
+    }
+  ]
+}

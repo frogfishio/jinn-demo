@@ -9,14 +9,14 @@ runtime inside your app.
 
 - **A full component kit.** 118 ready-made components, from buttons and forms to
   calendars, tabs and resizable workspaces, in eight themes, light and dark.
-- **Any language that can call C.** The examples here are in C and Rust; the
-  same library sits behind both.
+- **Any language that can call C.** The examples here are in C, C++, Rust, C#
+  and Oberon; the same library sits behind all of them.
 - **It fits into your application, not the other way round.** Jinn has no event
   loop, no threads and no callbacks. Your program keeps its window, its loop
   and its clock, and calls Jinn when it wants a frame.
 - **Testable without a screen.** The same document and input always produce the
-  same pixels, so a UI can be driven and checked on a build server. Every
-  desktop example here does exactly that.
+  same pixels, so a UI can be driven and checked on a build server. Most
+  desktop examples here do exactly that.
 - **Text in any direction.** Right-to-left layout and mixed scripts; the guest
   check-in example switches between five languages.
 - **Small.** The whole SDK is a download of less than 15 MB per platform.
@@ -26,13 +26,14 @@ runtime inside your app.
 | ![Trip planner: activity cards, filter chips and a packing list](docs/images/trip-planner.png) | ![Workshop sign-up: a form with a booking summary](docs/images/workshop-signup.png) |
 | ![Home climate: rooms, temperatures and a heating schedule](docs/images/home-climate.png) | ![Guest check-in: a hotel front desk in Arabic, right to left](docs/images/guest-checkin.png) |
 | ![Component gallery in the cupertino theme, light](docs/images/gallery.png) | ![Component gallery in the cupertino theme, dark](docs/images/gallery-dark.png) |
+| ![Time tracker: a running clock and a timesheet, in a desktop window](docs/images/time-tracker.png) | |
 
 *Frames drawn by the examples in this repository.*
 
-This repository holds 63 small, complete programs written for the Jinn SDK: a
-guided course of 14 lessons, apps in C and Rust, and phone apps for Android and
-iPhone. Each has its own README and builds on its own, all with SDK 1.0.4. The
-SDK is also built for Windows x64; this repository has no Windows examples.
+This repository holds 84 small, complete programs written for the Jinn SDK: a
+guided course of 14 lessons, apps in C, C++, Rust, C# and Oberon, and phone
+apps for Android and iPhone. Each has its own README and builds on its own, all with SDK
+1.0.4.
 
 ## What you need
 
@@ -58,8 +59,9 @@ Then, depending on what you want to build:
 | The C examples on macOS | A Mac with Apple silicon and Xcode's command-line tools (`xcode-select --install`) |
 | The C examples on Linux | An x86-64 machine with glibc 2.35 or later (Ubuntu 22.04, for example) and a C and C++ compiler (`cc`, `c++`) |
 | The Rust examples | A Mac with Apple silicon, the command-line tools above, and Rust with Clippy, installed by [rustup](https://rustup.rs) in its default place |
-| The Android apps | A Mac with Apple silicon, the Android SDK and NDK, and a JDK. [android/](android/) has the details. |
-| The iPhone apps | A Mac with Apple silicon, Xcode and an iOS Simulator runtime. [ios/](ios/) has the details. |
+| The time tracker, in C, C++, Rust, C# or Oberon | A Mac, Linux or Windows machine with a desktop. [Its READMEs](#a-desktop-app-with-a-window) have the details. |
+| The Android apps | A Mac with Apple silicon, the Android SDK and NDK, a JDK, and Rust or the .NET SDK for the apps in those languages. [android/](android/) has the details. |
+| The iPhone apps | A Mac with Apple silicon, Xcode, an iOS Simulator runtime, and Rust or the .NET SDK for the apps in those languages. [ios/](ios/) has the details. |
 
 ## Quick start
 
@@ -142,11 +144,31 @@ New to Jinn? Build `hello-c`, work through lessons 1 to 14 in order, then read
 the app closest to what you want to make. Coming from Rust, start with
 `hello-rust`.
 
-The desktop examples open no window. Each one plays a scripted session of
-clicks, typing and key presses, draws every step in memory, checks the result
-and writes the frames as image files. That is why they run the same way at a
-desk and on a build server. The Android and iPhone examples are real apps with
+To see an application with a window, start with the
+[time tracker](#a-desktop-app-with-a-window). The other desktop examples open no
+window. Each one plays a scripted session of clicks, typing and key presses, draws
+every step in memory, checks the result and writes the frames as image files. That
+is why they run the same way at a desk and on a build server. The Android and iPhone examples are real apps with
 a screen and touch input.
+
+### A desktop app with a window
+
+The time tracker is one application written five times and set up for three
+systems. Start the clock when you start a job, stop it when you finish, correct the
+entry and copy the timesheet. It shows the event loop, light and dark following the
+system, resizing, the clipboard and a saved file.
+
+| | macOS | Linux | Windows |
+| --- | --- | --- | --- |
+| C | [macOS](macos/c/time-tracker/) | [Linux](linux/c/time-tracker/) | [Windows](windows/c/time-tracker/) |
+| C++ | [macOS](macos/cpp/time-tracker/) | [Linux](linux/cpp/time-tracker/) | [Windows](windows/cpp/time-tracker/) |
+| Rust | [macOS](macos/rust/time-tracker/) | [Linux](linux/rust/time-tracker/) | [Windows](windows/rust/time-tracker/) |
+| C# | [macOS](macos/dotnet/time-tracker/) | [Linux](linux/dotnet/time-tracker/) | [Windows](windows/dotnet/time-tracker/) |
+| Oberon | [macOS](macos/oberon/time-tracker/) | [Linux](linux/oberon/time-tracker/) | [Windows](windows/oberon/time-tracker/) |
+
+The source is the same on all three; only the build files differ. The C, C++ and
+Oberon versions compile their screen with `jinnc`; the Rust and C# versions build it
+from plain elements.
 
 ### The course: 14 lessons in C
 
@@ -191,9 +213,10 @@ section, one idea at a time.
 ### Apps in Rust
 
 These use the `jinn-rs` crate. The crate supports macOS on Apple silicon, Linux
-on x86-64 and Windows on x64; these five examples are set up for macOS and
-tested there. `jinnc` does not generate Rust, so they build their screens from
-plain elements.
+on x86-64, Windows on x64, Android on arm64 and the iPhone; these five examples
+are set up for macOS and tested there. The time tracker above is set up for all
+three desktops, and the stock count below for both phones. `jinnc` does not
+generate Rust, so they build their screens from plain elements.
 
 | Example | What it is |
 | --- | --- |
@@ -204,6 +227,21 @@ plain elements.
 | [trip-planner](macos/rust/trip-planner/) | The weekend away, with a keyed list written by hand |
 
 ### Phone apps
+
+The stock count is one application written three times and set up for both phones:
+counting what is left in a café's storeroom, with a search, a long list, the
+keyboard, safe areas, light and dark, and a count that is saved at every tap.
+
+| | Android | iPhone |
+| --- | --- | --- |
+| C++ | [Android](android/cpp/stock-count/) | [iPhone](ios/cpp/stock-count/) |
+| Rust | [Android](android/rust/stock-count/) | [iPhone](ios/rust/stock-count/) |
+| C# | [Android](android/dotnet/stock-count/) | [iPhone](ios/dotnet/stock-count/) |
+
+In each language the application is the same on both phones; only the host, the
+part that talks to the phone, differs.
+
+These four are in C, the iPhone ones with a small Objective-C host:
 
 | Example | What it is |
 | --- | --- |

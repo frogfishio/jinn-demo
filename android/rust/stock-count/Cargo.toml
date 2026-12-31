@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "stock-count"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "stock_count"
+crate-type = ["cdylib", "lib"]
+
+# The safe wrapper over libjinn, from the public gritpack registry (see
+# .cargo/config.toml). Its library is named `jinn`.
+[dependencies]
+jinn-rs = { version = "=1.0.4", registry = "gritpack" }
+
+# The activity, its input and its window, and the few Java calls that Android
+# has no native function for.
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6.1", features = ["native-activity"] }
+jni = "0.22.4"
+ndk = { version = "0.9.0", default-features = false }

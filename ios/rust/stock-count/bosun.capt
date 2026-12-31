@@ -1,0 +1,62 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build run`: install what is locked, test and build the app for
+;; the iOS Simulator, install it in the booted simulator and launch it.
+;; Xcode's tools are the ones xcode-select names.
+
+module StockCountRustIos::Bosun.
+
+use Bosun::Tasks.
+
+;; Two builds of jinn-sdk come only from gritpack.lock, installed under
+;; packages/jinn-sdk/: this Mac's for the tests, the iOS Simulator one for the
+;; app. The crates come only from Cargo.lock.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDKs" program: "gritpack"
+    args: #( "sync", "--frozen", "--target", "aarch64-apple-ios-sim" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ) after: #( "Install the locked jinn SDKs" ).
+  fetched := run named: "Fetch the locked crates" program: "cargo"
+    args: #( "fetch", "--locked" ).
+  ret "See sync and verify verdicts".
+].
+
+;; The application's tests on this Mac, then the program for the simulator
+;; (.cargo/config.toml names the target and its SDK) and the app bundle around
+;; it, with Info.plist and the fonts. A failed step skips what depends on it.
+export build -> Text [
+  fonts := "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/share/jinn/fonts".
+  tested := run named: "cargo test: a session on this Mac" program: "cargo"
+    args: #( "test", "--locked", "--lib", "--target", "aarch64-apple-darwin",
+             "--config", "env.JINN_SDK_DIR.value='packages/jinn-sdk/aarch64-apple-darwin'",
+             "--config", "env.JINN_STATIC='1'" ).
+  linted := run named: "clippy: warnings denied" program: "cargo"
+    args: #( "clippy", "--locked", "--", "-D", "warnings" )
+    after: #( "cargo test: a session on this Mac" ).
+  built := run named: "cargo build: stock-count" program: "cargo"
+    args: #( "build", "--release", "--locked" )
+    after: #( "clippy: warnings denied" ).
+  appDir := run named: "mkdir: build/StockCount.app/fonts" program: "mkdir"
+    args: #( "-p", "build/StockCount.app/fonts" ).
+  program := run named: "Program into the bundle" program: "cp"
+    args: #( "target/aarch64-apple-ios-sim/release/stock-count", "build/StockCount.app/StockCount" )
+    after: #( "cargo build: stock-count", "mkdir: build/StockCount.app/fonts" ).
+  plist := run named: "Info.plist into the bundle" program: "plutil"
+    args: #( "-convert", "binary1", "-o", "build/StockCount.app/Info.plist", "Info.plist" )
+    after: #( "mkdir: build/StockCount.app/fonts" ).
+  copied := run named: "Fonts into the bundle" program: "cp"
+    args: #( (fonts append: "/NotoSans-Regular.ttf"), (fonts append: "/NotoSans-Bold.ttf"),
+             (fonts append: "/OFL.txt"), "build/StockCount.app/fonts/" )
+    after: #( "mkdir: build/StockCount.app/fonts" ).
+  ret "See test, compile and bundle verdicts".
+].
+
+;; Install the built app in the booted simulator and launch it.
+export run -> Text [
+  installed := run named: "simctl: install StockCount.app" program: "xcrun"
+    args: #( "simctl", "install", "booted", "build/StockCount.app" ).
+  launched := run named: "simctl: launch" program: "xcrun"
+    args: #( "simctl", "launch", "booted", "io.frogfish.jinn-demo.stock-count-rust" )
+    after: #( "simctl: install StockCount.app" ).
+  ret "See install and launch verdicts".
+].

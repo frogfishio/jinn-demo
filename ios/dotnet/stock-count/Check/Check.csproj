@@ -1,0 +1,23 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The application without a phone: its shared files and a counting session,
+     run on this Mac. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>StockCount</RootNamespace>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Installed by `gritpack sync`. -->
+    <JinnSdk>../packages/jinn-sdk/aarch64-apple-darwin/sdk</JinnSdk>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Stock.cs;../Page.cs;../Screen.cs" />
+    <PackageReference Include="Jinn" Version="[1.0.4]" />
+    <EmbeddedResource Include="../page.xml;../app.css;$(JinnSdk)/share/jinn/fonts/NotoSans-Regular.ttf;$(JinnSdk)/share/jinn/fonts/NotoSans-Bold.ttf" LogicalName="%(Filename)%(Extension)" />
+    <None Include="$(JinnSdk)/lib/libjinn.dylib" Link="libjinn.dylib" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

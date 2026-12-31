@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+[package]
+name = "jinn-demo-ios-dotnet-stock-count"
+version = "0.1.0"
+dialect = "dotnet/net10.0"
+description = "Jinn example for iPhone in C#: stock-count, a storeroom counted on the phone"
+license = "MIT"
+files = []
+
+[dependencies]
+"jinn-sdk" = { version = "=1.0.4", dialect = "native/sdk" }

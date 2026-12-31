@@ -1,0 +1,13 @@
+lock_version = 4
+roots = ["jinn-sdk"]
+
+[[packages]]
+name = "jinn-sdk"
+version = "1.0.4"
+dialect = "native/sdk"
+target = "aarch64-apple-darwin"
+storage_id = "01MB380V2HEH8TQDYGCQ5R1Z3H"
+capsule_sha256 = "382224157c5b7ac715286d227921319734d9c0687474dda9fca1d1edc1b698e8"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []

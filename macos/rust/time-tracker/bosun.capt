@@ -1,0 +1,40 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and check time-tracker.
+
+module TimeTrackerRust::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/; the
+;; crates only from Cargo.lock, from the public Gritpack registry.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  fetched := run named: "Fetch the locked crates" program: "cargo"
+    args: #( "fetch", "--locked" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Clippy, build, then the program's own check in a window. A failed step skips
+;; everything that depends on it.
+export build -> Text [
+  dir := run named: "build folder" program: "mkdir"
+    args: #( "-p", "build" ).
+  (dir passed) ifTrue: [
+    linted := run named: "clippy: warnings denied" program: "cargo"
+      args: #( "clippy", "--locked", "--offline", "--all-targets", "--", "-D", "warnings" ).
+    (linted passed) ifTrue: [
+      built := run named: "cargo: time-tracker" program: "cargo"
+        args: #( "build", "--locked", "--offline" ).
+      (built passed) ifTrue: [
+        ran := run named: "time-tracker: the check" program: "target/debug/time-tracker"
+          args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts",
+                   "build/check.txt", "--check" ).
+      ].
+    ].
+  ].
+  ret "See build and check verdicts".
+].

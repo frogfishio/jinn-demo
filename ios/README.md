@@ -6,10 +6,12 @@
 | --- | --- |
 | [trip-planner](objc/trip-planner/) | Activity cards, a filter and a packing list, with safe areas and rotation |
 | [shopping-list](objc/shopping-list/) | Typing from the keyboard, a long list, light and dark |
+| stock-count, in [C++](cpp/stock-count/), [Rust](rust/stock-count/) and [C#](dotnet/stock-count/) | Counting a storeroom: search, a long list, a saved count |
 
-Both are complete apps for the iOS Simulator. The app logic and the Jinn side
-are in C; a small Objective-C host, `main.m`, puts Jinn's frame on the screen
-and feeds it touches.
+All are complete apps for the iOS Simulator. In the first two the app logic and the
+Jinn side are in C; a small Objective-C host, `main.m`, puts Jinn's frame on the
+screen and feeds it touches. The stock count is the same application in three
+languages; its READMEs say what each one needs beyond the list below.
 
 ## What you need
 
@@ -38,11 +40,11 @@ simulator and starts it. `bosun sync build` alone needs no simulator running.
 
 ## Known limits
 
-- Both apps name SDK 1.0.4. Built with it using Xcode 27.1, they ran in iOS 27.0
-  (iPhone 17) and iOS 18.3 (iPhone 16) simulators and completed their scripted
-  replays on both.
+- All the apps name SDK 1.0.4. Built with it using Xcode 27.1, the first two ran
+  in iOS 27.0 (iPhone 17) and iOS 18.3 (iPhone 16) simulators and completed their
+  scripted replays on both. The stock count ran in iOS 18.3 simulators.
 - The builds target the simulator only. With `bosun.capt` changed to use the
-  SDK's build for iPhone hardware (`aarch64-apple-ios`), both apps also compiled
+  SDK's build for iPhone hardware (`aarch64-apple-ios`), the first two also compiled
   and linked, but they were not run: nothing has been run on a physical phone.
   Doing so needs your own signing.
 - Text entry covers committed text, Backspace and Return, not composition as

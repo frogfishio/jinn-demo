@@ -1,0 +1,141 @@
+(* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft *)
+(* SPDX-License-Identifier: MIT *)
+MODULE Entries;
+
+(* What was worked on. The entries live in the page's state; this module adds
+   and changes them, and reads and writes their file. *)
+
+IMPORT Files := IO.Files, S := App.State, T := App.Types, Text;
+
+CONST
+  Ok = 0;
+  MaxFileBytes = 4000000;
+
+PROCEDURE TwoDigits*(n: INTEGER): STRING;
+VAR
+  text: STRING;
+BEGIN
+  text := Text.FromInt(n);
+  IF n < 10 THEN
+    text := "0" + text
+  END
+  RETURN text
+END TwoDigits;
+
+(* "1 h 05 min" *)
+PROCEDURE FormatTime*(seconds: INTEGER): STRING;
+RETURN Text.FromInt(seconds DIV 3600) + " h " + TwoDigits(seconds DIV 60 MOD 60) + " min"
+END FormatTime;
+
+(* The time of all entries together. *)
+PROCEDURE ShowTotal*(c: S.Instance);
+VAR
+  i, sum: INTEGER;
+  entry: T.Entry;
+BEGIN
+  FOR i := 0 TO S.EntriesLen(c) - 1 DO
+    entry := S.EntriesGet(c, i);
+    sum := sum + entry.seconds
+  END;
+  S.SetTotal(c, FormatTime(sum))
+END ShowTotal;
+
+(* Append an entry. The page keeps a copy. *)
+PROCEDURE Add*(c: S.Instance; id: INTEGER; client, work: STRING; seconds: INTEGER);
+VAR
+  entry: T.Entry;
+BEGIN
+  entry := T.NewEntry(Text.FromInt(id), client, work, seconds, FormatTime(seconds));
+  ASSERT(entry # NIL);
+  DEFER T.FreeEntry(entry);
+  ASSERT(S.EntriesPush(c, entry))
+END Add;
+
+(* The position of the entry with this id, or -1. *)
+PROCEDURE Find*(c: S.Instance; id: STRING): INTEGER;
+VAR
+  i, at: INTEGER;
+  entry: T.Entry;
+BEGIN
+  at := - 1;
+  WHILE (at < 0) & (i < S.EntriesLen(c)) DO
+    entry := S.EntriesGet(c, i);
+    IF entry.id = id THEN
+      at := i
+    END;
+    INC(i)
+  END
+  RETURN at
+END Find;
+
+(* Make an entry longer or, with a negative number, shorter. *)
+PROCEDURE Adjust*(c: S.Instance; at, bySeconds: INTEGER);
+VAR
+  entry: T.Entry;
+  seconds: INTEGER;
+BEGIN
+  entry := S.EntriesGet(c, at);
+  seconds := entry.seconds + bySeconds;
+  IF seconds < 0 THEN
+    seconds := 0
+  END;
+  ASSERT(S.EntriesSetSeconds(c, at, seconds));
+  ASSERT(S.EntriesSetTime(c, at, FormatTime(seconds)))
+END Adjust;
+
+(* The timesheet as text, for an email or an invoice. *)
+PROCEDURE Timesheet*(c: S.Instance): STRING;
+VAR
+  i: INTEGER;
+  entry: T.Entry;
+  sheet: STRING;
+BEGIN
+  FOR i := 0 TO S.EntriesLen(c) - 1 DO
+    entry := S.EntriesGet(c, i);
+    sheet := sheet + entry.time + "  " + entry.client + ": " + entry.work + "\n"
+  END
+  RETURN sheet + "Total " + S.Total(c) + "\n"
+END Timesheet;
+
+(* One line per entry: seconds, client and work, separated by tabs. FALSE when
+   the file could not be written; it then keeps what it had. *)
+PROCEDURE Save*(c: S.Instance; path: STRING): BOOLEAN;
+VAR
+  i: INTEGER;
+  entry: T.Entry;
+  lines: STRING;
+  report: Files.Report;
+BEGIN
+  FOR i := 0 TO S.EntriesLen(c) - 1 DO
+    entry := S.EntriesGet(c, i);
+    lines := lines + Text.FromInt(entry.seconds) + "\t" + entry.client + "\t" + entry.work + "\n"
+  END
+  RETURN Files.WriteText(path, lines, report) = Ok
+END Save;
+
+(* Append the entries of the file, numbered from next. FALSE when there is a
+   file but it could not be read; no file is a first run. *)
+PROCEDURE Load*(c: S.Instance; path: STRING; VAR next: INTEGER): BOOLEAN;
+VAR
+  lines, line, time, rest, client, work: STRING;
+  seconds, errorAt: INTEGER;
+  report: Files.Report;
+  scan: Text.LineScanner;
+  ok: BOOLEAN;
+BEGIN
+  ok := Files.ReadText(path, MaxFileBytes, lines, report) = Ok;
+  IF ok THEN
+    Text.Lines(lines, scan);
+    WHILE Text.NextLine(scan, line) DO
+      IF Text.Cut(line, "\t", time, rest) & Text.Cut(rest, "\t", client, work)
+      & (Text.ParseInt(time, seconds, errorAt) = Ok) THEN
+        Add(c, next, client, work, seconds);
+        INC(next)
+      END
+    END
+  END;
+  ShowTotal(c)
+  RETURN ok OR(report.reason = Files.Missing)
+END Load;
+
+END Entries.

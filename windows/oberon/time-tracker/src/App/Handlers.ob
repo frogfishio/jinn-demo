@@ -1,0 +1,120 @@
+(* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft *)
+(* SPDX-License-Identifier: MIT *)
+MODULE App.Handlers;
+
+(* One procedure for each handler that page/app.xhtml names. The generated
+   module App calls them; each changes the page's state, and the next flush
+   shows it. *)
+
+IMPORT C, Entries, Rt := Jinn.Rt, S := App.State, Time, Window;
+
+CONST
+  FiveMinutes = 300;
+
+TYPE
+  (* What the program holds besides the page's state. Every handler gets it. *)
+  Session* = POINTER TO SessionDesc;
+  SessionDesc* = RECORD (Rt.UserDesc)
+    window*: C.Pointer;
+    file*: STRING;
+    clock*: Time.Clock; (* the system's; the check simulates one *)
+    started: Time.Instant; (* when the running job started *)
+    next*: INTEGER (* the next entry's number *)
+  END;
+
+  (* How long the current job has been running, in seconds. *)
+PROCEDURE Running*(c: S.Instance; session: Session): INTEGER;
+VAR
+  time: Time.Duration;
+  seconds: INTEGER;
+BEGIN
+  IF S.Running(c) & Time.Since(session.clock, session.started, time) THEN
+    seconds := Time.InSeconds(time)
+  END
+  RETURN seconds
+END Running;
+
+PROCEDURE EntriesChanged(c: S.Instance; session: Session);
+BEGIN
+  Entries.ShowTotal(c);
+  IF ~Entries.Save(c, session.file) THEN
+    S.SetStatus(c, "The timesheet could not be saved.")
+  END
+END EntriesChanged;
+
+(* End the running job: it becomes an entry. *)
+PROCEDURE Stop*(c: S.Instance; session: Session);
+VAR
+  work: STRING;
+BEGIN
+  work := S.Work(c);
+  IF work = "" THEN
+    work := "Unnamed work"
+  END;
+  Entries.Add(c, session.next, S.Client(c), work, Running(c, session));
+  INC(session.next);
+  S.SetRunning(c, FALSE);
+  S.SetWork(c, ""); (* clears the field, ready for the next job *)
+  S.SetStatus(c, "Entry added.");
+  EntriesChanged(c, session)
+END Stop;
+
+(* Start or Stop, or Enter in the text field. *)
+PROCEDURE OnToggle*(c: S.Instance; user: Rt.User; ev: Rt.Submit);
+VAR
+  session: Session;
+BEGIN
+  session := user(Session);
+  IF S.Running(c) THEN
+    Stop(c, session)
+  ELSE
+    Time.Now(session.clock, session.started);
+    S.SetRunning(c, TRUE);
+    S.SetStatus(c, "")
+  END
+END OnToggle;
+
+PROCEDURE OnClientChanged*(c: S.Instance; user: Rt.User; ev: Rt.Input);
+BEGIN
+  S.SetClient(c, ev.value)
+END OnClientChanged;
+
+PROCEDURE Adjust(c: S.Instance; user: Rt.User; id: STRING; by: INTEGER);
+VAR
+  at: INTEGER;
+BEGIN
+  at := Entries.Find(c, id);
+  IF at >= 0 THEN
+    Entries.Adjust(c, at, by);
+    EntriesChanged(c, user(Session))
+  END
+END Adjust;
+
+PROCEDURE OnLess*(c: S.Instance; user: Rt.User; ev: Rt.Activate; id: STRING);
+BEGIN
+  Adjust(c, user, id, - FiveMinutes)
+END OnLess;
+
+PROCEDURE OnMore*(c: S.Instance; user: Rt.User; ev: Rt.Activate; id: STRING);
+BEGIN
+  Adjust(c, user, id, FiveMinutes)
+END OnMore;
+
+PROCEDURE OnRemove*(c: S.Instance; user: Rt.User; ev: Rt.Activate; id: STRING);
+BEGIN
+  IF S.EntriesRemove(c, Entries.Find(c, id)) THEN
+    S.SetStatus(c, "Entry removed.");
+    EntriesChanged(c, user(Session))
+  END
+END OnRemove;
+
+PROCEDURE OnCopy*(c: S.Instance; user: Rt.User; ev: Rt.Activate);
+BEGIN
+  IF Window.SetClipboard(user(Session).window, Entries.Timesheet(c)) = Window.Ok THEN
+    S.SetStatus(c, "Timesheet copied. Paste it into an email or an invoice.")
+  ELSE
+    S.SetStatus(c, "The timesheet could not be copied.")
+  END
+END OnCopy;
+
+END App.Handlers.

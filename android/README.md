@@ -6,10 +6,13 @@
 | --- | --- |
 | [home-climate](c/home-climate/) | Heating for a flat: sliders, a stepper, a number field, on-screen keyboard, rotation |
 | [watering-round](c/watering-round/) | A long list that scrolls with momentum, filters, light and dark, landscape |
+| stock-count, in [C++](cpp/stock-count/), [Rust](rust/stock-count/) and [C#](dotnet/stock-count/) | Counting a storeroom: search, a long list, a saved count |
 
-Both are complete apps written in C on Android's NativeActivity, with no Java
-source. Each has its own copy of the host, `host.c`, which turns touches into
-taps and scrolling and puts Jinn's frame on the screen.
+The first two are complete apps written in C on Android's NativeActivity, with no
+Java source. Each has its own copy of the host, `host.c`, which turns touches into
+taps and scrolling and puts Jinn's frame on the screen. The stock count is the same
+application in three languages; its READMEs say what each one needs beyond the
+list below.
 
 ## What you need
 
@@ -37,9 +40,9 @@ installs and starts it on the connected device.
 
 ## Known limits
 
-- Both apps name SDK 1.0.4. Both have been built into APKs with it and run on
+- All the apps name SDK 1.0.4. They have been built into APKs with it and run on
   an arm64 Android 16 (API 36) emulator; they have not been run with it on a
   physical device. The build runs no test on a device.
 - The SDK is for arm64 only: no 32-bit devices and no x86 emulators.
-- The on-screen keyboard sends plain key events: no predictive text,
+- In the C, C++ and Rust apps the on-screen keyboard sends plain key events: no predictive text,
   composition or voice input.

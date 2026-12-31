@@ -1,0 +1,31 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build`: install the locked jinn SDK, then build and check time-tracker.
+
+module TimeTrackerDotnet::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/; the
+;; Jinn package from the feed in nuget.config.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  fetched := run named: "Restore the Jinn package" program: "dotnet"
+    args: #( "restore" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Build, then the program's own check in a window. A failed step skips
+;; everything that depends on it.
+export build -> Text [
+  built := run named: "dotnet: time-tracker" program: "dotnet"
+    args: #( "build", "--no-restore", "-c", "Release", "-o", "build/app" ).
+  (built passed) ifTrue: [
+    ran := run named: "time-tracker: the check" program: "dotnet"
+      args: #( "build/app/time-tracker.dll", "build/check.txt", "--check" ).
+  ].
+  ret "See build and check verdicts".
+].
