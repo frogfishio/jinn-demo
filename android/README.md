@@ -6,6 +6,7 @@
 | --- | --- |
 | [home-climate](c/home-climate/) | Heating for a flat: sliders, a stepper, a number field, on-screen keyboard, rotation |
 | [watering-round](c/watering-round/) | A long list that scrolls with momentum, filters, light and dark, landscape |
+| [recipe-box](cpp/recipe-box/) | A recipe box that is also a desktop app: a list, a page, a form, a dialog, Back |
 | stock-count, in [C++](cpp/stock-count/), [Rust](rust/stock-count/) and [C#](dotnet/stock-count/) | Counting a storeroom: search, a long list, a saved count |
 
 The first two are complete apps written in C on Android's NativeActivity, with no
@@ -42,7 +43,8 @@ installs and starts it on the connected device.
 
 - All the apps name SDK 1.0.4. They have been built into APKs with it and run on
   an arm64 Android 16 (API 36) emulator; they have not been run with it on a
-  physical device. The build runs no test on a device.
+  physical device. The recipe box has only been built into an APK and checked on the Mac,
+  not run on an emulator. The build runs no test on a device.
 - The SDK is for arm64 only: no 32-bit devices and no x86 emulators.
 - In the C, C++ and Rust apps the on-screen keyboard sends plain key events: no predictive text,
   composition or voice input.

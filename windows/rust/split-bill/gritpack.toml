@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+[package]
+name = "jinn-demo-rust-split-bill"
+version = "0.1.0"
+dialect = "rust/2021"
+description = "Jinn example in Rust: split a bill, in a window"
+license = "MIT"
+files = []
+
+[dependencies]
+"jinn-sdk" = { version = "=1.0.4", dialect = "native/sdk", target = "x86_64-pc-windows-msvc" }

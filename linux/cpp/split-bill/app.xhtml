@@ -1,0 +1,15 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" class="kit-page bill">
+  @style("app.css")
+  @state total: text = "84.50"
+  @state tip: text = "10"
+  @state people: text = "3"
+  @state each: text = ""
+
+  <h1>Split the bill</h1>
+  <kit-text-field id="total" label="Total" value="{{ total }}" input_mode="decimal"/>
+  <kit-slider id="tip" label="{{ 'Tip: ' + tip + '%' }}" value="{{ tip }}" maximum="30"/>
+  <kit-slider id="people" label="{{ 'People: ' + people }}" value="{{ people }}" minimum="1" maximum="12"/>
+  <p class="answer">Each pays <strong id="each">{{ each }}</strong></p>
+</main>

@@ -1,0 +1,56 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build run`: install the locked packages, build the program and open it.
+
+module RecipeBoxC::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to C with the SDK's jinnc, then compile.
+;; A failed step skips everything that depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/aarch64-apple-darwin/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen", "--components",
+             "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/components" ).
+  (page passed) ifTrue: [
+    built := run named: "cc: recipe-box" program: "cc"
+      args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2", "-I",
+               "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+               "main.c", "box.c", "recipes.c", "build/gen/app.c", "-lm", "-L",
+               "packages/jinn-sdk/aarch64-apple-darwin/sdk/lib", "-ljinn_window", "-ljinn",
+               "-Wl,-rpath,@executable_path/../packages/jinn-sdk/aarch64-apple-darwin/sdk/lib",
+               "-o", "build/recipe-box" ).
+  ].
+  ret "See build verdicts".
+].
+
+;; The check: a session on a screen in memory, without a window.
+export check -> Text [
+  built := run named: "cc: check" program: "cc"
+    args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2", "-I",
+             "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "check.c", "box.c", "recipes.c", "build/gen/app.c", "-lm", "-L",
+             "packages/jinn-sdk/aarch64-apple-darwin/sdk/lib", "-ljinn",
+             "-Wl,-rpath,@executable_path/../packages/jinn-sdk/aarch64-apple-darwin/sdk/lib",
+             "-o", "build/check" ).
+  (built passed) ifTrue: [
+    played := run named: "check: cook, shop and write a recipe" program: "build/check"
+      args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts", "build/check.txt" ).
+  ].
+  ret "See check verdicts".
+].
+
+;; Open the program. It ends when you close its window.
+export run -> Text [
+  opened := run named: "recipe-box" program: "build/recipe-box" args: #().
+  ret "The window was closed".
+].

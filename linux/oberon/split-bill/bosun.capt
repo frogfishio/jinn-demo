@@ -1,0 +1,44 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build run`: install the locked packages, build the program and open it.
+
+module SplitBillOberon::Bosun.
+
+use Bosun::Tasks.
+
+;; The compiler, the Oberon libraries and the SDK come only from gritpack.lock,
+;; installed under packages/.
+export sync -> Text [
+  synced := run named: "Install the locked packages" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to Oberon and the C interface as an Oberon module, both with the SDK's
+;; jinnc, then compile.
+;; A failed step skips everything that depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to Oberon" program: "packages/jinn-sdk/x86_64-unknown-linux-gnu/bin/jinnc"
+    args: #( "build", "page/app.xhtml", "--target", "oberon", "--out", "gen",
+             "--components",
+             "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/components" ).
+  (page passed) ifTrue: [
+    api := run named: "jinnc: Jinn.Api from the C headers" program: "packages/jinn-sdk/x86_64-unknown-linux-gnu/bin/jinnc"
+      args: #( "oberon-api", "--include",
+               "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "--out", "gen" ).
+    (api passed) ifTrue: [
+      built := run named: "oberon: split-bill" program: "packages/oberon/x86_64-unknown-linux-gnu/bin/oberon"
+        args: #( "build", ".", "-O", "-lgcc_s", "-lm", "-lpthread", "-ldl", "-o",
+                 "build/split-bill" ).
+    ].
+  ].
+  ret "See build verdicts".
+].
+
+;; Open the program. It ends when you close its window.
+export run -> Text [
+  opened := run named: "split-bill" program: "build/split-bill" args: #().
+  ret "The window was closed".
+].

@@ -1,0 +1,143 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build sdk=$ANDROID_HOME ndk=$ANDROID_NDK_HOME jdk=$JAVA_HOME`:
+;; install the locked jinn SDKs, then build and sign build/recipe-box.apk.
+;; `bosun install run sdk=$ANDROID_HOME`: put it on the connected device and start it.
+
+module RecipeBoxCppAndroid::Bosun.
+
+use Bosun::Tasks.
+
+;; Two builds of jinn-sdk come only from gritpack.lock, installed under
+;; packages/jinn-sdk/: this Mac's for jinnc and the check, the Android one for the headers,
+;; libjinn.so, the components and the fonts.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDKs" program: "gritpack"
+    args: #( "sync", "--frozen", "--target", "aarch64-linux-android" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  ret "See sync and verify verdicts".
+].
+
+;; The page to C with jinnc; the check on this Mac; the C and C++ to a
+;; NativeActivity library with the NDK's clang; then the APK with the Android
+;; SDK's build tools and the JDK: aapt2 (manifest, theme, font assets), jar (the
+;; native libraries, stored), zipalign (16 KB pages) and apksigner (a debug key
+;; kept in build/). The three locations are passed in because a bosun.capt
+;; cannot read the environment.
+export build sdk: Text ndk: Text jdk: Text -> Text [
+  jinn := "packages/jinn-sdk/aarch64-linux-android/sdk".
+  clang := ndk append: "/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang".
+  clangxx := ndk append: "/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++".
+  glue := ndk append: "/sources/android/native_app_glue".
+  tools := sdk append: "/build-tools/36.0.0".
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/aarch64-apple-darwin/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
+             "--components", (jinn append: "/share/jinn/components") ).
+  hostPage := run named: "cc: app.c for the check" program: "cc"
+    args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "-c", "build/gen/app.c", "-o", "build/check-app.o" )
+    after: #( "jinnc: app.xhtml to C" ).
+  hostBox := run named: "cc: box.c for the check" program: "cc"
+    args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "-c", "box.c", "-o", "build/check-box.o" )
+    after: #( "jinnc: app.xhtml to C" ).
+  hostRecipes := run named: "cc: recipes.c for the check" program: "cc"
+    args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "-c", "recipes.c", "-o", "build/check-recipes.o" )
+    after: #( "jinnc: app.xhtml to C" ).
+  hostCheck := run named: "c++: the check" program: "c++"
+    args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "check.cpp", "screen.cpp", "build/check-app.o", "build/check-box.o", "build/check-recipes.o",
+             "-L", "packages/jinn-sdk/aarch64-apple-darwin/sdk/lib", "-ljinn",
+             "-Wl,-rpath,@executable_path/../packages/jinn-sdk/aarch64-apple-darwin/sdk/lib", "-o", "build/check" )
+    after: #( "cc: app.c for the check", "cc: box.c for the check", "cc: recipes.c for the check" ).
+  played := run named: "check: cook and shop, on this Mac" program: "build/check"
+    args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts", "build/check.txt" )
+    after: #( "c++: the check" ).
+  dirs := run named: "mkdir: APK staging" program: "mkdir"
+    args: #( "-p", "build/apk/lib/arm64-v8a", "build/assets" ).
+  glued := run named: "clang: native_app_glue" program: clang
+    args: #( "--target=aarch64-linux-android26", "-std=c99", "-O2", "-fPIC",
+             "-c", (glue append: "/android_native_app_glue.c"), "-o", "build/android_native_app_glue.o" )
+    after: #( "mkdir: APK staging" ).
+  pageC := run named: "clang: app.c" program: clang
+    args: #( "--target=aarch64-linux-android26", "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2", "-fPIC",
+             "-I", (jinn append: "/include"), "-I", "build/gen", "-c", "build/gen/app.c", "-o", "build/app.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: APK staging" ).
+  boxC := run named: "clang: box.c" program: clang
+    args: #( "--target=aarch64-linux-android26", "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2", "-fPIC",
+             "-I", (jinn append: "/include"), "-I", "build/gen", "-c", "box.c", "-o", "build/box.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: APK staging" ).
+  recipesC := run named: "clang: recipes.c" program: clang
+    args: #( "--target=aarch64-linux-android26", "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2", "-fPIC",
+             "-I", (jinn append: "/include"), "-I", "build/gen", "-c", "recipes.c", "-o", "build/recipes.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: APK staging" ).
+  linked := run named: "clang++: librecipebox.so" program: clangxx
+    args: #( "--target=aarch64-linux-android26", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-fPIC", "-shared", "-static-libstdc++",
+             "-I", (jinn append: "/include"), "-I", "build/gen", "-isystem", glue,
+             "host.cpp", "screen.cpp", "build/app.o", "build/box.o", "build/recipes.o",
+             "build/android_native_app_glue.o",
+             "-L", (jinn append: "/lib"), "-ljinn", "-landroid", "-llog", "-lm",
+             "-u", "ANativeActivity_onCreate", "-Wl,--no-undefined", "-Wl,-z,max-page-size=16384",
+             "-Wl,-soname,librecipebox.so", "-o", "build/apk/lib/arm64-v8a/librecipebox.so" )
+    after: #( "clang: app.c", "clang: box.c", "clang: recipes.c", "clang: native_app_glue" ).
+  lib := run named: "cp: libjinn.so" program: "cp"
+    args: #( (jinn append: "/lib/libjinn.so"), "build/apk/lib/arm64-v8a/libjinn.so" )
+    after: #( "mkdir: APK staging" ).
+  fonts := run named: "cp: fonts to assets" program: "cp"
+    args: #( (jinn append: "/share/jinn/fonts/NotoSans-Regular.ttf"), (jinn append: "/share/jinn/fonts/NotoSans-Bold.ttf"),
+             (jinn append: "/share/jinn/fonts/OFL.txt"), "build/assets/" )
+    after: #( "mkdir: APK staging" ).
+  res := run named: "aapt2: compile resources" program: (tools append: "/aapt2")
+    args: #( "compile", "--dir", "res", "-o", "build/res.zip" )
+    after: #( "mkdir: APK staging" ).
+  apk := run named: "aapt2: link the APK" program: (tools append: "/aapt2")
+    args: #( "link", "-o", "build/recipe-box-unaligned.apk", "--manifest", "AndroidManifest.xml",
+             "-I", (sdk append: "/platforms/android-36/android.jar"), "-A", "build/assets", "build/res.zip" )
+    after: #( "aapt2: compile resources", "cp: fonts to assets" ).
+  native := run named: "jar: add the native libraries, stored" program: (jdk append: "/bin/jar")
+    args: #( "--update", "--no-manifest", "--no-compress", "--file", "build/recipe-box-unaligned.apk",
+             "-C", "build/apk", "lib" )
+    after: #( "aapt2: link the APK", "clang++: librecipebox.so", "cp: libjinn.so" ).
+  aligned := run named: "zipalign: 16 KB pages" program: (tools append: "/zipalign")
+    args: #( "-P", "16", "-f", "4", "build/recipe-box-unaligned.apk", "build/recipe-box-aligned.apk" )
+    after: #( "jar: add the native libraries, stored" ).
+  ;; keytool exits 1 when the key is already there; a missing key fails signing.
+  key := run named: "keytool: debug key in build/" program: (jdk append: "/bin/keytool")
+    args: #( "-genkeypair", "-keystore", "build/debug.keystore", "-storepass", "android", "-keypass", "android",
+             "-alias", "androiddebugkey", "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
+             "-dname", "CN=Android Debug,O=Android,C=US" )
+    expectExit: #( 0, 1 ) after: #( "mkdir: APK staging" ).
+  signed := run named: "apksigner: sign build/recipe-box.apk" program: (jdk append: "/bin/java")
+    args: #( "-jar", (tools append: "/lib/apksigner.jar"), "sign", "--ks", "build/debug.keystore",
+             "--ks-pass", "pass:android", "--key-pass", "pass:android",
+             "--out", "build/recipe-box.apk", "build/recipe-box-aligned.apk" )
+    after: #( "zipalign: 16 KB pages", "keytool: debug key in build/" ).
+  verified := run named: "apksigner: verify" program: (jdk append: "/bin/java")
+    args: #( "-jar", (tools append: "/lib/apksigner.jar"), "verify", "build/recipe-box.apk" )
+    after: #( "apksigner: sign build/recipe-box.apk" ).
+  pages := run named: "zipalign: check 16 KB pages" program: (tools append: "/zipalign")
+    args: #( "-c", "-P", "16", "4", "build/recipe-box.apk" )
+    after: #( "apksigner: sign build/recipe-box.apk" ).
+  ret "See jinnc, compile, packaging and signing verdicts".
+].
+
+;; Install (or replace) the APK on the one connected device or emulator.
+export install sdk: Text -> Text [
+  put := run named: "adb: install build/recipe-box.apk" program: (sdk append: "/platform-tools/adb")
+    args: #( "install", "-r", "build/recipe-box.apk" ).
+  ret "See the install verdict".
+].
+
+;; Start the app on the connected device or emulator.
+export run sdk: Text -> Text [
+  started := run named: "adb: start Recipe box" program: (sdk append: "/platform-tools/adb")
+    args: #( "shell", "am", "start", "-n", "io.frogfish.jinn.demo.recipebox.cpp/android.app.NativeActivity" ).
+  ret "See the start verdict".
+].

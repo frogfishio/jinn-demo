@@ -1,0 +1,32 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build run`: install the locked packages, build the program and open it.
+
+module SplitBillDotnet::Bosun.
+
+use Bosun::Tasks.
+
+;; The SDK comes only from gritpack.lock, installed under packages/; the
+;; Jinn package from the feed in nuget.config.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDK" program: "gritpack"
+    args: #( "sync", "--frozen" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ).
+  fetched := run named: "Restore the Jinn package" program: "dotnet"
+    args: #( "restore" ).
+  ret "See sync and verify verdicts".
+].
+
+export build -> Text [
+  built := run named: "dotnet: split-bill" program: "dotnet"
+    args: #( "build", "--no-restore", "-c", "Release", "-o", "build/app" ).
+  ret "See build verdicts".
+].
+
+;; Open the program. It ends when you close its window.
+export run -> Text [
+  opened := run named: "split-bill" program: "dotnet"
+    args: #( "build/app/split-bill.dll" ).
+  ret "The window was closed".
+].

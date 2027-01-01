@@ -10,11 +10,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "2c377b39267d8a58d8072e44a6663db62a5e54f01558937f0d300556821f9cd8"
+      "sha256": "7fffef55b505b5c46b9b96f30daadb95a022a5afe6a1a9eb819d82546572f7cc"
     },
     {
       "path": "android/README.md",
-      "sha256": "542bc5780f43977c84ba493d79efc7fb2f8a266397680f11a7633465c317e277"
+      "sha256": "6a6500da16f8d7a4e66cddbcc26be08a75fcbc8dde583cc1905abb4553fee41e"
     },
     {
       "path": "android/c/home-climate/AndroidManifest.xml",
@@ -119,6 +119,90 @@
     {
       "path": "android/c/watering-round/res/values/themes.xml",
       "sha256": "53dd430b278b14e3ba9fd630f6ef61795e72de9dfc3e3ed7a21751a4420addbc"
+    },
+    {
+      "path": "android/cpp/recipe-box/AndroidManifest.xml",
+      "sha256": "eaa0cbc6042e4e831bd4b68849e363645582e574744a5aca465b380e11466d67"
+    },
+    {
+      "path": "android/cpp/recipe-box/README.md",
+      "sha256": "fd7c7ef8ea0a05fc404dab06689f7e3de1bc8ad547c53bb9de74dcca002f7b5a"
+    },
+    {
+      "path": "android/cpp/recipe-box/app.css",
+      "sha256": "3ad2ded0d2ee26207e7fa637a0096fec14eb212516114c8d99f02d8274e77e76"
+    },
+    {
+      "path": "android/cpp/recipe-box/app.xhtml",
+      "sha256": "1cb64642a601a6b70091322246a4f6e864c107eae604742c4484515c27e6f4eb"
+    },
+    {
+      "path": "android/cpp/recipe-box/bosun.capt",
+      "sha256": "1f73b83defbf01428cb74ec32c5658eb09337dd23d15f4a3807077f41dab42bd"
+    },
+    {
+      "path": "android/cpp/recipe-box/box.c",
+      "sha256": "0178e75999fecd1faecd35bbfe3e21340c3aca7f36f3e7989040739364b25f2c"
+    },
+    {
+      "path": "android/cpp/recipe-box/box.h",
+      "sha256": "f9b480a8f730212158876ee0208de514c45c28cf713e34bb1a012686c3664bcb"
+    },
+    {
+      "path": "android/cpp/recipe-box/check.cpp",
+      "sha256": "9e6533fe1dbf7df160f5810d5129e829414be7975e00ff7a04a6ec2edb92f056"
+    },
+    {
+      "path": "android/cpp/recipe-box/components/dish-art/dish-art.css",
+      "sha256": "404db15525c46a6cc89fda37935018c05ab3c9ebda4a1352318a348089df9f8e"
+    },
+    {
+      "path": "android/cpp/recipe-box/components/dish-art/dish-art.xhtml",
+      "sha256": "66de959a3f1f3114237cad94ee345943d8f02a245f0a7af6717d05b7ac861413"
+    },
+    {
+      "path": "android/cpp/recipe-box/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "android/cpp/recipe-box/gritpack.toml",
+      "sha256": "0166b77bb0c456a79731b9529d8c8894fd85c1f3d78f2a048ddcb94790190575"
+    },
+    {
+      "path": "android/cpp/recipe-box/host.cpp",
+      "sha256": "5da2c3f91ec0ffd3c5bd018f90f3bad9241e9748235fab015de5301301eb4ba9"
+    },
+    {
+      "path": "android/cpp/recipe-box/recipes.c",
+      "sha256": "ca24651c2346f46985674da1e6be280a944adf90ca2950477d52eb3354e4e90b"
+    },
+    {
+      "path": "android/cpp/recipe-box/recipes.h",
+      "sha256": "3cba6263df8e8850281aa8a6b0526049b97a87565b47ffd510debfb8152415fb"
+    },
+    {
+      "path": "android/cpp/recipe-box/res/values-night-v27/themes.xml",
+      "sha256": "6f92067f7e44eec4dd25bd64042abf75c10e1fee221fc3316ceb21a933336b0e"
+    },
+    {
+      "path": "android/cpp/recipe-box/res/values-night/themes.xml",
+      "sha256": "30e6a786dc334a5ada4c0f5a20cdd058c1f4a212713351280a6af204ba281e6d"
+    },
+    {
+      "path": "android/cpp/recipe-box/res/values-v27/themes.xml",
+      "sha256": "e3a7d0a6183dd3bd5c6163f5da3a805dd74cd129733605481a804ee0e5f0cc9f"
+    },
+    {
+      "path": "android/cpp/recipe-box/res/values/themes.xml",
+      "sha256": "473ffef10897d544a5be1f56e27534ea431a833c3d395441c2e591f923e20a11"
+    },
+    {
+      "path": "android/cpp/recipe-box/screen.cpp",
+      "sha256": "4e2f1e711d62f385a1922347d8115846e2bfbe816ff4892654ca4e967453c547"
+    },
+    {
+      "path": "android/cpp/recipe-box/screen.hpp",
+      "sha256": "a5aadf32005d213bc775ce7dd357f02a7af663ce1c0dca0ba861732d46d4e008"
     },
     {
       "path": "android/cpp/stock-count/AndroidManifest.xml",
@@ -361,6 +445,14 @@
       "sha256": "1ff7d9383c92244ed6bbd55d68ea0bba2e8d25a48c9fe9349d44d240f6200e19"
     },
     {
+      "path": "docs/images/recipe-box.gif",
+      "sha256": "0d6c11cd28a39c1c7096e37913bae8dbe7761ffc53186ce75d20d5821a32cc2d"
+    },
+    {
+      "path": "docs/images/split-bill.png",
+      "sha256": "c527046998da54625d17f8ced21b71f2b15d49d92b60e2943b1d16361cb8021a"
+    },
+    {
       "path": "docs/images/time-tracker.png",
       "sha256": "78c27575aa8d86e452e79baad6c785cbfcd67aebbd947cbd5c119fe1a3f1f5a1"
     },
@@ -374,7 +466,75 @@
     },
     {
       "path": "ios/README.md",
-      "sha256": "e98a448eb49d0c48d32b27ffe390bb9fef2e0632e98b1f205848f01c2549cf72"
+      "sha256": "d7070bb30b9660ba628c67386bfc1b354427b42e3950862348f982314cccce1f"
+    },
+    {
+      "path": "ios/cpp/recipe-box/Info.plist",
+      "sha256": "e59fcc40f76d5c7970cf2556bb63e3c794ad88e18fb3e9db913a4e1dfe414177"
+    },
+    {
+      "path": "ios/cpp/recipe-box/README.md",
+      "sha256": "3d6e844fdac3db517e4a260d0d34c1e8d91fe16dd0ed04b067719add98c55391"
+    },
+    {
+      "path": "ios/cpp/recipe-box/app.css",
+      "sha256": "3ad2ded0d2ee26207e7fa637a0096fec14eb212516114c8d99f02d8274e77e76"
+    },
+    {
+      "path": "ios/cpp/recipe-box/app.xhtml",
+      "sha256": "1cb64642a601a6b70091322246a4f6e864c107eae604742c4484515c27e6f4eb"
+    },
+    {
+      "path": "ios/cpp/recipe-box/bosun.capt",
+      "sha256": "6f75e24f72cf59f92a5b9b5e0b346471e86359e8342a32ed1d0b55109cfcff39"
+    },
+    {
+      "path": "ios/cpp/recipe-box/box.c",
+      "sha256": "0178e75999fecd1faecd35bbfe3e21340c3aca7f36f3e7989040739364b25f2c"
+    },
+    {
+      "path": "ios/cpp/recipe-box/box.h",
+      "sha256": "f9b480a8f730212158876ee0208de514c45c28cf713e34bb1a012686c3664bcb"
+    },
+    {
+      "path": "ios/cpp/recipe-box/check.cpp",
+      "sha256": "9e6533fe1dbf7df160f5810d5129e829414be7975e00ff7a04a6ec2edb92f056"
+    },
+    {
+      "path": "ios/cpp/recipe-box/components/dish-art/dish-art.css",
+      "sha256": "404db15525c46a6cc89fda37935018c05ab3c9ebda4a1352318a348089df9f8e"
+    },
+    {
+      "path": "ios/cpp/recipe-box/components/dish-art/dish-art.xhtml",
+      "sha256": "66de959a3f1f3114237cad94ee345943d8f02a245f0a7af6717d05b7ac861413"
+    },
+    {
+      "path": "ios/cpp/recipe-box/gritpack.lock",
+      "sha256": "28bf4d6ab46991c49929ce8a90d2584694876899cd54e94b28641521ce134d38"
+    },
+    {
+      "path": "ios/cpp/recipe-box/gritpack.toml",
+      "sha256": "a5557f6cb51e1495dece98a9904081ed053ce56f21e04b91292fa08eb93295f0"
+    },
+    {
+      "path": "ios/cpp/recipe-box/main.mm",
+      "sha256": "5415d3b3704642d9279d2c702a14593de680294728501c6ef6d9eea966869272"
+    },
+    {
+      "path": "ios/cpp/recipe-box/recipes.c",
+      "sha256": "ca24651c2346f46985674da1e6be280a944adf90ca2950477d52eb3354e4e90b"
+    },
+    {
+      "path": "ios/cpp/recipe-box/recipes.h",
+      "sha256": "3cba6263df8e8850281aa8a6b0526049b97a87565b47ffd510debfb8152415fb"
+    },
+    {
+      "path": "ios/cpp/recipe-box/screen.cpp",
+      "sha256": "4e2f1e711d62f385a1922347d8115846e2bfbe816ff4892654ca4e967453c547"
+    },
+    {
+      "path": "ios/cpp/recipe-box/screen.hpp",
+      "sha256": "a5aadf32005d213bc775ce7dd357f02a7af663ce1c0dca0ba861732d46d4e008"
     },
     {
       "path": "ios/cpp/stock-count/Info.plist",
@@ -1353,6 +1513,62 @@
       "sha256": "b31c44f7960ce496f2c3d16d9b2907a45ff6f8a4a2fc4703d3186f83c24382a0"
     },
     {
+      "path": "linux/c/recipe-box/README.md",
+      "sha256": "1de675b3defb196096823a5ab1c7d12064934a28fb0c185121af163dc6905089"
+    },
+    {
+      "path": "linux/c/recipe-box/app.css",
+      "sha256": "3ad2ded0d2ee26207e7fa637a0096fec14eb212516114c8d99f02d8274e77e76"
+    },
+    {
+      "path": "linux/c/recipe-box/app.xhtml",
+      "sha256": "1cb64642a601a6b70091322246a4f6e864c107eae604742c4484515c27e6f4eb"
+    },
+    {
+      "path": "linux/c/recipe-box/bosun.capt",
+      "sha256": "1d3854794b1e2ca4d1324a41b2a27db3139f97501e3474d57926ff65e8a38852"
+    },
+    {
+      "path": "linux/c/recipe-box/box.c",
+      "sha256": "0178e75999fecd1faecd35bbfe3e21340c3aca7f36f3e7989040739364b25f2c"
+    },
+    {
+      "path": "linux/c/recipe-box/box.h",
+      "sha256": "f9b480a8f730212158876ee0208de514c45c28cf713e34bb1a012686c3664bcb"
+    },
+    {
+      "path": "linux/c/recipe-box/check.c",
+      "sha256": "50988326007bbcc253fb4316d6b30128784acfe2b55c41aac094b607041f99f3"
+    },
+    {
+      "path": "linux/c/recipe-box/components/dish-art/dish-art.css",
+      "sha256": "404db15525c46a6cc89fda37935018c05ab3c9ebda4a1352318a348089df9f8e"
+    },
+    {
+      "path": "linux/c/recipe-box/components/dish-art/dish-art.xhtml",
+      "sha256": "66de959a3f1f3114237cad94ee345943d8f02a245f0a7af6717d05b7ac861413"
+    },
+    {
+      "path": "linux/c/recipe-box/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/recipe-box/gritpack.toml",
+      "sha256": "c326da985538fcfcd0cd12a7adcee34fe56855a1ef88b0f655686684a2875e94"
+    },
+    {
+      "path": "linux/c/recipe-box/main.c",
+      "sha256": "9d4da4440b2d6d23f03a4fa70b94c2fc4865b9f3ecfdb9104319cb2d72f2956a"
+    },
+    {
+      "path": "linux/c/recipe-box/recipes.c",
+      "sha256": "ca24651c2346f46985674da1e6be280a944adf90ca2950477d52eb3354e4e90b"
+    },
+    {
+      "path": "linux/c/recipe-box/recipes.h",
+      "sha256": "3cba6263df8e8850281aa8a6b0526049b97a87565b47ffd510debfb8152415fb"
+    },
+    {
       "path": "linux/c/render/README.md",
       "sha256": "6205b17ea9d9b5ed355dafd9c0e055e66f58ec82b17881391f334a971d7cdc9d"
     },
@@ -1383,6 +1599,34 @@
     {
       "path": "linux/c/render/samples/wrong-style.xhtml",
       "sha256": "2970cdf12a4e1f5330942074390c7363d299935eea40bff2c64e7adbb639194d"
+    },
+    {
+      "path": "linux/c/split-bill/README.md",
+      "sha256": "8292466046cc37c9cf15361a4d6c00491d54733e5d150b157077bda2caa26267"
+    },
+    {
+      "path": "linux/c/split-bill/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "linux/c/split-bill/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "linux/c/split-bill/bosun.capt",
+      "sha256": "f50a26474035153a96b811b1c556f9a385cc58adf783e0affd4eca486a9b49ba"
+    },
+    {
+      "path": "linux/c/split-bill/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/c/split-bill/gritpack.toml",
+      "sha256": "ffbbb8cf4ae1f42badcf2a32396714e0645facbb318701e12515a339dcc52fc4"
+    },
+    {
+      "path": "linux/c/split-bill/main.c",
+      "sha256": "27fe8b57b03fc32f5aeb494a3a6782803ed1be5ebbd797500e699c03f23781ca"
     },
     {
       "path": "linux/c/time-tracker/README.md",
@@ -1541,6 +1785,34 @@
       "sha256": "9fb0fa43887c951a0bba13e65884282d1a3f4a774b6d6f168f99f7ba932ddd11"
     },
     {
+      "path": "linux/cpp/split-bill/README.md",
+      "sha256": "7e28add800b726e0117a5768000a8d986b84187d977e2f65c8b7b993e21493b9"
+    },
+    {
+      "path": "linux/cpp/split-bill/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "linux/cpp/split-bill/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "linux/cpp/split-bill/bosun.capt",
+      "sha256": "145dd800ae39470deaf08d82e47abab3adca6d8c53abb2fb2c39feacd41f9762"
+    },
+    {
+      "path": "linux/cpp/split-bill/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/cpp/split-bill/gritpack.toml",
+      "sha256": "7cf8e13669e4eca9842e60c83643d12bdf8b6725143901d9b1f4d9a73da7a54d"
+    },
+    {
+      "path": "linux/cpp/split-bill/main.cpp",
+      "sha256": "efb5bf184654c2ba760075caf14698de463208f599e84eafd0b1a8d662f2acbf"
+    },
+    {
       "path": "linux/cpp/time-tracker/README.md",
       "sha256": "6cc4e64115098fd02ed38fad02e0aab4f04be897a62f5958ae557e35eb5e1b1c"
     },
@@ -1567,6 +1839,42 @@
     {
       "path": "linux/cpp/time-tracker/main.cpp",
       "sha256": "100c887888499e25b2f63698938d306273149c5c341be3240976e2080929df40"
+    },
+    {
+      "path": "linux/dotnet/split-bill/Program.cs",
+      "sha256": "e69bed6faed3c8ca7159799f23eb2d8dc8a5a6fcaf52f65df237cb6802528787"
+    },
+    {
+      "path": "linux/dotnet/split-bill/README.md",
+      "sha256": "d4c5257dce3f31cd4ebed66da8495516596c97f0f327ca4dbd6eb4fbfd04e0a4"
+    },
+    {
+      "path": "linux/dotnet/split-bill/SplitBill.csproj",
+      "sha256": "5e6bce72ebab1fdef74c46ca96162ce86f113cd50d0c942204d9694152d44848"
+    },
+    {
+      "path": "linux/dotnet/split-bill/app.css",
+      "sha256": "c2a3deadb15942b45d16b5eb1acb74e666443b2306b010e41bddb170ebfe4df0"
+    },
+    {
+      "path": "linux/dotnet/split-bill/bosun.capt",
+      "sha256": "d9629b7330f0f4ede8a8f781dca180425ae06a3cc240635069aee5d050ab467e"
+    },
+    {
+      "path": "linux/dotnet/split-bill/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/dotnet/split-bill/gritpack.toml",
+      "sha256": "17b9b103cb88818ff22542c82f83880ad51a515538b01b49b397368abe38a813"
+    },
+    {
+      "path": "linux/dotnet/split-bill/nuget.config",
+      "sha256": "8473a14a16f025de564be26e4ba04522d582f9a231b48637db4b99b697976e90"
+    },
+    {
+      "path": "linux/dotnet/split-bill/page.xml",
+      "sha256": "6ca5617427861fcb7304d7b86fe34529c10b3580fb540010577a2f76159937df"
     },
     {
       "path": "linux/dotnet/time-tracker/Check.cs",
@@ -1615,6 +1923,42 @@
     {
       "path": "linux/dotnet/time-tracker/page.xml",
       "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "linux/oberon/split-bill/README.md",
+      "sha256": "3bc5b7edabfd6295bb3bc40a98456b73c582f9aebf5539b1e0a599b6bb7574ba"
+    },
+    {
+      "path": "linux/oberon/split-bill/bosun.capt",
+      "sha256": "fd6d2f03531e74b229ed07f3ce69ba7be6067c55d475a856eda07f394843d26a"
+    },
+    {
+      "path": "linux/oberon/split-bill/gritpack.lock",
+      "sha256": "80eb6961d85a5aeaa260c2a3569af1ef2b89f963ddc4a4b1478cb2c66b502286"
+    },
+    {
+      "path": "linux/oberon/split-bill/gritpack.toml",
+      "sha256": "f50b09f544310a796e9ab426b7032a6814308ba127f3c0954a5a33b6a76dd314"
+    },
+    {
+      "path": "linux/oberon/split-bill/oberon.toml",
+      "sha256": "a48c29af3965f53c46cdba0e0b3068c56d1b24c7e63942e233e33f73f97c9866"
+    },
+    {
+      "path": "linux/oberon/split-bill/page/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "linux/oberon/split-bill/page/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "linux/oberon/split-bill/src/Main.ob",
+      "sha256": "513ce2bd46e56d9e8938b7132bc533685915e2e5aa29789515cdbb4be754d534"
+    },
+    {
+      "path": "linux/oberon/split-bill/src/Window.ob",
+      "sha256": "7fd3da497154a96d601acdecfd0f944acdad10eca363ef0a4ef7c3e55b06f65f"
     },
     {
       "path": "linux/oberon/time-tracker/README.md",
@@ -1667,6 +2011,46 @@
     {
       "path": "linux/oberon/time-tracker/src/Window.ob",
       "sha256": "4134456786b40db4ceaa6dab0abcc37638e25d4858f29b3d3d860081cda78a90"
+    },
+    {
+      "path": "linux/rust/split-bill/.cargo/config.toml",
+      "sha256": "ee37d28b8d14567d536cf46efa64f1271373ee1f06238750d9e20b4a50cc6460"
+    },
+    {
+      "path": "linux/rust/split-bill/Cargo.lock",
+      "sha256": "eeff30772a557e84a95705cbe1bb7c8fc8e1c12cddaea5c2a4e1310d12d0a774"
+    },
+    {
+      "path": "linux/rust/split-bill/Cargo.toml",
+      "sha256": "a39edcf3b4995e1a10abaad69dd74c9738069f61457654e709584cfd47f5b994"
+    },
+    {
+      "path": "linux/rust/split-bill/README.md",
+      "sha256": "ead67300db377c2bff69456430a186b77037f40d5a51fdb6ad041cf7ec78496a"
+    },
+    {
+      "path": "linux/rust/split-bill/app.css",
+      "sha256": "c2a3deadb15942b45d16b5eb1acb74e666443b2306b010e41bddb170ebfe4df0"
+    },
+    {
+      "path": "linux/rust/split-bill/bosun.capt",
+      "sha256": "aad76e9297b54f6ede8edfe9549facdb8e961bfe9137d0b2471e4355cbe0d780"
+    },
+    {
+      "path": "linux/rust/split-bill/gritpack.lock",
+      "sha256": "537ed02714a4bb346278ee7d2f8a180eac02fd7d0c71c82f3b5ed806fc0cd398"
+    },
+    {
+      "path": "linux/rust/split-bill/gritpack.toml",
+      "sha256": "0d1b414d0bf9bbd97cb2b766963661fc7f9b6c2080791b3e4681eaccb33fc52e"
+    },
+    {
+      "path": "linux/rust/split-bill/page.xml",
+      "sha256": "6ca5617427861fcb7304d7b86fe34529c10b3580fb540010577a2f76159937df"
+    },
+    {
+      "path": "linux/rust/split-bill/src/main.rs",
+      "sha256": "d586a5e1292dc09453b0dd6808e022a955104dcbf0c28f35195d731df2061ce6"
     },
     {
       "path": "linux/rust/time-tracker/.cargo/config.toml",
@@ -2421,6 +2805,62 @@
       "sha256": "b31c44f7960ce496f2c3d16d9b2907a45ff6f8a4a2fc4703d3186f83c24382a0"
     },
     {
+      "path": "macos/c/recipe-box/README.md",
+      "sha256": "bf2cf458113d31cce62570265605a6c8b0e98a639f7bf28afb79f0068317fe98"
+    },
+    {
+      "path": "macos/c/recipe-box/app.css",
+      "sha256": "3ad2ded0d2ee26207e7fa637a0096fec14eb212516114c8d99f02d8274e77e76"
+    },
+    {
+      "path": "macos/c/recipe-box/app.xhtml",
+      "sha256": "1cb64642a601a6b70091322246a4f6e864c107eae604742c4484515c27e6f4eb"
+    },
+    {
+      "path": "macos/c/recipe-box/bosun.capt",
+      "sha256": "1f2a871768993f9ed92a74f798fd52af778aba432ffc068ca47a3d20ef584e57"
+    },
+    {
+      "path": "macos/c/recipe-box/box.c",
+      "sha256": "0178e75999fecd1faecd35bbfe3e21340c3aca7f36f3e7989040739364b25f2c"
+    },
+    {
+      "path": "macos/c/recipe-box/box.h",
+      "sha256": "f9b480a8f730212158876ee0208de514c45c28cf713e34bb1a012686c3664bcb"
+    },
+    {
+      "path": "macos/c/recipe-box/check.c",
+      "sha256": "50988326007bbcc253fb4316d6b30128784acfe2b55c41aac094b607041f99f3"
+    },
+    {
+      "path": "macos/c/recipe-box/components/dish-art/dish-art.css",
+      "sha256": "404db15525c46a6cc89fda37935018c05ab3c9ebda4a1352318a348089df9f8e"
+    },
+    {
+      "path": "macos/c/recipe-box/components/dish-art/dish-art.xhtml",
+      "sha256": "66de959a3f1f3114237cad94ee345943d8f02a245f0a7af6717d05b7ac861413"
+    },
+    {
+      "path": "macos/c/recipe-box/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/recipe-box/gritpack.toml",
+      "sha256": "363aaaa0c634607ed85d6ca2b925ce272b8354f2c310e440d6182da0cd203488"
+    },
+    {
+      "path": "macos/c/recipe-box/main.c",
+      "sha256": "87e97a18015cb66f9695aede0a89ad842c5a377e245f452c95f22fa1e05cfca1"
+    },
+    {
+      "path": "macos/c/recipe-box/recipes.c",
+      "sha256": "ca24651c2346f46985674da1e6be280a944adf90ca2950477d52eb3354e4e90b"
+    },
+    {
+      "path": "macos/c/recipe-box/recipes.h",
+      "sha256": "3cba6263df8e8850281aa8a6b0526049b97a87565b47ffd510debfb8152415fb"
+    },
+    {
       "path": "macos/c/render/README.md",
       "sha256": "860c46e174b0a9f0fb44c8948d01c1ce81f45e7291cf60405184fc43981fb85b"
     },
@@ -2451,6 +2891,34 @@
     {
       "path": "macos/c/render/samples/wrong-style.xhtml",
       "sha256": "2970cdf12a4e1f5330942074390c7363d299935eea40bff2c64e7adbb639194d"
+    },
+    {
+      "path": "macos/c/split-bill/README.md",
+      "sha256": "068d5522add7e3e4113150cacd59a2f2fb77b1bd6349aeb855e981528dc6f296"
+    },
+    {
+      "path": "macos/c/split-bill/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "macos/c/split-bill/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "macos/c/split-bill/bosun.capt",
+      "sha256": "8ce988b3c542122dde1b156e0eb780ce7f3c529eeb280c14eb31ccd0a38c56e5"
+    },
+    {
+      "path": "macos/c/split-bill/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/c/split-bill/gritpack.toml",
+      "sha256": "4765d5e19204651ec462f0e51000f3795c855c2eeae409e743f445fbba78ca0f"
+    },
+    {
+      "path": "macos/c/split-bill/main.c",
+      "sha256": "2941ee5dad4861667a90b5d49d9575acaee36855f41d63f8342839f138eb8938"
     },
     {
       "path": "macos/c/time-tracker/README.md",
@@ -2609,6 +3077,34 @@
       "sha256": "9fb0fa43887c951a0bba13e65884282d1a3f4a774b6d6f168f99f7ba932ddd11"
     },
     {
+      "path": "macos/cpp/split-bill/README.md",
+      "sha256": "31497d1a3e2addf13cac656220b827f86e465916ebb70ef6a72a20fd21f703bd"
+    },
+    {
+      "path": "macos/cpp/split-bill/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "macos/cpp/split-bill/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "macos/cpp/split-bill/bosun.capt",
+      "sha256": "b4a97e120cc6644d6c51a8834afac3d4dadffba98138110df7861612811ab495"
+    },
+    {
+      "path": "macos/cpp/split-bill/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/cpp/split-bill/gritpack.toml",
+      "sha256": "80b67c41dee3d32f61ee1e483df7556089c848cd81e2f418555d4553b2e3fc85"
+    },
+    {
+      "path": "macos/cpp/split-bill/main.cpp",
+      "sha256": "19159409ac754284b7e1301c124e67229d4b15d43d27b411888585e680f2ae03"
+    },
+    {
       "path": "macos/cpp/time-tracker/README.md",
       "sha256": "ef9d319d71784d94df76386c52ff92dfd925da520db759d3687954dd77a97886"
     },
@@ -2635,6 +3131,42 @@
     {
       "path": "macos/cpp/time-tracker/main.cpp",
       "sha256": "100c887888499e25b2f63698938d306273149c5c341be3240976e2080929df40"
+    },
+    {
+      "path": "macos/dotnet/split-bill/Program.cs",
+      "sha256": "e69bed6faed3c8ca7159799f23eb2d8dc8a5a6fcaf52f65df237cb6802528787"
+    },
+    {
+      "path": "macos/dotnet/split-bill/README.md",
+      "sha256": "4cdf0d2445ef4b78f516cc2a4da95f7f4d0fdca9b46c5dc3da7ebed0bed84ad2"
+    },
+    {
+      "path": "macos/dotnet/split-bill/SplitBill.csproj",
+      "sha256": "c26a7d171b9252b6ad1a19d5fc6609337cddb8727853b5f8901f74ed7c15f8f2"
+    },
+    {
+      "path": "macos/dotnet/split-bill/app.css",
+      "sha256": "c2a3deadb15942b45d16b5eb1acb74e666443b2306b010e41bddb170ebfe4df0"
+    },
+    {
+      "path": "macos/dotnet/split-bill/bosun.capt",
+      "sha256": "d9629b7330f0f4ede8a8f781dca180425ae06a3cc240635069aee5d050ab467e"
+    },
+    {
+      "path": "macos/dotnet/split-bill/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/dotnet/split-bill/gritpack.toml",
+      "sha256": "f7c852cea7389aca150b3711f0b7e43a0eb44e9b344de9e942c17af469fd6ac4"
+    },
+    {
+      "path": "macos/dotnet/split-bill/nuget.config",
+      "sha256": "8473a14a16f025de564be26e4ba04522d582f9a231b48637db4b99b697976e90"
+    },
+    {
+      "path": "macos/dotnet/split-bill/page.xml",
+      "sha256": "6ca5617427861fcb7304d7b86fe34529c10b3580fb540010577a2f76159937df"
     },
     {
       "path": "macos/dotnet/time-tracker/Check.cs",
@@ -2683,6 +3215,42 @@
     {
       "path": "macos/dotnet/time-tracker/page.xml",
       "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "macos/oberon/split-bill/README.md",
+      "sha256": "90ac8d467342eaa636ea8e0f70b0a8db756baa58bf61458d17d898a11652305c"
+    },
+    {
+      "path": "macos/oberon/split-bill/bosun.capt",
+      "sha256": "a351a62eb922c4b783435760df7ff3b1b7d82c953dd67a04534afc600f41ee9b"
+    },
+    {
+      "path": "macos/oberon/split-bill/gritpack.lock",
+      "sha256": "8dacba78998c3f748a8109143603334ec8ca8fb65ce4aa5a42fdd310ef4f7fb7"
+    },
+    {
+      "path": "macos/oberon/split-bill/gritpack.toml",
+      "sha256": "5ffda59bf825a569de6d791ad3f14789d76f454417ff6630e98b8e48b31b29e2"
+    },
+    {
+      "path": "macos/oberon/split-bill/oberon.toml",
+      "sha256": "0cd141c4a5c1f70aa3d7400b61445acd0659c73dc494fc7e411b75cb508aff81"
+    },
+    {
+      "path": "macos/oberon/split-bill/page/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "macos/oberon/split-bill/page/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "macos/oberon/split-bill/src/Main.ob",
+      "sha256": "dc06ed9398343fce4afe953fbb1024820d3be9b0dd1da99deea0dbf1a68b662b"
+    },
+    {
+      "path": "macos/oberon/split-bill/src/Window.ob",
+      "sha256": "7fd3da497154a96d601acdecfd0f944acdad10eca363ef0a4ef7c3e55b06f65f"
     },
     {
       "path": "macos/oberon/time-tracker/README.md",
@@ -2881,6 +3449,46 @@
       "sha256": "1e08eb688290b850d50863efe0ead2a63fde7fd6324834147792b9abdb6bcc12"
     },
     {
+      "path": "macos/rust/split-bill/.cargo/config.toml",
+      "sha256": "fad7b511b35f47308166437ddaa96e61520902de55f4708f9331cb76c6215a3e"
+    },
+    {
+      "path": "macos/rust/split-bill/Cargo.lock",
+      "sha256": "eeff30772a557e84a95705cbe1bb7c8fc8e1c12cddaea5c2a4e1310d12d0a774"
+    },
+    {
+      "path": "macos/rust/split-bill/Cargo.toml",
+      "sha256": "a39edcf3b4995e1a10abaad69dd74c9738069f61457654e709584cfd47f5b994"
+    },
+    {
+      "path": "macos/rust/split-bill/README.md",
+      "sha256": "094d123d5fedb37117c6bf13a263fcac02712735e9518e856941338d68917e3a"
+    },
+    {
+      "path": "macos/rust/split-bill/app.css",
+      "sha256": "c2a3deadb15942b45d16b5eb1acb74e666443b2306b010e41bddb170ebfe4df0"
+    },
+    {
+      "path": "macos/rust/split-bill/bosun.capt",
+      "sha256": "aad76e9297b54f6ede8edfe9549facdb8e961bfe9137d0b2471e4355cbe0d780"
+    },
+    {
+      "path": "macos/rust/split-bill/gritpack.lock",
+      "sha256": "b082b3a70281731d723ccd16ac6d508469141762b28f666000f6dab5664d5a1b"
+    },
+    {
+      "path": "macos/rust/split-bill/gritpack.toml",
+      "sha256": "ea31c3ea3773cac148bbef8d3f8666940aa20d3629de251649354a17990b4644"
+    },
+    {
+      "path": "macos/rust/split-bill/page.xml",
+      "sha256": "6ca5617427861fcb7304d7b86fe34529c10b3580fb540010577a2f76159937df"
+    },
+    {
+      "path": "macos/rust/split-bill/src/main.rs",
+      "sha256": "56d96a3a58e23a809464a52f3189fff900a49922342c9a9e02f7e48c82365e82"
+    },
+    {
       "path": "macos/rust/time-tracker/.cargo/config.toml",
       "sha256": "50ae6fff76d543123ef4c3c1494453aa82fd194824923965deabe976129ca211"
     },
@@ -3033,6 +3641,90 @@
       "sha256": "76638e755099dd8b0f45796168e7ace4e996a3e45240532e6fac6d198317aa56"
     },
     {
+      "path": "windows/c/recipe-box/README.md",
+      "sha256": "ca7c3f75d0c31b9632f8d94ce18eb8eaf1d68baea265ff8f4537d4b103b41875"
+    },
+    {
+      "path": "windows/c/recipe-box/app.css",
+      "sha256": "3ad2ded0d2ee26207e7fa637a0096fec14eb212516114c8d99f02d8274e77e76"
+    },
+    {
+      "path": "windows/c/recipe-box/app.xhtml",
+      "sha256": "1cb64642a601a6b70091322246a4f6e864c107eae604742c4484515c27e6f4eb"
+    },
+    {
+      "path": "windows/c/recipe-box/bosun.capt",
+      "sha256": "6ee0c80c8aa9725bd55c1ea1858ec5afe9f3a58e5b45a73e133ed15b277db444"
+    },
+    {
+      "path": "windows/c/recipe-box/box.c",
+      "sha256": "0178e75999fecd1faecd35bbfe3e21340c3aca7f36f3e7989040739364b25f2c"
+    },
+    {
+      "path": "windows/c/recipe-box/box.h",
+      "sha256": "f9b480a8f730212158876ee0208de514c45c28cf713e34bb1a012686c3664bcb"
+    },
+    {
+      "path": "windows/c/recipe-box/check.c",
+      "sha256": "50988326007bbcc253fb4316d6b30128784acfe2b55c41aac094b607041f99f3"
+    },
+    {
+      "path": "windows/c/recipe-box/components/dish-art/dish-art.css",
+      "sha256": "404db15525c46a6cc89fda37935018c05ab3c9ebda4a1352318a348089df9f8e"
+    },
+    {
+      "path": "windows/c/recipe-box/components/dish-art/dish-art.xhtml",
+      "sha256": "66de959a3f1f3114237cad94ee345943d8f02a245f0a7af6717d05b7ac861413"
+    },
+    {
+      "path": "windows/c/recipe-box/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/c/recipe-box/gritpack.toml",
+      "sha256": "b69bdfc8a27efce26fb678b152a7eedf79a12ee4184be235b3c37070a95e7db1"
+    },
+    {
+      "path": "windows/c/recipe-box/main.c",
+      "sha256": "b236cf93b0daf2a838576be7ded77033ea3586b7a39682c4bc3db60c1e813ce0"
+    },
+    {
+      "path": "windows/c/recipe-box/recipes.c",
+      "sha256": "ca24651c2346f46985674da1e6be280a944adf90ca2950477d52eb3354e4e90b"
+    },
+    {
+      "path": "windows/c/recipe-box/recipes.h",
+      "sha256": "3cba6263df8e8850281aa8a6b0526049b97a87565b47ffd510debfb8152415fb"
+    },
+    {
+      "path": "windows/c/split-bill/README.md",
+      "sha256": "87550b71f6b5c6873c01252088f7afd968f9af025a8aa48c6d8cdc46f080be17"
+    },
+    {
+      "path": "windows/c/split-bill/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "windows/c/split-bill/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "windows/c/split-bill/bosun.capt",
+      "sha256": "414f433c55433f743d5214dc32d513541d4c45490606fbaca9023239cbe8bdfe"
+    },
+    {
+      "path": "windows/c/split-bill/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/c/split-bill/gritpack.toml",
+      "sha256": "aa3fbdb9b77a0766a8211aff507aba8808706d997640b246e4750092f3e045b5"
+    },
+    {
+      "path": "windows/c/split-bill/main.c",
+      "sha256": "6e94cc15ce3ec2097527666828aeea167e3658c05efcfe33bdcb7fe6143b683e"
+    },
+    {
       "path": "windows/c/time-tracker/README.md",
       "sha256": "072a50d99fcca4fbc05f1b26acdce07b064b2368304e953669e32f4c79f660ae"
     },
@@ -3061,6 +3753,34 @@
       "sha256": "a8e5898ab8efdabb931d50ebba904303d9b7e94040ceeb743a49b5e11a568bc8"
     },
     {
+      "path": "windows/cpp/split-bill/README.md",
+      "sha256": "51eb2da1dac1b55ed0283202bd9f114f843b888c7543bd26ad3e8cab256b9470"
+    },
+    {
+      "path": "windows/cpp/split-bill/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "windows/cpp/split-bill/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "windows/cpp/split-bill/bosun.capt",
+      "sha256": "1c87780a1861f233042402e4091c3689f1aae966ca0c6978cda1970d9316365f"
+    },
+    {
+      "path": "windows/cpp/split-bill/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/cpp/split-bill/gritpack.toml",
+      "sha256": "f765a0db75d8b573b5061dce1bc7980c57ac31ea83f8a407a0f7c490dc03a920"
+    },
+    {
+      "path": "windows/cpp/split-bill/main.cpp",
+      "sha256": "fe7d66b49854847abb6ba71ee88b401f9e17b7bc7c8fb2e23bcfd11fc9e8712b"
+    },
+    {
       "path": "windows/cpp/time-tracker/README.md",
       "sha256": "46dc6cd6391582a597262d444a41c94da63f076c6737af78e58a7060c0c7e66c"
     },
@@ -3087,6 +3807,42 @@
     {
       "path": "windows/cpp/time-tracker/main.cpp",
       "sha256": "100c887888499e25b2f63698938d306273149c5c341be3240976e2080929df40"
+    },
+    {
+      "path": "windows/dotnet/split-bill/Program.cs",
+      "sha256": "e69bed6faed3c8ca7159799f23eb2d8dc8a5a6fcaf52f65df237cb6802528787"
+    },
+    {
+      "path": "windows/dotnet/split-bill/README.md",
+      "sha256": "71ceb40bf7a79ea6ff99f487bb65bc2e34e5d61e383bc2669f535387281e9060"
+    },
+    {
+      "path": "windows/dotnet/split-bill/SplitBill.csproj",
+      "sha256": "0ca48cc9fce61cf3115dbb2252f0b329c054540b887644eb74736a975cf4c1dd"
+    },
+    {
+      "path": "windows/dotnet/split-bill/app.css",
+      "sha256": "c2a3deadb15942b45d16b5eb1acb74e666443b2306b010e41bddb170ebfe4df0"
+    },
+    {
+      "path": "windows/dotnet/split-bill/bosun.capt",
+      "sha256": "d9629b7330f0f4ede8a8f781dca180425ae06a3cc240635069aee5d050ab467e"
+    },
+    {
+      "path": "windows/dotnet/split-bill/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/dotnet/split-bill/gritpack.toml",
+      "sha256": "ae810c02d550ce06cee0698cab3bf5768227119a06c8a29c629d7bf2956a0c71"
+    },
+    {
+      "path": "windows/dotnet/split-bill/nuget.config",
+      "sha256": "8473a14a16f025de564be26e4ba04522d582f9a231b48637db4b99b697976e90"
+    },
+    {
+      "path": "windows/dotnet/split-bill/page.xml",
+      "sha256": "6ca5617427861fcb7304d7b86fe34529c10b3580fb540010577a2f76159937df"
     },
     {
       "path": "windows/dotnet/time-tracker/Check.cs",
@@ -3135,6 +3891,46 @@
     {
       "path": "windows/dotnet/time-tracker/page.xml",
       "sha256": "2ac84a6a7b7af48f5ef896279015115e3747745927cd371358f0839609b5931b"
+    },
+    {
+      "path": "windows/oberon/split-bill/README.md",
+      "sha256": "05d971e693af7ab43eb0da30ecbecde1b23803d26a5fdb35a6366b89c8b9ea05"
+    },
+    {
+      "path": "windows/oberon/split-bill/bosun.capt",
+      "sha256": "fc9b49203afc9ffc7ca2f9347ee808dcb9ef9e3be65f0e38d132adc0e89ebf3d"
+    },
+    {
+      "path": "windows/oberon/split-bill/gritpack.lock",
+      "sha256": "cd6ba463922e524fc673ab392bb85e921f44a9617df10c70655bdde6e12ad296"
+    },
+    {
+      "path": "windows/oberon/split-bill/gritpack.toml",
+      "sha256": "d38b8b62949ad842a2b1c15ba3d79560fcf9730676edbbd30bdc0d0d07e54839"
+    },
+    {
+      "path": "windows/oberon/split-bill/page/app.css",
+      "sha256": "d7493a3640fba48898e12552b275fb83cd05ad22debd2cf243982ebe443bdfa3"
+    },
+    {
+      "path": "windows/oberon/split-bill/page/app.xhtml",
+      "sha256": "581c62de71c94acd97bab29dd041bfa3b743ca0c7866899f9becba6c50545831"
+    },
+    {
+      "path": "windows/oberon/split-bill/sdk/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/oberon/split-bill/sdk/gritpack.toml",
+      "sha256": "992e979fd52b1f915d61df7445660e234d4eee4642664536089f52a38314f1ba"
+    },
+    {
+      "path": "windows/oberon/split-bill/src/Main.ob",
+      "sha256": "cdc2c01169efbf39b22d60d906411bde0c6aa1bfa81f004daa9907e4d3427357"
+    },
+    {
+      "path": "windows/oberon/split-bill/src/Window.ob",
+      "sha256": "7fd3da497154a96d601acdecfd0f944acdad10eca363ef0a4ef7c3e55b06f65f"
     },
     {
       "path": "windows/oberon/time-tracker/README.md",
@@ -3191,6 +3987,46 @@
     {
       "path": "windows/oberon/time-tracker/src/Window.ob",
       "sha256": "4134456786b40db4ceaa6dab0abcc37638e25d4858f29b3d3d860081cda78a90"
+    },
+    {
+      "path": "windows/rust/split-bill/.cargo/config.toml",
+      "sha256": "e9565baf86d2474acdd115a92c552b356d630072043f217f58b9a83851ef66f2"
+    },
+    {
+      "path": "windows/rust/split-bill/Cargo.lock",
+      "sha256": "eeff30772a557e84a95705cbe1bb7c8fc8e1c12cddaea5c2a4e1310d12d0a774"
+    },
+    {
+      "path": "windows/rust/split-bill/Cargo.toml",
+      "sha256": "a39edcf3b4995e1a10abaad69dd74c9738069f61457654e709584cfd47f5b994"
+    },
+    {
+      "path": "windows/rust/split-bill/README.md",
+      "sha256": "eab2b6df91d746fa21184eb00fa45c7e49ec8e5d760bdf24e281cae9c799c5ba"
+    },
+    {
+      "path": "windows/rust/split-bill/app.css",
+      "sha256": "c2a3deadb15942b45d16b5eb1acb74e666443b2306b010e41bddb170ebfe4df0"
+    },
+    {
+      "path": "windows/rust/split-bill/bosun.capt",
+      "sha256": "932f43c31ea295ec8d3270963f23e6a2e327f4aebda20e8f00cb597c5e8a4467"
+    },
+    {
+      "path": "windows/rust/split-bill/gritpack.lock",
+      "sha256": "f35257698ea5ea73e8e09d1aa21aa6723e10625bdd5883a1aaba0aae1f373085"
+    },
+    {
+      "path": "windows/rust/split-bill/gritpack.toml",
+      "sha256": "5a5e056d0f1c97243cc5cc59e46ae0f4365b0ced03e238eec998c28c9cad9699"
+    },
+    {
+      "path": "windows/rust/split-bill/page.xml",
+      "sha256": "6ca5617427861fcb7304d7b86fe34529c10b3580fb540010577a2f76159937df"
+    },
+    {
+      "path": "windows/rust/split-bill/src/main.rs",
+      "sha256": "eb1ff57e726ae556398d3389e18846c854b22ee9dba37ab43d501b68f79885c4"
     },
     {
       "path": "windows/rust/time-tracker/.cargo/config.toml",

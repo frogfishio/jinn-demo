@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# The libraries this program is linked with. Oberon adds the static libjinn of
+# the same package by itself.
+[link.x86_64-unknown-linux-gnu]
+system = true
+sdk = ["jinn-sdk:sdk/lib/libjinn_window.a"]

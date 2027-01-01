@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# Where Cargo finds the crate. No account is needed.
+[registries.gritpack]
+index = "sparse+https://cargo.gritpack.org/cargo/index/"
+
+# Where the crate finds the SDK that `gritpack sync` installed.
+[env]
+JINN_SDK_DIR = { value = "packages/jinn-sdk/aarch64-apple-darwin", relative = true }

@@ -1,0 +1,21 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>split-bill</AssemblyName>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Installed by `gritpack sync`. -->
+    <JinnSdk>packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk</JinnSdk>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Jinn" Version="[1.0.4]" />
+    <!-- The page, the fonts and the Jinn libraries go next to the program. -->
+    <None Include="page.xml;app.css" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(JinnSdk)/share/jinn/fonts/NotoSans-Regular.ttf;$(JinnSdk)/share/jinn/fonts/NotoSans-Bold.ttf" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(JinnSdk)/lib/libjinn.so;$(JinnSdk)/lib/libjinn_window.so" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

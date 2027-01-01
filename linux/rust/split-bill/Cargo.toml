@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+[package]
+name = "split-bill"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+jinn-rs = { version = "=1.0.4", registry = "gritpack", features = ["static", "window"] }

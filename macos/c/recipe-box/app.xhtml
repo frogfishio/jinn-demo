@@ -1,0 +1,146 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- The whole screen, for desktop and phone. The program changes the state at
+     the top; whatever shows that state follows. -->
+<main xmlns="jinn:document:1" xmlns:j="jinn:build:1" id="app" class="kit-page box" j:class-is-open="open" style="padding: {{ inset_top }}px {{ inset_right }}px {{ inset_bottom }}px {{ inset_left }}px">
+  @style("app.css")
+  @type card { id: int, title: text, note: text, art: text }
+  @type ingredient { id: int, amount: text, name: text }
+  @type step { id: int, text: text }
+  @type item { id: int, text: text, done: bool }
+
+  @state cards: list of card
+  @state query: text = ""
+  @state favourites: bool = false
+  @state view: text = "recipe"
+  @state open: bool = false
+
+  @state chosen: int = 0
+  @state title: text = ""
+  @state art: text = "pot"
+  @state minutes: int = 0
+  @state serves: int = 1
+  @state favourite: bool = false
+  @state ingredients: list of ingredient
+  @state steps: list of step
+  @state deleting: bool = false
+
+  @state shopping: list of item
+  @state to_buy: int = 0
+  @state status: text = ""
+
+  @state new_title: text = ""
+  @state new_serves: text = "4"
+  @state new_ingredients: text = ""
+  @state new_steps: text = ""
+  @state title_error: text = ""
+  @state serves_error: text = ""
+  @state amounts_error: text = ""
+
+  {{-- What a phone's bars and keyboard cover, in CSS px. 0 on a desktop. --}}
+  @state inset_top: float = 0.0
+  @state inset_right: float = 0.0
+  @state inset_bottom: float = 0.0
+  @state inset_left: float = 0.0
+
+  <nav class="side" aria-label="Recipes">
+    <header class="side__top">
+      <div class="bar">
+        <h1 class="grow">Recipe box</h1>
+        <kit-button id="new" size="small" j:on-press="new_recipe">New</kit-button>
+      </div>
+      <input id="query" class="field__input" type="search" aria-label="Find a recipe" placeholder="Title or ingredient" autocomplete="off" j:bind-value="query" j:on-input="find"/>
+      <div class="bar">
+        <div id="all" class="bar"><kit-chip selected="{{ !favourites }}" j:on-press="show_all">All</kit-chip></div>
+        <div id="favourites" class="bar"><kit-chip selected="{{ favourites }}" j:on-press="show_favourites">Favourites</kit-chip></div>
+      </div>
+    </header>
+    <ul id="cards" class="recipes">
+      @if (cards.len == 0) {<li class="empty">No recipe here matches.</li>}
+      @for (card of cards) key (card.id) {
+        <li>
+          <button type="button" id="{{ 'card-' + card.id }}" class="recipe" j:class-is-chosen="view == 'recipe' &amp;&amp; chosen == card.id" j:on-activate="choose(card.id)">
+            <span class="recipe__art"><dish-art art="{{ card.art }}"/></span>
+            <span class="recipe__text"><span class="recipe__title">{{ card.title }}</span><span class="muted">{{ card.note }}</span></span>
+          </button>
+        </li>
+      }
+    </ul>
+    <footer class="side__end">
+      <button type="button" id="shopping" class="recipe" j:class-is-chosen="view == 'shopping'" j:on-activate="show_shopping">
+        <span class="recipe__title grow">Shopping list</span>
+        <span id="to-buy" class="count" hidden="{{ to_buy == 0 }}">{{ to_buy }}</span>
+      </button>
+    </footer>
+  </nav>
+
+  <section id="page" class="page">
+    <div class="back"><kit-button id="back" variant="plain" icon="‹" j:on-press="back">Recipes</kit-button></div>
+    @if (view == "recipe" &amp;&amp; chosen == 0) {
+      <p class="empty">Choose a recipe, or write a new one.</p>
+    } @else if (view == "recipe") {
+      <div class="sheet">
+        <header class="dish">
+          <div class="dish__art"><dish-art art="{{ art }}"/></div>
+          <div class="grow">
+            <h2 id="title">{{ title }}</h2>
+            @if (minutes &gt; 0) {<p class="muted">{{ minutes }} minutes</p>}
+          </div>
+        </header>
+        <div class="bar wrap">
+          <kit-stepper id="serves" label="Serves" value="{{ '' + serves }}" can_decrease="{{ serves &gt; 1 }}" can_increase="{{ serves &lt; 24 }}" j:on-step="change_serves"/>
+          <span class="grow"/>
+          <div id="favourite" class="bar"><kit-chip selected="{{ favourite }}" j:on-press="toggle_favourite">Favourite</kit-chip></div>
+        </div>
+        <div class="columns">
+          <section class="ingredients">
+            <h3>Ingredients</h3>
+            <ul>
+              @for (i of ingredients) key (i.id) {
+                <li><strong id="{{ 'amount-' + i.id }}" class="amount">{{ i.amount }}</strong><span>{{ i.name }}</span></li>
+              }
+            </ul>
+            <kit-button id="buy" variant="primary" j:on-press="buy">Add to shopping list</kit-button>
+            <p id="status" class="muted" role="status">{{ status }}</p>
+          </section>
+          <section class="method">
+            <h3>Method</h3>
+            <ol>
+              @for (s of steps) key (s.id) {<li><span class="number">{{ s.id }}</span><span>{{ s.text }}</span></li>}
+            </ol>
+            <kit-button id="delete" variant="plain" size="small" j:on-press="ask_delete">Delete recipe…</kit-button>
+          </section>
+        </div>
+      </div>
+    } @else if (view == "shopping") {
+      <div class="sheet">
+        <h2>Shopping list</h2>
+        @if (shopping.len == 0) {<p class="muted">Nothing to buy. Open a recipe and add its ingredients.</p>}
+        <div class="items">
+          @for (item of shopping) key (item.id) {
+            <div class="items__row" j:class-is-done="item.done"><kit-checkbox id="{{ 'item-' + item.id }}" label="{{ item.text }}" checked="{{ item.done }}" j:on-change="tick(item.id, event.checked)"/></div>
+          }
+        </div>
+        @if (shopping.len &gt; 0) {<div class="bar"><kit-button id="clear" j:on-press="clear_done" disabled="{{ to_buy == shopping.len }}">Remove what is ticked</kit-button></div>}
+      </div>
+    } @else {
+      <div class="sheet">
+        <h2>New recipe</h2>
+        <kit-text-field id="new-title" label="Title" value="{{ new_title }}" maxlength="60" error="{{ title_error }}"/>
+        <div class="short"><kit-text-field id="new-serves" label="Serves" value="{{ new_serves }}" input_mode="numeric" error="{{ serves_error }}"/></div>
+        <kit-textarea id="new-ingredients" label="Ingredients, one on each line" placeholder="200 g flour" rows="5" value="{{ new_ingredients }}" error="{{ amounts_error }}"/>
+        <kit-textarea id="new-steps" label="Method, one step on each line" rows="5" value="{{ new_steps }}"/>
+        <div class="bar">
+          <kit-button id="save" variant="primary" j:on-press="save_recipe">Save recipe</kit-button>
+          <kit-button id="cancel" j:on-press="back">Cancel</kit-button>
+        </div>
+      </div>
+    }
+  </section>
+
+  <kit-dialog id="delete-dialog" title="Delete this recipe?" open="{{ deleting }}" j:on-close="keep">
+    <p>“{{ title }}” will be removed from your recipe box.</p>
+    <kit-button id="keep" j:slot="actions" j:on-press="keep">Keep it</kit-button>
+    <kit-button id="confirm-delete" j:slot="actions" variant="destructive" j:on-press="delete_recipe">Delete</kit-button>
+  </kit-dialog>
+</main>

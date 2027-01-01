@@ -7,6 +7,23 @@ and CSS; Jinn lays them out, draws them and handles input. One code base runs
 on macOS, Linux, Windows, Android and iPhone, with no browser and no scripting
 runtime inside your app.
 
+![Recipe box: the servings change every amount, two recipes make one shopping list, a search, dark mode, and the same app at the width of a phone](docs/images/recipe-box.gif)
+
+**This is one app, [recipe box](#one-app-on-five-systems), and its whole screen is 146 lines of
+markup.** The same screen, buttons and recipes run on a Mac, Linux, Windows, Android
+and iPhone. This is all the code behind **+** and **−**:
+
+```c
+void app_on_change_serves(app *page, void *book, int64_t direction) {
+  app_set_serves(page, app_serves(page) + direction);
+  show_ingredients(page, book_find(book, (int)app_chosen(page)));
+}
+```
+
+It changes the state, and the screen follows. *(The recording was drawn by the app
+itself, frame by frame; only the pointer was added.)*
+
+
 - **A full component kit.** 118 ready-made components, from buttons and forms to
   calendars, tabs and resizable workspaces, in eight themes, light and dark.
 - **Any language that can call C.** The examples here are in C, C++, Rust, C#
@@ -26,11 +43,11 @@ runtime inside your app.
 | ![Trip planner: activity cards, filter chips and a packing list](docs/images/trip-planner.png) | ![Workshop sign-up: a form with a booking summary](docs/images/workshop-signup.png) |
 | ![Home climate: rooms, temperatures and a heating schedule](docs/images/home-climate.png) | ![Guest check-in: a hotel front desk in Arabic, right to left](docs/images/guest-checkin.png) |
 | ![Component gallery in the cupertino theme, light](docs/images/gallery.png) | ![Component gallery in the cupertino theme, dark](docs/images/gallery-dark.png) |
-| ![Time tracker: a running clock and a timesheet, in a desktop window](docs/images/time-tracker.png) | |
+| ![Time tracker: a running clock and a timesheet, in a desktop window](docs/images/time-tracker.png) | ![Split the bill: a total, two sliders and what each person pays](docs/images/split-bill.png) |
 
 *Frames drawn by the examples in this repository.*
 
-This repository holds 84 small, complete programs written for the Jinn SDK: a
+This repository holds 104 small, complete programs written for the Jinn SDK: a
 guided course of 14 lessons, apps in C, C++, Rust, C# and Oberon, and phone
 apps for Android and iPhone. Each has its own README and builds on its own, all with SDK
 1.0.4.
@@ -59,20 +76,42 @@ Then, depending on what you want to build:
 | The C examples on macOS | A Mac with Apple silicon and Xcode's command-line tools (`xcode-select --install`) |
 | The C examples on Linux | An x86-64 machine with glibc 2.35 or later (Ubuntu 22.04, for example) and a C and C++ compiler (`cc`, `c++`) |
 | The Rust examples | A Mac with Apple silicon, the command-line tools above, and Rust with Clippy, installed by [rustup](https://rustup.rs) in its default place |
-| The time tracker, in C, C++, Rust, C# or Oberon | A Mac, Linux or Windows machine with a desktop. [Its READMEs](#a-desktop-app-with-a-window) have the details. |
+| The starter, the recipe box and the time tracker, in the languages listed for each | A Mac, Linux or Windows machine with a desktop. Their READMEs have the details. |
 | The Android apps | A Mac with Apple silicon, the Android SDK and NDK, a JDK, and Rust or the .NET SDK for the apps in those languages. [android/](android/) has the details. |
 | The iPhone apps | A Mac with Apple silicon, Xcode, an iOS Simulator runtime, and Rust or the .NET SDK for the apps in those languages. [ios/](ios/) has the details. |
 
 ## Quick start
 
-On a Mac:
+Build a small desktop program and drag its sliders: **split a bill**. The whole screen
+is 15 lines of markup, and it updates itself:
+
+```xml
+<kit-text-field id="total" label="Total" value="{{ total }}" input_mode="decimal"/>
+<kit-slider id="tip" label="{{ 'Tip: ' + tip + '%' }}" value="{{ tip }}" maximum="30"/>
+<kit-slider id="people" label="{{ 'People: ' + people }}" value="{{ people }}" minimum="1" maximum="12"/>
+<p class="answer">Each pays <strong id="each">{{ each }}</strong></p>
+```
+
+The program reads `total`, `tip` and `people`, and sets `each`. That is the whole
+application; the rest opens the window. In Rust and C# the page is plain elements, and
+the program sets the texts itself.
+
+Pick your language and system:
+
+| | macOS | Linux | Windows |
+| --- | --- | --- | --- |
+| C | [macOS](macos/c/split-bill/) | [Linux](linux/c/split-bill/) | [Windows](windows/c/split-bill/) |
+| C++ | [macOS](macos/cpp/split-bill/) | [Linux](linux/cpp/split-bill/) | [Windows](windows/cpp/split-bill/) |
+| Rust | [macOS](macos/rust/split-bill/) | [Linux](linux/rust/split-bill/) | [Windows](windows/rust/split-bill/) |
+| C# | [macOS](macos/dotnet/split-bill/) | [Linux](linux/dotnet/split-bill/) | [Windows](windows/dotnet/split-bill/) |
+| Oberon | [macOS](macos/oberon/split-bill/) | [Linux](linux/oberon/split-bill/) | [Windows](windows/oberon/split-bill/) |
+
+For C on a Mac:
 
 ```sh
 git clone https://github.com/frogfishio/jinn-demo.git
-cd jinn-demo/macos/c/hello-c
+cd jinn-demo/macos/c/split-bill
 ```
-
-On Linux the folder is `jinn-demo/linux/c/hello-c`; the commands are the same.
 
 ### Before your first build
 
@@ -99,57 +138,55 @@ what it is waiting for.
 ### Build and run
 
 ```sh
-bosun sync build
+bosun sync build run
 ```
 
-`sync` downloads the SDK named in `gritpack.lock` into `packages/`. `build`
-compiles the page, builds the program, runs it and checks what it drew. On a
-Mac the program prints:
+`sync` downloads the packages named in `gritpack.lock` into `packages/`, `build` builds
+the program and `run` opens its window. Close the window to end it.
 
-```
-jinn SDK 1.0.4 (build 003c0c557714)
-theme: cupertino / light (2 attribute ops)
-name: "Ada"
-frame: 400x300 written to build/hello-dynamic.ppm
-saved 2 times; all checks passed
-```
-
-The frame is an image file. To look at it on a Mac:
+Every other example builds the same way, in its folder, after its own
+`gritpack sync --frozen`. Its README says how to use it:
 
 ```sh
-sips -s format png build/hello-dynamic.ppm --out build/hello.png
-open build/hello.png
+bosun sync build
 ```
-
-Every example builds the same way, in its folder: `gritpack sync --frozen` the
-first time, then `bosun sync build`.
 
 ### Without Bosun
 
 A `bosun.capt` file is a list of ordinary commands, so you can run them
-yourself. For `macos/c/hello-c`, from its folder:
+yourself. For `macos/c/split-bill`, from its folder:
 
 ```sh
 gritpack sync --frozen
 SDK=packages/jinn-sdk/aarch64-apple-darwin
 $SDK/bin/jinnc build app.xhtml --target c --out build/gen --components $SDK/sdk/share/jinn/components
 cc -std=c99 -I $SDK/sdk/include -I build/gen main.c build/gen/app.c \
-  -L $SDK/sdk/lib -ljinn -Wl,-rpath,"$PWD/$SDK/sdk/lib" -o build/hello
-build/hello $SDK/sdk/share/jinn/fonts build/hello-dynamic.ppm
+  -L $SDK/sdk/lib -ljinn_window -ljinn -Wl,-rpath,"$PWD/$SDK/sdk/lib" -o build/split-bill
+build/split-bill
 ```
 
 ## The examples
 
-New to Jinn? Build `hello-c`, work through lessons 1 to 14 in order, then read
-the app closest to what you want to make. Coming from Rust, start with
-`hello-rust`.
+New to Jinn? Start with [split a bill](#quick-start) in your language, then read the
+[recipe box](#one-app-on-five-systems), one complete app for desktop and phone, or the
+[time tracker](#a-desktop-app-with-a-window), a desktop app in five languages. The 14
+lessons in C take one idea at a time.
 
-To see an application with a window, start with the
-[time tracker](#a-desktop-app-with-a-window). The other desktop examples open no
-window. Each one plays a scripted session of clicks, typing and key presses, draws
-every step in memory, checks the result and writes the frames as image files. That
-is why they run the same way at a desk and on a build server. The Android and iPhone examples are real apps with
-a screen and touch input.
+The other desktop examples open no window. Each one plays a scripted session of clicks,
+typing and key presses, draws every step in memory, checks the result and writes the
+frames as image files. That is why they run the same way at a desk and on a build
+server. The Android and iPhone examples are real apps with a screen and touch input.
+
+### One app on five systems
+
+The recipe box has a list and a page beside it, a search, a form that checks what you
+type, a dialog, dark mode, a phone layout and a saved file. It is written in C and meant to be
+read: start with `app.xhtml`, then `box.c`.
+
+| | |
+| --- | --- |
+| Desktop | [macOS](macos/c/recipe-box/) · [Linux](linux/c/recipe-box/) · [Windows](windows/c/recipe-box/) |
+| Phone, with a host in C++ | [Android](android/cpp/recipe-box/) · [iPhone](ios/cpp/recipe-box/) |
 
 ### A desktop app with a window
 
@@ -196,7 +233,7 @@ section, one idea at a time.
 
 | Example | What it is | Source |
 | --- | --- | --- |
-| hello-c | The C quick start: one page, two components | [macOS](macos/c/hello-c/) · [Linux](linux/c/hello-c/) |
+| hello-c | One page, two components, drawn without a window | [macOS](macos/c/hello-c/) · [Linux](linux/c/hello-c/) |
 | trip-planner | A weekend away: activity cards, filter chips, a packing list | [macOS](macos/c/trip-planner/) · [Linux](linux/c/trip-planner/) |
 | workshop-signup | A registration form with a live booking summary | [macOS](macos/c/workshop-signup/) · [Linux](linux/c/workshop-signup/) |
 | home-climate | Heating for a flat, room by room: sliders, ranges, schedules | [macOS](macos/c/home-climate/) · [Linux](linux/c/home-climate/) |
@@ -214,13 +251,13 @@ section, one idea at a time.
 
 These use the `jinn-rs` crate. The crate supports macOS on Apple silicon, Linux
 on x86-64, Windows on x64, Android on arm64 and the iPhone; these five examples
-are set up for macOS and tested there. The time tracker above is set up for all
-three desktops, and the stock count below for both phones. `jinnc` does not
+are set up for macOS and tested there. The starter and the time tracker above are
+set up for all three desktops, and the stock count below for both phones. `jinnc` does not
 generate Rust, so they build their screens from plain elements.
 
 | Example | What it is |
 | --- | --- |
-| [hello-rust](macos/rust/hello-rust/) | The Rust quick start |
+| [hello-rust](macos/rust/hello-rust/) | A first page, drawn without a window |
 | [todo-rs](macos/rust/todo-rs/) | A to-do list: one patch per batch of input |
 | [notebook](macos/rust/notebook/) | Notes at the keyboard: selection, cut and paste |
 | [guest-checkin](macos/rust/guest-checkin/) | A front desk form with validation |

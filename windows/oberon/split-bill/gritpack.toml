@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+[package]
+name = "jinn-demo-oberon-split-bill"
+version = "0.1.0"
+dialect = "oberon/07z"
+encoding = "source/utf8"
+description = "Jinn example in Oberon: split a bill, in a window"
+license = "MIT"
+files = []
+
+[dependencies]
+"oberon" = { version = "=1.4.1", dialect = "native/executable", target = "x86_64-pc-windows-msvc" }
+"@oberon/jinn" = "=1.0.0"
+"@oberon/stdlib" = "=1.1.0"

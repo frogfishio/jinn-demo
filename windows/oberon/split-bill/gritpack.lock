@@ -1,0 +1,39 @@
+lock_version = 4
+roots = [
+    "@oberon/jinn",
+    "@oberon/stdlib",
+    "oberon",
+]
+
+[[packages]]
+name = "@oberon/jinn"
+version = "1.0.0"
+dialect = "oberon/07z"
+encoding = "source/utf8"
+storage_id = "01MAD0JHC9ESHRTRM0PS2XJTK2"
+capsule_sha256 = "8727efa425859695ca1575e89076e8ac2ac6fd35693a0554357aaa8b41fec8eb"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages]]
+name = "@oberon/stdlib"
+version = "1.1.0"
+dialect = "oberon/07z"
+encoding = "source/utf8"
+storage_id = "01MAXB8G62EBRA9ZJ982W4FX83"
+capsule_sha256 = "7c233594b0a18acf81682c418365b8905cdc2f12eccd77e81b0503175aad6d89"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []
+
+[[packages]]
+name = "oberon"
+version = "1.4.1"
+dialect = "native/executable"
+target = "x86_64-pc-windows-msvc"
+storage_id = "01MB2D5ZX8FGGTY4WDXQ0QV1PA"
+capsule_sha256 = "b62614d8ea09241f9ab3a2c969b305766fcc3781fbfca83373ac445f353a3adc"
+source = "registry"
+source_server = "https://get.gritpack.org:443"
+dependencies = []

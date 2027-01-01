@@ -1,0 +1,105 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; `bosun sync build run`: install the locked jinn SDKs, build the app for the
+;; iOS Simulator, install it in the booted simulator and launch it.
+;; Xcode's tools are the ones xcode-select names.
+
+module RecipeBoxCppIos::Bosun.
+
+use Bosun::Tasks.
+
+;; Two builds of jinn-sdk come only from gritpack.lock, installed under
+;; packages/jinn-sdk/: this Mac's for jinnc and the check, the iOS Simulator one for libjinn.a.
+export sync -> Text [
+  synced := run named: "Install the locked jinn SDKs" program: "gritpack"
+    args: #( "sync", "--frozen", "--target", "aarch64-apple-ios-sim" ).
+  verified := run named: "Verify installed packages" program: "gritpack"
+    args: #( "verify" ) after: #( "Install the locked jinn SDKs" ).
+  ret "See sync and verify verdicts".
+].
+
+;; Page to C with the host SDK's jinnc; the check on this Mac; the C, C++ and
+;; Objective-C++ compiled for the simulator and linked with the simulator SDK's
+;; libjinn.a into the app bundle, with its Info.plist and fonts. A failed step
+;; skips what depends on it.
+export build -> Text [
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/aarch64-apple-darwin/bin/jinnc"
+    args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
+             "--components", "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/components" ).
+  hostPage := run named: "cc: app.c for the check" program: "cc"
+    args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "-c", "build/gen/app.c", "-o", "build/check-app.o" )
+    after: #( "jinnc: app.xhtml to C" ).
+  hostBox := run named: "cc: box.c for the check" program: "cc"
+    args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "-c", "box.c", "-o", "build/check-box.o" )
+    after: #( "jinnc: app.xhtml to C" ).
+  hostRecipes := run named: "cc: recipes.c for the check" program: "cc"
+    args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "-c", "recipes.c", "-o", "build/check-recipes.o" )
+    after: #( "jinnc: app.xhtml to C" ).
+  hostCheck := run named: "c++: the check" program: "c++"
+    args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-darwin/sdk/include", "-I", "build/gen",
+             "check.cpp", "screen.cpp", "build/check-app.o", "build/check-box.o", "build/check-recipes.o",
+             "-L", "packages/jinn-sdk/aarch64-apple-darwin/sdk/lib", "-ljinn",
+             "-Wl,-rpath,@executable_path/../packages/jinn-sdk/aarch64-apple-darwin/sdk/lib", "-o", "build/check" )
+    after: #( "cc: app.c for the check", "cc: box.c for the check", "cc: recipes.c for the check" ).
+  played := run named: "check: cook and shop, on this Mac" program: "build/check"
+    args: #( "packages/jinn-sdk/aarch64-apple-darwin/sdk/share/jinn/fonts", "build/check.txt" )
+    after: #( "c++: the check" ).
+  objDir := run named: "mkdir: build/obj" program: "mkdir" args: #( "-p", "build/obj" ).
+  appDir := run named: "mkdir: build/RecipeBox.app/fonts" program: "mkdir"
+    args: #( "-p", "build/RecipeBox.app/fonts" ).
+  appC := run named: "cc: app.c" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang", "-target", "arm64-apple-ios15.0-simulator",
+             "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/include", "-I", "build/gen",
+             "-c", "build/gen/app.c", "-o", "build/obj/app.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: build/obj" ).
+  boxC := run named: "cc: box.c" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang", "-target", "arm64-apple-ios15.0-simulator",
+             "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/include", "-I", "build/gen",
+             "-c", "box.c", "-o", "build/obj/box.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: build/obj" ).
+  recipesC := run named: "cc: recipes.c" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang", "-target", "arm64-apple-ios15.0-simulator",
+             "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/include", "-I", "build/gen",
+             "-c", "recipes.c", "-o", "build/obj/recipes.o" )
+    after: #( "jinnc: app.xhtml to C", "mkdir: build/obj" ).
+  linked := run named: "c++: build/RecipeBox.app/RecipeBox" program: "xcrun"
+    args: #( "--sdk", "iphonesimulator", "clang++", "-target", "arm64-apple-ios15.0-simulator",
+             "-std=c++17", "-fobjc-arc", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-I", "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/include", "-I", "build/gen",
+             "main.mm", "screen.cpp", "build/obj/app.o", "build/obj/box.o", "build/obj/recipes.o",
+             "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/lib/libjinn.a",
+             "-framework", "UIKit", "-framework", "QuartzCore", "-framework", "CoreGraphics",
+             "-framework", "Foundation",
+             "-o", "build/RecipeBox.app/RecipeBox" )
+    after: #( "cc: app.c", "cc: box.c", "cc: recipes.c", "mkdir: build/RecipeBox.app/fonts" ).
+  plist := run named: "Info.plist into the bundle" program: "plutil"
+    args: #( "-convert", "binary1", "-o", "build/RecipeBox.app/Info.plist", "Info.plist" )
+    after: #( "mkdir: build/RecipeBox.app/fonts" ).
+  fonts := run named: "Fonts into the bundle" program: "cp"
+    args: #( "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/share/jinn/fonts/NotoSans-Regular.ttf",
+             "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/share/jinn/fonts/NotoSans-Bold.ttf",
+             "packages/jinn-sdk/aarch64-apple-ios-sim/sdk/share/jinn/fonts/OFL.txt",
+             "build/RecipeBox.app/fonts/" )
+    after: #( "mkdir: build/RecipeBox.app/fonts" ).
+  ret "See jinnc, compile, link and bundle verdicts".
+].
+
+;; Install the built app in the booted simulator and launch it.
+export run -> Text [
+  installed := run named: "simctl: install RecipeBox.app" program: "xcrun"
+    args: #( "simctl", "install", "booted", "build/RecipeBox.app" ).
+  launched := run named: "simctl: launch" program: "xcrun"
+    args: #( "simctl", "launch", "booted", "io.frogfish.jinn-demo.cpp-recipe-box" )
+    after: #( "simctl: install RecipeBox.app" ).
+  ret "See install and launch verdicts".
+].

@@ -1,0 +1,107 @@
+(* SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft *)
+(* SPDX-License-Identifier: MIT *)
+MODULE Main;
+
+IMPORT App, C, Console := IO.Console, Fmt := Text.Fmt, J := Jinn.Api, Rt := Jinn.Rt,
+S := App.State, Text, Window;
+
+CONST
+  Fonts = "sdk/packages/jinn-sdk/x86_64-pc-windows-msvc/sdk/share/jinn/fonts";
+
+(* The application: read what the page holds, set the answer. *)
+PROCEDURE Split(page: App.Instance);
+VAR
+  total: REAL;
+  tip, people, at: INTEGER;
+  answer: STRING;
+  style: Fmt.Style;
+BEGIN
+  answer := "?";
+  IF (Text.ParseReal(S.Total(page), total, at) = 0) & (total >= 0.0) & (total < 1.0E9)
+  & (Text.ParseInt(S.Tip(page), tip, at) = 0) & (Text.ParseInt(S.People(page), people, at) = 0) THEN
+    total := total * FLT(100 + tip) / 100.0;
+    ASSERT(Fmt.Fixed(total / FLT(people), 2, style, answer) = Fmt.Ok)
+  END;
+  S.SetEach(page, answer)
+END Split;
+
+(* Everything below opens a window with the page in it. It stays the same when
+   the application grows. *)
+
+PROCEDURE Check(ok: BOOLEAN; what: STRING);
+VAR
+  ignored: INTEGER;
+BEGIN
+  IF ~ok THEN
+    ignored := Console.ErrorLine("split-bill: " + what + " failed");
+    ASSERT(FALSE)
+  END
+END Check;
+
+PROCEDURE FollowSystem(window, document: C.Pointer; page: App.Instance);
+VAR
+  scheme: STRING;
+  ops: INT32;
+BEGIN
+  scheme := "light";
+  IF Window.IsDark(window) THEN
+    scheme := "dark"
+  END;
+  Check(J.KitApplyTheme(document, App.Root(page), "auto", scheme, ops) = J.StatusOk, "the theme")
+END FollowSystem;
+
+PROCEDURE main(): INTEGER;
+VAR
+  renderer, document, window: C.Pointer;
+  page: App.Instance;
+  props: S.Props;
+  ids: Rt.Ids;
+  style, styleText, revision, bits: INTEGER;
+  happened: UINT32;
+  shown, handled: BOOLEAN;
+  event: STRING;
+BEGIN
+  renderer := J.RendererNew();
+  document := J.DocumentNew();
+  Check(J.KitLoadFonts(renderer, Fonts) = J.StatusOk, "loading the fonts");
+  Check(J.KitInstall(renderer) = J.StatusOk, "adding the icons");
+
+  Rt.IdsInit(ids, 1);
+  S.PropsNew(props);
+  page := App.New(ids, props, NIL);
+  Check(page # NIL, "making the page");
+  App.Mount(page, 0, 0);
+  Check(App.Flush(page, document, revision) = Rt.StatusOk, "showing the page");
+  style := Rt.IdsNext(ids);
+  styleText := Rt.IdsNext(ids);
+  Check(J.KitInstallStyle(document, App.Root(page), style, styleText) = J.StatusOk, "adding the style");
+
+  window := Window.Open("Split the bill", 380, 430, 0);
+  Check(window # NIL, "opening the window");
+  Check(Window.Attach(window, renderer, document) = Window.Ok, "filling the window");
+  FollowSystem(window, document, page);
+
+  (* The loop is yours: work out, draw, wait, and pass on what happened. *)
+  REPEAT
+    Split(page);
+    Check(App.Flush(page, document, revision) = Rt.StatusOk, "updating the page");
+    Check(Window.Present(window, shown) = Window.Ok, "drawing");
+    Check(Window.Poll(window, -1.0, happened) = Window.Ok, "waiting");
+    WHILE J.RendererPollEventJson(renderer, event) = J.StatusOk DO
+      handled := App.Dispatch(page, Text.Encode(event))
+    END;
+    bits := happened;
+    IF ODD(ASR(bits, Window.AppearanceBit)) THEN
+      FollowSystem(window, document, page)
+    END
+  UNTIL ODD(ASR(bits, Window.CloseBit));
+
+  Window.Free(window);
+  App.Free(page);
+  Rt.IdsFree(ids);
+  J.DocumentFree(document);
+  J.RendererFree(renderer)
+  RETURN 0
+END main;
+
+END Main.

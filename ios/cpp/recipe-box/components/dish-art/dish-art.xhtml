@@ -1,0 +1,67 @@
+<!-- SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- A component of this app: a drawing for a recipe, used as <dish-art art="soup"/>. -->
+<div xmlns:j="jinn:build:1" class="dish-art" aria-hidden="true">
+  @prop art: text
+  @if (art == "soup") {
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#f9d9cc"/>
+      <circle cx="32" cy="33" r="23" fill="#ffffff"/>
+      <circle cx="32" cy="33" r="18" fill="#d9482b"/>
+      <path d="M20 32 C24 24 31 40 36 31 C39 26 43 29 45 33" fill="none" stroke="#ffe9d6" stroke-width="3" stroke-linecap="round"/>
+      <path d="M30 24 C33 18 40 19 41 23 C38 27 33 27 30 24 Z" fill="#4c9a4a"/>
+      <path d="M27 42 C22 42 20 38 22 36 C26 36 28 39 27 42 Z" fill="#5fb05c"/>
+    </svg>
+  } @else if (art == "pancakes") {
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#fdeac0"/>
+      <ellipse cx="32" cy="50" rx="26" ry="6" fill="#ffffff"/>
+      <rect x="12" y="40" width="40" height="9" rx="4.5" fill="#c98235"/>
+      <rect x="13" y="32" width="38" height="9" rx="4.5" fill="#e0a04c"/>
+      <rect x="12" y="24" width="40" height="9" rx="4.5" fill="#c98235"/>
+      <path d="M14 25 C20 20 44 20 50 25 L48 29 L45 29 L45 38 C45 41 41 41 41 38 L41 30 L24 30 L24 35 C24 38 20 38 20 35 L20 29 Z" fill="#8a4a1d"/>
+      <rect x="27" y="16" width="11" height="8" rx="2" fill="#ffe27a"/>
+    </svg>
+  } @else if (art == "salad") {
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#d8ecd0"/>
+      <circle cx="20" cy="27" r="9" fill="#5fb05c"/>
+      <circle cx="33" cy="22" r="11" fill="#4c9a4a"/>
+      <circle cx="45" cy="28" r="9" fill="#7cc36b"/>
+      <circle cx="27" cy="29" r="6" fill="#d9482b"/>
+      <circle cx="40" cy="30" r="5" fill="#f2b632"/>
+      <path d="M9 32 L55 32 C55 45 46 53 32 53 C18 53 9 45 9 32 Z" fill="#ffffff"/>
+      <path d="M13 38 L51 38" stroke="#8fc3dc" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  } @else if (art == "curry") {
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#cfe0f1"/>
+      <circle cx="32" cy="32" r="23" fill="#2f5d86"/>
+      <circle cx="32" cy="32" r="18" fill="#e59a26"/>
+      <path d="M32 14 A18 18 0 0 0 32 50 C27 44 27 20 32 14 Z" fill="#fff8e8"/>
+      <circle cx="40" cy="26" r="3.5" fill="#f6cf7e"/>
+      <circle cx="43" cy="35" r="3.5" fill="#f6cf7e"/>
+      <circle cx="36" cy="41" r="3.5" fill="#f6cf7e"/>
+      <path d="M34 32 C36 27 41 28 41 31 C39 34 36 34 34 32 Z" fill="#4c9a4a"/>
+    </svg>
+  } @else if (art == "pasta") {
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#e6dcf2"/>
+      <circle cx="32" cy="33" r="23" fill="#ffffff"/>
+      <circle cx="32" cy="33" r="15" fill="#f2cd6a"/>
+      <circle cx="32" cy="33" r="11" fill="none" stroke="#d9a93c" stroke-width="2"/>
+      <circle cx="32" cy="33" r="6" fill="none" stroke="#d9a93c" stroke-width="2"/>
+      <circle cx="25" cy="27" r="4" fill="#d9482b"/>
+      <circle cx="40" cy="35" r="4" fill="#d9482b"/>
+      <path d="M30 40 C30 34 37 33 39 27 C32 26 27 33 30 40 Z" fill="#4c9a4a"/>
+    </svg>
+  } @else {
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#e3e3dc"/>
+      <rect x="6" y="31" width="52" height="6" rx="3" fill="#44546a"/>
+      <path d="M13 28 L51 28 L51 44 C51 49 48 52 43 52 L21 52 C16 52 13 49 13 44 Z" fill="#5b6f8c"/>
+      <path d="M12 27 C14 19 50 19 52 27 Z" fill="#44546a"/>
+      <circle cx="32" cy="18" r="3.5" fill="#44546a"/>
+    </svg>
+  }
+</div>

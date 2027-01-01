@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+[package]
+name = "jinn-demo-ios-cpp-recipe-box"
+version = "0.1.0"
+dialect = "cpp/c++17"
+description = "Jinn example for iPhone in C and C++: a recipe box for desktop and phone"
+license = "MIT"
+files = []
+
+[dependencies]
+"jinn-sdk" = { version = "=1.0.4", dialect = "native/sdk" }
