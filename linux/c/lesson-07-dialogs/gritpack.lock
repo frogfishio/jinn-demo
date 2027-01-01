@@ -3,11 +3,11 @@ roots = ["jinn-sdk"]
 
 [[packages]]
 name = "jinn-sdk"
-version = "1.0.0"
+version = "1.0.2"
 dialect = "native/sdk"
 target = "x86_64-unknown-linux-gnu"
-storage_id = "01MAC8E9FHECHR3V45CP05ZSYS"
-capsule_sha256 = "7febe1da8e5db33b78468e65ce626ce7d899821f384ff165a3b1a78db151f8ab"
+storage_id = "01MAHF90VPEKG86SXNV12178AG"
+capsule_sha256 = "774a7890de6565f9ffcab689b2938d0ed9400753ccf4900c3fd4138a00bdeea7"
 source = "registry"
 source_server = "https://gritpack.frogfish.io:443"
 dependencies = []

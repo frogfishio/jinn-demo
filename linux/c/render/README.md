@@ -90,8 +90,8 @@ errors, the light-versus-dark difference) are not expressed in `bosun.capt`.
 
 ```sh
 bosun sync build
-build/render-dynamic samples/hello.xhtml --fonts packages/jinn-sdk/sdk/share/jinn/fonts --out hello.ppm
-build/render-dynamic build/static/page.xhtml --fonts packages/jinn-sdk/sdk/share/jinn/fonts --theme cupertino --scheme dark --out page.ppm
+build/render-dynamic samples/hello.xhtml --fonts packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/fonts --out hello.ppm
+build/render-dynamic build/static/page.xhtml --fonts packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/fonts --theme cupertino --scheme dark --out page.ppm
 ```
 
 Everything the build writes goes to the ignored `build/` directory. To view a

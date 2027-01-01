@@ -1,0 +1,46 @@
+{
+  "assurance_state": "not-evaluated",
+  "candidate": "3472cda5fcdc-dirty",
+  "cases": [
+    {
+      "actual_exit": 0,
+      "args": [
+        "-c",
+        "exec bosun -C \"$OBSERVER_PROJECT_DIR\" linux"
+      ],
+      "expectation_met": true,
+      "expected_exit": 0,
+      "id": "builds-linux",
+      "inconclusive": false,
+      "inconclusive_exit": 2,
+      "inputs": [],
+      "predicates": [],
+      "stderr": "cases/builds-linux/stderr",
+      "stderr_sha256": "7d1ca2a6cc8f7ed34a487ad837eba7c4d45a5a9e72ce1688b0b4f20d9450055a",
+      "stdout": "cases/builds-linux/stdout",
+      "stdout_sha256": "587d9d011a949778fe7278e74c27eea4e80b030eaabc8bd46ecb797ae1718834",
+      "stop_reason": null
+    }
+  ],
+  "claim": "examples.builds-linux",
+  "format": "observer.observation/1",
+  "host": {
+    "architecture": "x86_64",
+    "os": "linux"
+  },
+  "passed_environment": {
+    "HOME": "~",
+    "PATH": "~/.frogfish/gritpack/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+  },
+  "project_dir": ".",
+  "recipe_sha256": "fa1b31b213ac14708a1a4dc9ae341d699e52adf8460a278d29a2d708d9782652",
+  "result": "pass",
+  "scope": "Local operational observation of a trusted executable. No readiness, sandbox or authenticated provenance claim.",
+  "statement": "Every Linux C example builds, runs and passes.",
+  "subject": {
+    "binary_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+    "retained": "subject/dash",
+    "source_path": "/usr/bin/dash",
+    "unchanged": true
+  }
+}

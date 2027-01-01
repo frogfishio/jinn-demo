@@ -1,0 +1,46 @@
+{
+  "assurance_state": "not-evaluated",
+  "candidate": "3472cda5fcdc-dirty",
+  "cases": [
+    {
+      "actual_exit": 1,
+      "args": [
+        "-c",
+        "exec bosun -C \"$OBSERVER_PROJECT_DIR\" package"
+      ],
+      "expectation_met": false,
+      "expected_exit": 0,
+      "id": "package",
+      "inconclusive": false,
+      "inconclusive_exit": 2,
+      "inputs": [],
+      "predicates": [],
+      "stderr": "cases/package/stderr",
+      "stderr_sha256": "0701dda08f7567a577b7ee07faa690d6e5abf4ac8bf016088be9e0e0cfb7fb32",
+      "stdout": "cases/package/stdout",
+      "stdout_sha256": "4ba0e8accdeb62ce6e6986979e1d6c3b58369738d9d8cf639ef8dabbfd9cb877",
+      "stop_reason": null
+    }
+  ],
+  "claim": "examples.package",
+  "format": "observer.observation/1",
+  "host": {
+    "architecture": "x86_64",
+    "os": "linux"
+  },
+  "passed_environment": {
+    "HOME": "/home/eldiablo",
+    "PATH": "/home/eldiablo/.frogfish/gritpack/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+  },
+  "project_dir": "/home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar",
+  "recipe_sha256": "41de0ddf6c68bc7f7ece2e3592b431b3cf11f04300635143459494d03f6a8a31",
+  "result": "fail",
+  "scope": "Local operational observation of a trusted executable. No readiness, sandbox or authenticated provenance claim.",
+  "statement": "Licence, files and pins are in order.",
+  "subject": {
+    "binary_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+    "retained": "subject/dash",
+    "source_path": "/usr/bin/dash",
+    "unchanged": true
+  }
+}

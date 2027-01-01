@@ -9,7 +9,7 @@ program (`main.c`).
 
 It shows the steps every component-based C program takes:
 
-- `jinnc build app.xhtml --target c --components packages/jinn-sdk/sdk/share/jinn/components`
+- `jinnc build app.xhtml --target c --components packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/components`
   turns the page and the Core components it uses (`kit-text-field`,
   `kit-button`) into `app.h` / `app.c`, read in place from the SDK;
 - the program defines the handler the page declares (`app_on_save`);

@@ -1,0 +1,25 @@
+{
+  "assurance_state": "not-evaluated",
+  "format": "observer.observation-suite-run/1",
+  "result": "fail",
+  "runs": [
+    {
+      "claim": "examples.package",
+      "error": null,
+      "evidence": "runs/01",
+      "exit_code": 1,
+      "recipe": "package.observation.toml",
+      "recipe_sha256": "41de0ddf6c68bc7f7ece2e3592b431b3cf11f04300635143459494d03f6a8a31",
+      "result": "fail"
+    },
+    {
+      "claim": "examples.public",
+      "error": null,
+      "evidence": "runs/02",
+      "exit_code": 1,
+      "recipe": "public.observation.toml",
+      "recipe_sha256": "0611e5f6392fb8941a11274eca59255ae60ed77b30d552fb909ad2ffdb23934b",
+      "result": "fail"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+;; SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+;; SPDX-License-Identifier: MIT
+;; The checks of the bar. Observer runs them (see README.md); each is also an
+;; ordinary task: `bosun package`, `bosun public`, `bosun linux`, `bosun macos`.
+;;
+;; A step that must find nothing is a `find` that prints what it found and
+;; then runs `false` on it, so the step fails and its log names the files.
+
+module JinnDemo::Bar.
+
+use Bosun::Tasks.
+
+;; The C examples, the same on every platform. `listed` fails when a
+;; platform's directory holds one that is not named here.
+examples of: Text -> List[Text] [
+  ret #( "components", "forms", "gallery", "guest-checkin", "hello-c", "home-climate",
+         "lesson-01-first-app", "lesson-02-actions", "lesson-03-text-entry", "lesson-04-choices",
+         "lesson-05-keyed-lists", "lesson-06-tabs", "lesson-07-dialogs", "lesson-08-numbers",
+         "lesson-09-sliders", "lesson-10-calendar", "lesson-11-suggestions", "lesson-12-workspace",
+         "lesson-13-theme-switching", "lesson-14-notes-app", "notebook", "phone-support-desk",
+         "render", "todo-c", "todo-rc", "trip-planner", "workshop-signup" ).
+].
+
+;; What `find` leaves out everywhere: version control, what a build writes,
+;; what Gritpack installs, and the records of Bosun and Observer.
+kept under: Text -> List[Text] [
+  ret #( "-not", "-path", "../.git/*", "-not", "-path", "*/packages/*", "-not", "-path", "*/build/*",
+         "-not", "-path", "*/target/*", "-not", "-path", "*/.bosun/*", "-not", "-path", "*/.gritpack/*",
+         "-not", "-path", "*/.observer/*", "-not", "-path", "*/recorded/*", "-not", "-path", "*/verdicts/*" ).
+].
+
+none found: Text -> List[Text] [ ret #( "-print", "-exec", "false", "{}", "+" ). ].
+
+plus a: List[Text] b: List[Text] -> List[Text] [
+  all := a.
+  b forEach: [ :x | all := all push: x ].
+  ret all.
+].
+
+;; Every example directory holds the file.
+holds file: Text -> BosunStep [
+  args := #( "..", "-mindepth", "3", "-maxdepth", "3", "-type", "d", "-not", "-path", "../.git/*", "-not", "-path", "../bar/*",
+             "!", "-exec", "test", "-f", ("{}/" append: file), ";" ).
+  ret run named: ("Every example has " append: file) program: "find" args: (plus a: args b: (none found: "")).
+].
+
+;; A `find` over files chosen by `which`, failing on each that `test` keeps.
+finds named: Text which: List[Text] test: List[Text] -> BosunStep [
+  args := plus a: which b: (kept under: "..").
+  args := plus a: args b: test.
+  args := plus a: args b: (none found: "").
+  ret run named: named program: "find" args: args.
+].
+
+;; Licence, files and pins.
+export package -> Text [
+  licence := run named: "LICENSE is MIT under the owner's name" program: "grep"
+    args: #( "-q", "Copyright (C) Alexander R. Croft", "../LICENSE" ).
+  mit := run named: "LICENSE is the MIT licence" program: "grep" args: #( "-q", "^MIT License", "../LICENSE" ).
+  sources := #( "..", "-type", "f", "(", "-name", "*.c", "-o", "-name", "*.h", "-o", "-name", "*.m", "-o", "-name", "*.rs",
+                "-o", "-name", "*.xhtml", "-o", "-name", "*.css", "-o", "-name", "*.md", "-o", "-name", "*.capt", ")" ).
+  spdx := finds named: "Every source file carries the MIT SPDX line" which: sources
+    test: #( "!", "-exec", "grep", "-q", "SPDX-License-Identifier: MIT", "{}", ";" ).
+  manifests := #( "..", "-type", "f", "-name", "gritpack.toml" ).
+  licensed := finds named: "Every manifest says MIT" which: manifests
+    test: #( "!", "-exec", "grep", "-q", "^license = \"MIT\"", "{}", ";" ).
+  pinned := finds named: "Every dependency is pinned at one exact version" which: manifests
+    test: #( "-exec", "grep", "-q", "{ version = \"[^=]", "{}", ";" ).
+  readme := holds file: "README.md".
+  tasks := holds file: "bosun.capt".
+  manifest := holds file: "gritpack.toml".
+  lock := holds file: "gritpack.lock".
+  ret "See the licence, source, manifest and example verdicts".
+].
+
+;; Nothing private, nothing banned.
+export public -> Text [
+  all := #( "..", "-type", "f", "-not", "-path", "../bar/*" ).
+  private := finds named: "No file names a private hub, profile or scope" which: all
+    test: #( "-exec", "grep", "-q", "-i", "-E",
+             "gritpack\\.frogfish\\.io|\"frogfish\"|profile `frogfish`|private (gritpack )?hub|@frogfish/", "{}", ";" ).
+  banned := finds named: "No shell script, Python file or makefile" which: all
+    test: #( "(", "-name", "*.sh", "-o", "-name", "*.py", "-o", "-name", "Makefile", "-o", "-name", "makefile",
+             "-o", "-name", "*.mk", "-o", "-name", "CMakeLists.txt", ")" ).
+  ret "See the private-name and banned-file verdicts".
+].
+
+;; Every example of one platform: named here, then `bosun sync build` in it.
+every platform: Text -> Text [
+  root := (("../" append: platform) append: "/c").
+  only := plus a: (List empty: Text) b: #( "-mindepth", "1", "-maxdepth", "1", "-type", "d" ).
+  (examples of: "c") forEach: [ :name | only := plus a: only b: #( "!", "-name", name ) ].
+  only := plus a: only b: (none found: "").
+  listed := run named: (("Every example of " append: platform) append: " is named in the bar") program: "find"
+    args: (plus a: (plus a: (List empty: Text) b: #( root )) b: only).
+  (examples of: "c") forEach: [ :name |
+    built := run named: ((platform append: "/c/") append: name) program: "bosun"
+      args: #( "-C", ((root append: "/") append: name), "--quiet", "sync", "build" ).
+  ].
+  ret "See each example's verdict".
+].
+
+;; Linux x86-64. On another host the first step cannot be judged, and so
+;; neither can the promise.
+export linux -> Text [
+  host := run named: "This host is Linux" program: "ldd" args: #( "--version" ).
+  (host passed) ifTrue: [ done := every platform: "linux". ].
+  ret "See each example's verdict".
+].
+
+;; macOS arm64.
+export macos -> Text [
+  host := run named: "This host is macOS" program: "sw_vers" args: #( "-productVersion" ).
+  (host passed) ifTrue: [ done := every platform: "macos". ].
+  ret "See each example's verdict".
+].

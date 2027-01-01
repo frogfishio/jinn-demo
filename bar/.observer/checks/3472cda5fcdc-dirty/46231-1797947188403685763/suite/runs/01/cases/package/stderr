@@ -1,0 +1,29 @@
+bosun package
+  RUN LICENSE is MIT under the owner's name; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/01-LICENSE-is-MIT-under-the-owner-s-name.log
+  RUN LICENSE is MIT under the owner's name  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/01-LICENSE-is-MIT-under-the-owner-s-name.log
+  LICENSE is MIT under the owner's name pass      0.0s  
+  RUN LICENSE is the MIT licence; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/02-LICENSE-is-the-MIT-licence.log
+  RUN LICENSE is the MIT licence  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/02-LICENSE-is-the-MIT-licence.log
+  LICENSE is the MIT licence         pass      0.0s  
+  RUN Every source file carries the MIT SPDX line; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/03-Every-source-file-carries-the-MIT-SPDX-line.log
+  RUN Every source file carries the MIT SPDX line  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/03-Every-source-file-carries-the-MIT-SPDX-line.log
+  Every source file carries the MIT SPDX line pass      0.9s  
+  RUN Every manifest says MIT; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/04-Every-manifest-says-MIT.log
+  RUN Every manifest says MIT  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/04-Every-manifest-says-MIT.log
+  Every manifest says MIT            FAIL      0.2s  exit 1: ../macos/rust/todo-rs/gritpack.toml
+  RUN Every dependency is pinned at one exact version; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/05-Every-dependency-is-pinned-at-one-exact-version.log
+  RUN Every dependency is pinned at one exact version  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/05-Every-dependency-is-pinned-at-one-exact-version.log
+  Every dependency is pinned at one exact version pass      0.2s  
+  RUN Every example has README.md; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/06-Every-example-has-README.md.log
+  RUN Every example has README.md  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/06-Every-example-has-README.md.log
+  Every example has README.md        pass      0.1s  
+  RUN Every example has bosun.capt; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/07-Every-example-has-bosun.capt.log
+  RUN Every example has bosun.capt  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/07-Every-example-has-bosun.capt.log
+  Every example has bosun.capt       pass      0.1s  
+  RUN Every example has gritpack.toml; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/08-Every-example-has-gritpack.toml.log
+  RUN Every example has gritpack.toml  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/08-Every-example-has-gritpack.toml.log
+  Every example has gritpack.toml    pass      0.1s  
+  RUN Every example has gritpack.lock; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/09-Every-example-has-gritpack.lock.log
+  RUN Every example has gritpack.lock  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-package-46242/09-Every-example-has-gritpack.lock.log
+  Every example has gritpack.lock    pass      0.1s  
+FAIL: 8 passed, 1 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947188-package-46242

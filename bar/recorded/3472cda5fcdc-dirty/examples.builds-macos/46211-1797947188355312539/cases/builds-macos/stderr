@@ -1,0 +1,5 @@
+bosun macos
+  RUN This host is macOS; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-macos-46222/01-This-host-is-macOS.log
+  RUN This host is macOS  0.0s  34 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947188-macos-46222/01-This-host-is-macOS.log
+  This host is macOS                 ERROR     0.0s  `sw_vers` is not on PATH
+ERROR: 0 passed, 0 failed, 1 could not be judged, in 0s; report in .bosun/runs/1797947188-macos-46222

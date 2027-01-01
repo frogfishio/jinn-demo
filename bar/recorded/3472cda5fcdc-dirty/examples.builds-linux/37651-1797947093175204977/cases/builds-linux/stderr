@@ -1,0 +1,95 @@
+bosun linux
+  RUN This host is Linux; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/01-This-host-is-Linux.log
+  RUN This host is Linux  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/01-This-host-is-Linux.log
+  This host is Linux                 pass      0.0s  
+  RUN Every example of linux is named in the bar; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/02-Every-example-of-linux-is-named-in-the-bar.log
+  RUN Every example of linux is named in the bar  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/02-Every-example-of-linux-is-named-in-the-bar.log
+  Every example of linux is named in the bar pass      0.0s  
+  RUN linux/c/components; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/03-linux-c-components.log
+  RUN linux/c/components  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/03-linux-c-components.log
+  linux/c/components                 pass      1.5s  
+  RUN linux/c/forms; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/04-linux-c-forms.log
+  RUN linux/c/forms  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/04-linux-c-forms.log
+  linux/c/forms                      pass      3.4s  
+  RUN linux/c/gallery; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/05-linux-c-gallery.log
+  RUN linux/c/gallery  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/05-linux-c-gallery.log
+  RUN linux/c/gallery  5.0s  4338 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/05-linux-c-gallery.log
+  RUN linux/c/gallery  10.0s  4727 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/05-linux-c-gallery.log
+  RUN linux/c/gallery  15.0s  5513 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/05-linux-c-gallery.log
+  linux/c/gallery                    pass     16.9s  
+  RUN linux/c/guest-checkin; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/06-linux-c-guest-checkin.log
+  RUN linux/c/guest-checkin  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/06-linux-c-guest-checkin.log
+  linux/c/guest-checkin              pass      4.7s  
+  RUN linux/c/hello-c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/07-linux-c-hello-c.log
+  RUN linux/c/hello-c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/07-linux-c-hello-c.log
+  linux/c/hello-c                    pass      1.6s  
+  RUN linux/c/home-climate; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/08-linux-c-home-climate.log
+  RUN linux/c/home-climate  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/08-linux-c-home-climate.log
+  linux/c/home-climate               pass      3.1s  
+  RUN linux/c/lesson-01-first-app; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/09-linux-c-lesson-01-first-app.log
+  RUN linux/c/lesson-01-first-app  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/09-linux-c-lesson-01-first-app.log
+  linux/c/lesson-01-first-app        pass      1.7s  
+  RUN linux/c/lesson-02-actions; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/10-linux-c-lesson-02-actions.log
+  RUN linux/c/lesson-02-actions  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/10-linux-c-lesson-02-actions.log
+  linux/c/lesson-02-actions          pass      2.0s  
+  RUN linux/c/lesson-03-text-entry; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/11-linux-c-lesson-03-text-entry.log
+  RUN linux/c/lesson-03-text-entry  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/11-linux-c-lesson-03-text-entry.log
+  linux/c/lesson-03-text-entry       pass      1.9s  
+  RUN linux/c/lesson-04-choices; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/12-linux-c-lesson-04-choices.log
+  RUN linux/c/lesson-04-choices  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/12-linux-c-lesson-04-choices.log
+  linux/c/lesson-04-choices          pass      2.0s  
+  RUN linux/c/lesson-05-keyed-lists; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/13-linux-c-lesson-05-keyed-lists.log
+  RUN linux/c/lesson-05-keyed-lists  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/13-linux-c-lesson-05-keyed-lists.log
+  linux/c/lesson-05-keyed-lists      pass      2.0s  
+  RUN linux/c/lesson-06-tabs; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/14-linux-c-lesson-06-tabs.log
+  RUN linux/c/lesson-06-tabs  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/14-linux-c-lesson-06-tabs.log
+  linux/c/lesson-06-tabs             pass      1.9s  
+  RUN linux/c/lesson-07-dialogs; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/15-linux-c-lesson-07-dialogs.log
+  RUN linux/c/lesson-07-dialogs  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/15-linux-c-lesson-07-dialogs.log
+  linux/c/lesson-07-dialogs          pass      2.5s  
+  RUN linux/c/lesson-08-numbers; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/16-linux-c-lesson-08-numbers.log
+  RUN linux/c/lesson-08-numbers  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/16-linux-c-lesson-08-numbers.log
+  linux/c/lesson-08-numbers          pass      2.1s  
+  RUN linux/c/lesson-09-sliders; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/17-linux-c-lesson-09-sliders.log
+  RUN linux/c/lesson-09-sliders  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/17-linux-c-lesson-09-sliders.log
+  linux/c/lesson-09-sliders          pass      1.7s  
+  RUN linux/c/lesson-10-calendar; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/18-linux-c-lesson-10-calendar.log
+  RUN linux/c/lesson-10-calendar  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/18-linux-c-lesson-10-calendar.log
+  linux/c/lesson-10-calendar         pass      3.5s  
+  RUN linux/c/lesson-11-suggestions; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/19-linux-c-lesson-11-suggestions.log
+  RUN linux/c/lesson-11-suggestions  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/19-linux-c-lesson-11-suggestions.log
+  linux/c/lesson-11-suggestions      pass      2.1s  
+  RUN linux/c/lesson-12-workspace; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/20-linux-c-lesson-12-workspace.log
+  RUN linux/c/lesson-12-workspace  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/20-linux-c-lesson-12-workspace.log
+  linux/c/lesson-12-workspace        pass      2.2s  
+  RUN linux/c/lesson-13-theme-switching; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/21-linux-c-lesson-13-theme-switching.log
+  RUN linux/c/lesson-13-theme-switching  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/21-linux-c-lesson-13-theme-switching.log
+  linux/c/lesson-13-theme-switching  pass      1.8s  
+  RUN linux/c/lesson-14-notes-app; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/22-linux-c-lesson-14-notes-app.log
+  RUN linux/c/lesson-14-notes-app  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/22-linux-c-lesson-14-notes-app.log
+  RUN linux/c/lesson-14-notes-app  5.0s  3465 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/22-linux-c-lesson-14-notes-app.log
+  linux/c/lesson-14-notes-app        pass      6.1s  
+  RUN linux/c/notebook; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/23-linux-c-notebook.log
+  RUN linux/c/notebook  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/23-linux-c-notebook.log
+  linux/c/notebook                   pass      3.1s  
+  RUN linux/c/phone-support-desk; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/24-linux-c-phone-support-desk.log
+  RUN linux/c/phone-support-desk  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/24-linux-c-phone-support-desk.log
+  RUN linux/c/phone-support-desk  5.0s  3026 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/24-linux-c-phone-support-desk.log
+  RUN linux/c/phone-support-desk  10.0s  3216 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/24-linux-c-phone-support-desk.log
+  linux/c/phone-support-desk         pass     13.8s  
+  RUN linux/c/render; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/25-linux-c-render.log
+  RUN linux/c/render  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/25-linux-c-render.log
+  linux/c/render                     pass      2.4s  
+  RUN linux/c/todo-c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/26-linux-c-todo-c.log
+  RUN linux/c/todo-c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/26-linux-c-todo-c.log
+  linux/c/todo-c                     pass      1.8s  
+  RUN linux/c/todo-rc; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/27-linux-c-todo-rc.log
+  RUN linux/c/todo-rc  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/27-linux-c-todo-rc.log
+  linux/c/todo-rc                    pass      2.8s  
+  RUN linux/c/trip-planner; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/28-linux-c-trip-planner.log
+  RUN linux/c/trip-planner  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/28-linux-c-trip-planner.log
+  linux/c/trip-planner               pass      2.9s  
+  RUN linux/c/workshop-signup; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/29-linux-c-workshop-signup.log
+  RUN linux/c/workshop-signup  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947093-linux-37657/29-linux-c-workshop-signup.log
+  linux/c/workshop-signup            pass      3.6s  
+PASS: 29 passed, 0 failed, 0 could not be judged, in 95s; report in .bosun/runs/1797947093-linux-37657

@@ -19,38 +19,38 @@ export sync -> Text [
 ;; each link mode built and run; the program checks itself. A failed step skips
 ;; everything that depends on it.
 export build -> Text [
-  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/bin/jinnc"
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/x86_64-unknown-linux-gnu/bin/jinnc"
     args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
-             "--components", "packages/jinn-sdk/sdk/share/jinn/components" ).
+             "--components", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/components" ).
   (page passed) ifTrue: [
     cxx := run named: "c++17: generated C syntax check" program: "c++"
       args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
-               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+               "-I", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "-I", "build/gen",
                "build/gen/app.c" ).
     dynamic := run named: "cc: dynamic libjinn" program: "cc"
       args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+               "-I", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "-I", "build/gen",
                "main.c", "build/gen/app.c",
-               "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
-               "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/sdk/lib",
+               "-L", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib", "-ljinn",
+               "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib",
                "-o", "build/lesson-05-keyed-lists-dynamic" ).
     static := run named: "cc: static libjinn.a" program: "cc"
       args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+               "-I", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "-I", "build/gen",
                "main.c", "build/gen/app.c",
-               "packages/jinn-sdk/sdk/lib/libjinn.a",
+               "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib/libjinn.a",
                "-lgcc_s", "-lm", "-lpthread", "-ldl",
                "-o", "build/lesson-05-keyed-lists-static" ).
     (dynamic passed) ifTrue: [
       outDynamic := run named: "mkdir: dynamic output" program: "mkdir"
         args: #( "-p", "build/out-dynamic" ).
       ranDynamic := run named: "lesson-05-keyed-lists (dynamic)" program: "build/lesson-05-keyed-lists-dynamic"
-        args: #( "packages/jinn-sdk/sdk/share/jinn/fonts", "build/out-dynamic" ).
+        args: #( "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/fonts", "build/out-dynamic" ).
       (static passed) ifTrue: [
         outStatic := run named: "mkdir: static output" program: "mkdir"
           args: #( "-p", "build/out-static" ).
         ranStatic := run named: "lesson-05-keyed-lists (static)" program: "build/lesson-05-keyed-lists-static"
-          args: #( "packages/jinn-sdk/sdk/share/jinn/fonts", "build/out-static" ).
+          args: #( "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/fonts", "build/out-static" ).
         ((ranDynamic passed) and: (ranStatic passed)) ifTrue: [
           f1 := run named: "Frame 01-start identical" program: "cmp"
             args: #( "build/out-dynamic/01-start.ppm", "build/out-static/01-start.ppm" ).

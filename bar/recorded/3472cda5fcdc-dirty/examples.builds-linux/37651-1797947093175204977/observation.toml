@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# Recorded on a Linux x86-64 host by `observer record`, for one commit.
+format = "observer.observation"
+generation = 1
+claim = "examples.builds-linux"
+statement = "Every Linux C example builds, runs and passes."
+# Observer runs a check in a directory of its own and names this one only in
+# the environment, so one line of shell takes Bosun back here. The check is
+# the task of the same name in bosun.capt.
+binary = "/bin/sh"
+recorded = true
+timeout_ms = 3600000
+pass_environment = ["PATH", "HOME"]
+
+[[case]]
+id = "builds-linux"
+args = ["-c", "exec bosun -C \"$OBSERVER_PROJECT_DIR\" linux"]
+expected_exit = 0
+inconclusive_exit = 2

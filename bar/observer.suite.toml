@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+format = "observer.observation-suite"
+generation = 1
+recipes = [
+    "package.observation.toml",
+    "public.observation.toml",
+    "builds-linux.observation.toml",
+    "builds-macos.observation.toml",
+]

@@ -19,37 +19,37 @@ export sync -> Text [
 ;; link mode built and run; the program checks itself. A failed step skips
 ;; everything that depends on it.
 export build -> Text [
-  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/bin/jinnc"
+  page := run named: "jinnc: app.xhtml to C" program: "packages/jinn-sdk/x86_64-unknown-linux-gnu/bin/jinnc"
     args: #( "build", "app.xhtml", "--target", "c", "--out", "build/gen",
-             "--components", "packages/jinn-sdk/sdk/share/jinn/components" ).
+             "--components", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/components" ).
   (page passed) ifTrue: [
     cxxapp := run named: "c++17: syntax check app.c" program: "c++"
       args: #( "-std=c++17", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-x", "c++",
-               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen", "build/gen/app.c" ).
+               "-I", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "-I", "build/gen", "build/gen/app.c" ).
     mkDynamic := run named: "mkdir: build/out-dynamic" program: "mkdir"
       args: #( "-p", "build/out-dynamic" ).
     mkStatic := run named: "mkdir: build/out-static" program: "mkdir"
       args: #( "-p", "build/out-static" ).
     dynamic := run named: "cc: dynamic libjinn" program: "cc"
       args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-               "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+               "-I", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "-I", "build/gen",
                "main.c", "handlers.c", "model.c", "build/gen/app.c", 
-               "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
-               "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/sdk/lib",
+               "-L", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib", "-ljinn",
+               "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib",
                "-o", "build/guest-checkin-dynamic" ).
     (dynamic passed) ifTrue: [
       ranDynamic := run named: "guest-checkin (dynamic)" program: "build/guest-checkin-dynamic"
-        args: #( "packages/jinn-sdk/sdk/share/jinn/fonts", "build/out-dynamic", "fonts/NotoSansArabic.ttf" ).
+        args: #( "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/fonts", "build/out-dynamic", "fonts/NotoSansArabic.ttf" ).
       static := run named: "cc: static libjinn.a" program: "cc"
         args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-                 "-I", "packages/jinn-sdk/sdk/include", "-I", "build/gen",
+                 "-I", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "-I", "build/gen",
                  "main.c", "handlers.c", "model.c", "build/gen/app.c", 
-                 "packages/jinn-sdk/sdk/lib/libjinn.a",
+                 "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib/libjinn.a",
                  "-lgcc_s", "-lm", "-lpthread", "-ldl",
                  "-o", "build/guest-checkin-static" ).
       ((ranDynamic passed) and: (static passed)) ifTrue: [
         ranStatic := run named: "guest-checkin (static)" program: "build/guest-checkin-static"
-          args: #( "packages/jinn-sdk/sdk/share/jinn/fonts", "build/out-static", "fonts/NotoSansArabic.ttf" ).
+          args: #( "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/fonts", "build/out-static", "fonts/NotoSansArabic.ttf" ).
         (ranStatic passed) ifTrue: [
           same1 := run named: "Dynamic and static 01-arrivals.ppm identical" program: "cmp"
             args: #( "build/out-dynamic/01-arrivals.ppm", "build/out-static/01-arrivals.ppm" ).

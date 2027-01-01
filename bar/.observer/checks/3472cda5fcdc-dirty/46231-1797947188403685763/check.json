@@ -1,0 +1,192 @@
+{
+  "cancelled": false,
+  "candidate": {
+    "artifacts": null,
+    "source": "command",
+    "value": "3472cda5fcdc-dirty"
+  },
+  "counts": {
+    "deferred": 0,
+    "pass": 1,
+    "promises": 8,
+    "unknown": 5,
+    "violated": 2
+  },
+  "definition": {
+    "accepted": false,
+    "blocking": true,
+    "changes": [
+      {
+        "detail": "never accepted: review it, run `observer accept`, and commit the lock file",
+        "effect": "unresolved",
+        "subject": "Definition of Done"
+      }
+    ],
+    "lock": "observer.definition.lock",
+    "lock_sha256": null
+  },
+  "evidence": "/home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.observer/checks/3472cda5fcdc-dirty/46231-1797947188403685763",
+  "finished_ms": 1797947191416,
+  "format": "observer.check/1",
+  "observer": "1.2.24+build-1277",
+  "product_id": "jinn-demo",
+  "promises": [
+    {
+      "certificate": null,
+      "claim": "examples.package",
+      "component": null,
+      "evidence": [
+        "/home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.observer/checks/3472cda5fcdc-dirty/46231-1797947188403685763/suite/runs/01"
+      ],
+      "evidence_strength": {
+        "level": "opaque-observation",
+        "trust": "authenticated"
+      },
+      "id": "examples.package",
+      "known_defects": [],
+      "reasons": [
+        "../macos/rust/trip-planner/gritpack.toml"
+      ],
+      "recorded": false,
+      "statement": "The repository is MIT under the owner's name. Every source file says so, every example has a README, a task file, a manifest and a lock, and every dependency is pinned at one exact version.",
+      "status": "violated"
+    },
+    {
+      "certificate": null,
+      "claim": "examples.public",
+      "component": null,
+      "evidence": [
+        "/home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.observer/checks/3472cda5fcdc-dirty/46231-1797947188403685763/suite/runs/02"
+      ],
+      "evidence_strength": {
+        "level": "opaque-observation",
+        "trust": "authenticated"
+      },
+      "id": "examples.public",
+      "known_defects": [],
+      "reasons": [
+        "../macos/rust/trip-planner/gritpack.lock"
+      ],
+      "recorded": false,
+      "statement": "Nothing in the repository names a private hub, profile or scope, and it holds no shell script, Python file or makefile.",
+      "status": "violated"
+    },
+    {
+      "certificate": null,
+      "claim": "examples.builds-linux",
+      "component": null,
+      "evidence": [
+        "/home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/recorded/3472cda5fcdc-dirty/examples.builds-linux/37651-1797947093175204977"
+      ],
+      "evidence_strength": {
+        "level": "opaque-observation",
+        "trust": "untrusted"
+      },
+      "id": "examples.builds-linux",
+      "known_defects": [],
+      "reasons": [
+        "recorded for 3472cda5fcdc-dirty on linux/x86_64"
+      ],
+      "recorded": true,
+      "statement": "On Linux x86-64, every C example installs what its lock names, builds, runs and passes its own checks.",
+      "status": "pass"
+    },
+    {
+      "certificate": null,
+      "claim": "examples.builds-macos",
+      "component": null,
+      "evidence": [
+        "/home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/recorded/3472cda5fcdc-dirty/examples.builds-macos/46211-1797947188355312539"
+      ],
+      "evidence_strength": {
+        "level": "opaque-observation",
+        "trust": "untrusted"
+      },
+      "id": "examples.builds-macos",
+      "known_defects": [],
+      "reasons": [
+        "could not observe: command: `sw_vers` is not on PATH"
+      ],
+      "recorded": true,
+      "statement": "On macOS arm64, every C example installs what its lock names, builds, runs and passes its own checks.",
+      "status": "unknown"
+    },
+    {
+      "certificate": null,
+      "claim": null,
+      "component": null,
+      "evidence": [],
+      "evidence_strength": null,
+      "id": "examples.builds-other",
+      "known_defects": [],
+      "reasons": [
+        "uncovered: These examples are not built by the bar yet.",
+        "needed: A recorded build of each on its own platform."
+      ],
+      "recorded": false,
+      "statement": "The Rust, Android and iOS examples build and pass their own checks.",
+      "status": "unknown"
+    },
+    {
+      "certificate": null,
+      "claim": null,
+      "component": null,
+      "evidence": [],
+      "evidence_strength": null,
+      "id": "examples.newcomer",
+      "known_defects": [],
+      "reasons": [
+        "uncovered: No newcomer has tried it.",
+        "needed: A recorded trial by someone who did not write the example."
+      ],
+      "recorded": false,
+      "statement": "Someone with nothing but an example's README got it built and running.",
+      "status": "unknown"
+    },
+    {
+      "certificate": null,
+      "claim": null,
+      "component": null,
+      "evidence": [],
+      "evidence_strength": null,
+      "id": "examples.contextual",
+      "known_defects": [],
+      "reasons": [
+        "uncovered: Nobody has looked at each rendered screen.",
+        "needed: A recorded review of every example's frame."
+      ],
+      "recorded": false,
+      "statement": "Every example shows its components doing a real job in a whole screen, never on their own.",
+      "status": "unknown"
+    },
+    {
+      "certificate": null,
+      "claim": null,
+      "component": null,
+      "evidence": [],
+      "evidence_strength": null,
+      "id": "examples.accepted",
+      "known_defects": [],
+      "reasons": [
+        "uncovered: The owner has not accepted a commit.",
+        "needed: The owner's recorded acceptance of the commit."
+      ],
+      "recorded": false,
+      "statement": "The owner accepted this exact commit.",
+      "status": "unknown"
+    }
+  ],
+  "scope": "Recipes executed by this check on this host. Unsigned local evidence; not a release authority.",
+  "started_ms": 1797947188392,
+  "suite": "/home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/observer.suite.toml",
+  "title": "The jinn examples, ready to publish",
+  "unbound_claims": [],
+  "verdict": "not-ready",
+  "weakest_evidence": {
+    "level": "opaque-observation",
+    "promises": [
+      "examples.builds-linux"
+    ],
+    "trust": "untrusted"
+  }
+}

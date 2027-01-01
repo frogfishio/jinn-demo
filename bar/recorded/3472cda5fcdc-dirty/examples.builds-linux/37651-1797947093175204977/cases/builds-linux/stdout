@@ -1,0 +1,1338 @@
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Written by Roland McGrath and Ulrich Drepper.
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.9s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: check app.xhtml; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/03-jinnc--check-app.xhtml.log
+  RUN jinnc: check app.xhtml  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/03-jinnc--check-app.xhtml.log
+  jinnc: check app.xhtml             pass      0.0s  
+  RUN jinnc: app.xhtml to static output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/04-jinnc--app.xhtml-to-static-output.log
+  RUN jinnc: app.xhtml to static output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/04-jinnc--app.xhtml-to-static-output.log
+  jinnc: app.xhtml to static output  pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/05-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/05-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.2s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/06-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/06-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.2s  
+  RUN components check (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/07-components-check--dynamic-.log
+  RUN components check (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/07-components-check--dynamic-.log
+  components check (dynamic)         pass      0.0s  
+  RUN components check (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/08-components-check--static-.log
+  RUN components check (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/08-components-check--static-.log
+  components check (static)          pass      0.0s  
+  RUN Dynamic and static frames identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/09-Dynamic-and-static-frames-identical.log
+  RUN Dynamic and static frames identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/components/.bosun/runs/1797947093-sync+build-37662/09-Dynamic-and-static-frames-identical.log
+  Dynamic and static frames identical pass      0.0s  
+PASS: 9 passed, 0 failed, 0 could not be judged, in 1s; report in .bosun/runs/1797947093-sync+build-37662
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.1s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN c++17 syntax: kit_validation_summary.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/05-c--17-syntax--kit_validation_summary.c.log
+  RUN c++17 syntax: kit_validation_summary.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/05-c--17-syntax--kit_validation_summary.c.log
+  c++17 syntax: kit_validation_summary.c pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/06-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/06-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/07-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.8s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/08-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/08-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.9s  
+  RUN forms (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/09-forms--dynamic-.log
+  RUN forms (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/09-forms--dynamic-.log
+  forms (dynamic)                    pass      0.2s  
+  RUN forms (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/10-forms--static-.log
+  RUN forms (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/10-forms--static-.log
+  forms (static)                     pass      0.2s  
+  RUN Frame 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/11-Frame-01-start.ppm-identical.log
+  RUN Frame 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/11-Frame-01-start.ppm-identical.log
+  Frame 01-start.ppm identical       pass      0.0s  
+  RUN Frame 02-errors.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/12-Frame-02-errors.ppm-identical.log
+  RUN Frame 02-errors.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/12-Frame-02-errors.ppm-identical.log
+  Frame 02-errors.ppm identical      pass      0.0s  
+  RUN Frame 03-fixed.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/13-Frame-03-fixed.ppm-identical.log
+  RUN Frame 03-fixed.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/13-Frame-03-fixed.ppm-identical.log
+  Frame 03-fixed.ppm identical       pass      0.0s  
+  RUN Frame 04-saving.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/14-Frame-04-saving.ppm-identical.log
+  RUN Frame 04-saving.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/14-Frame-04-saving.ppm-identical.log
+  Frame 04-saving.ppm identical      pass      0.0s  
+  RUN Frame 05-failed.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/15-Frame-05-failed.ppm-identical.log
+  RUN Frame 05-failed.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/15-Frame-05-failed.ppm-identical.log
+  Frame 05-failed.ppm identical      pass      0.0s  
+  RUN Frame 06-saved.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/16-Frame-06-saved.ppm-identical.log
+  RUN Frame 06-saved.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/16-Frame-06-saved.ppm-identical.log
+  Frame 06-saved.ppm identical       pass      0.0s  
+  RUN Frame 07-reset.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/17-Frame-07-reset.ppm-identical.log
+  RUN Frame 07-reset.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/forms/.bosun/runs/1797947094-sync+build-37768/17-Frame-07-reset.ppm-identical.log
+  Frame 07-reset.ppm identical       pass      0.0s  
+PASS: 17 passed, 0 failed, 0 could not be judged, in 4s; report in .bosun/runs/1797947094-sync+build-37768
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      2.3s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      1.6s  
+  RUN c++17: syntax check app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/04-c--17--syntax-check-app.c.log
+  RUN c++17: syntax check app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/04-c--17--syntax-check-app.c.log
+  c++17: syntax check app.c          pass      0.3s  
+  RUN c++17: syntax check block_breadcrumb.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/05-c--17--syntax-check-block_breadcrumb.c.log
+  RUN c++17: syntax check block_breadcrumb.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/05-c--17--syntax-check-block_breadcrumb.c.log
+  c++17: syntax check block_breadcrumb.c pass      0.1s  
+  RUN c++17: syntax check block_dropdown_button.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/06-c--17--syntax-check-block_dropdown_button.c.log
+  RUN c++17: syntax check block_dropdown_button.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/06-c--17--syntax-check-block_dropdown_button.c.log
+  c++17: syntax check block_dropdown_button.c pass      0.1s  
+  RUN c++17: syntax check block_split_button.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/07-c--17--syntax-check-block_split_button.c.log
+  RUN c++17: syntax check block_split_button.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/07-c--17--syntax-check-block_split_button.c.log
+  c++17: syntax check block_split_button.c pass      0.1s  
+  RUN mkdir: build/out-dynamic; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/08-mkdir--build-out-dynamic.log
+  RUN mkdir: build/out-dynamic  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/08-mkdir--build-out-dynamic.log
+  mkdir: build/out-dynamic           pass      0.0s  
+  RUN mkdir: build/out-static; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/09-mkdir--build-out-static.log
+  RUN mkdir: build/out-static  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/09-mkdir--build-out-static.log
+  mkdir: build/out-static            pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/10-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/10-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      3.6s  
+  RUN gallery (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/11-gallery--dynamic-.log
+  RUN gallery (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/11-gallery--dynamic-.log
+  gallery (dynamic)                  pass      2.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/12-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/12-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      3.7s  
+  RUN gallery (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/13-gallery--static-.log
+  RUN gallery (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/13-gallery--static-.log
+  gallery (static)                   pass      2.2s  
+  RUN Dynamic and static 01-actions-cupertino-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/14-Dynamic-and-static-01-actions-cupertino-light.ppm-identical.log
+  RUN Dynamic and static 01-actions-cupertino-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/14-Dynamic-and-static-01-actions-cupertino-light.ppm-identical.log
+  Dynamic and static 01-actions-cupertino-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 02-text-cupertino-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/15-Dynamic-and-static-02-text-cupertino-light.ppm-identical.log
+  RUN Dynamic and static 02-text-cupertino-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/15-Dynamic-and-static-02-text-cupertino-light.ppm-identical.log
+  Dynamic and static 02-text-cupertino-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 03-choices-cupertino-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/16-Dynamic-and-static-03-choices-cupertino-light.ppm-identical.log
+  RUN Dynamic and static 03-choices-cupertino-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/16-Dynamic-and-static-03-choices-cupertino-light.ppm-identical.log
+  Dynamic and static 03-choices-cupertino-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 04-lists-cupertino-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/17-Dynamic-and-static-04-lists-cupertino-light.ppm-identical.log
+  RUN Dynamic and static 04-lists-cupertino-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/17-Dynamic-and-static-04-lists-cupertino-light.ppm-identical.log
+  Dynamic and static 04-lists-cupertino-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 05-navigation-cupertino-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/18-Dynamic-and-static-05-navigation-cupertino-light.ppm-identical.log
+  RUN Dynamic and static 05-navigation-cupertino-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/18-Dynamic-and-static-05-navigation-cupertino-light.ppm-identical.log
+  Dynamic and static 05-navigation-cupertino-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 06-feedback-cupertino-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/19-Dynamic-and-static-06-feedback-cupertino-light.ppm-identical.log
+  RUN Dynamic and static 06-feedback-cupertino-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/19-Dynamic-and-static-06-feedback-cupertino-light.ppm-identical.log
+  Dynamic and static 06-feedback-cupertino-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 07-layout-cupertino-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/20-Dynamic-and-static-07-layout-cupertino-light.ppm-identical.log
+  RUN Dynamic and static 07-layout-cupertino-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/20-Dynamic-and-static-07-layout-cupertino-light.ppm-identical.log
+  Dynamic and static 07-layout-cupertino-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 08-more-cupertino-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/21-Dynamic-and-static-08-more-cupertino-light.ppm-identical.log
+  RUN Dynamic and static 08-more-cupertino-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/21-Dynamic-and-static-08-more-cupertino-light.ppm-identical.log
+  Dynamic and static 08-more-cupertino-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 09-choices-cupertino-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/22-Dynamic-and-static-09-choices-cupertino-dark.ppm-identical.log
+  RUN Dynamic and static 09-choices-cupertino-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/22-Dynamic-and-static-09-choices-cupertino-dark.ppm-identical.log
+  Dynamic and static 09-choices-cupertino-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static 10-choices-cupertino-glass-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/23-Dynamic-and-static-10-choices-cupertino-glass-light.ppm-identical.log
+  RUN Dynamic and static 10-choices-cupertino-glass-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/23-Dynamic-and-static-10-choices-cupertino-glass-light.ppm-identical.log
+  Dynamic and static 10-choices-cupertino-glass-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 11-choices-cupertino-glass-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/24-Dynamic-and-static-11-choices-cupertino-glass-dark.ppm-identical.log
+  RUN Dynamic and static 11-choices-cupertino-glass-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/24-Dynamic-and-static-11-choices-cupertino-glass-dark.ppm-identical.log
+  Dynamic and static 11-choices-cupertino-glass-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static 12-choices-ios-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/25-Dynamic-and-static-12-choices-ios-light.ppm-identical.log
+  RUN Dynamic and static 12-choices-ios-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/25-Dynamic-and-static-12-choices-ios-light.ppm-identical.log
+  Dynamic and static 12-choices-ios-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 13-choices-ios-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/26-Dynamic-and-static-13-choices-ios-dark.ppm-identical.log
+  RUN Dynamic and static 13-choices-ios-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/26-Dynamic-and-static-13-choices-ios-dark.ppm-identical.log
+  Dynamic and static 13-choices-ios-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static 14-choices-ios-glass-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/27-Dynamic-and-static-14-choices-ios-glass-light.ppm-identical.log
+  RUN Dynamic and static 14-choices-ios-glass-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/27-Dynamic-and-static-14-choices-ios-glass-light.ppm-identical.log
+  Dynamic and static 14-choices-ios-glass-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 15-choices-ios-glass-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/28-Dynamic-and-static-15-choices-ios-glass-dark.ppm-identical.log
+  RUN Dynamic and static 15-choices-ios-glass-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/28-Dynamic-and-static-15-choices-ios-glass-dark.ppm-identical.log
+  Dynamic and static 15-choices-ios-glass-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static 16-choices-wish-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/29-Dynamic-and-static-16-choices-wish-light.ppm-identical.log
+  RUN Dynamic and static 16-choices-wish-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/29-Dynamic-and-static-16-choices-wish-light.ppm-identical.log
+  Dynamic and static 16-choices-wish-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 17-choices-wish-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/30-Dynamic-and-static-17-choices-wish-dark.ppm-identical.log
+  RUN Dynamic and static 17-choices-wish-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/30-Dynamic-and-static-17-choices-wish-dark.ppm-identical.log
+  Dynamic and static 17-choices-wish-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static 18-choices-fluent-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/31-Dynamic-and-static-18-choices-fluent-light.ppm-identical.log
+  RUN Dynamic and static 18-choices-fluent-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/31-Dynamic-and-static-18-choices-fluent-light.ppm-identical.log
+  Dynamic and static 18-choices-fluent-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 19-choices-fluent-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/32-Dynamic-and-static-19-choices-fluent-dark.ppm-identical.log
+  RUN Dynamic and static 19-choices-fluent-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/32-Dynamic-and-static-19-choices-fluent-dark.ppm-identical.log
+  Dynamic and static 19-choices-fluent-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static 20-choices-adwaita-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/33-Dynamic-and-static-20-choices-adwaita-light.ppm-identical.log
+  RUN Dynamic and static 20-choices-adwaita-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/33-Dynamic-and-static-20-choices-adwaita-light.ppm-identical.log
+  Dynamic and static 20-choices-adwaita-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 21-choices-adwaita-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/34-Dynamic-and-static-21-choices-adwaita-dark.ppm-identical.log
+  RUN Dynamic and static 21-choices-adwaita-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/34-Dynamic-and-static-21-choices-adwaita-dark.ppm-identical.log
+  Dynamic and static 21-choices-adwaita-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static 22-choices-material-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/35-Dynamic-and-static-22-choices-material-light.ppm-identical.log
+  RUN Dynamic and static 22-choices-material-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/35-Dynamic-and-static-22-choices-material-light.ppm-identical.log
+  Dynamic and static 22-choices-material-light.ppm identical pass      0.0s  
+  RUN Dynamic and static 23-choices-material-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/36-Dynamic-and-static-23-choices-material-dark.ppm-identical.log
+  RUN Dynamic and static 23-choices-material-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/36-Dynamic-and-static-23-choices-material-dark.ppm-identical.log
+  Dynamic and static 23-choices-material-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static 24-text-after.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/37-Dynamic-and-static-24-text-after.ppm-identical.log
+  RUN Dynamic and static 24-text-after.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/37-Dynamic-and-static-24-text-after.ppm-identical.log
+  Dynamic and static 24-text-after.ppm identical pass      0.0s  
+  RUN Dynamic and static 25-choices-after.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/38-Dynamic-and-static-25-choices-after.ppm-identical.log
+  RUN Dynamic and static 25-choices-after.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/38-Dynamic-and-static-25-choices-after.ppm-identical.log
+  Dynamic and static 25-choices-after.ppm identical pass      0.0s  
+  RUN Dynamic and static 26-feedback-tooltip.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/39-Dynamic-and-static-26-feedback-tooltip.ppm-identical.log
+  RUN Dynamic and static 26-feedback-tooltip.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/39-Dynamic-and-static-26-feedback-tooltip.ppm-identical.log
+  Dynamic and static 26-feedback-tooltip.ppm identical pass      0.0s  
+  RUN Dynamic and static 27-feedback-dialog.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/40-Dynamic-and-static-27-feedback-dialog.ppm-identical.log
+  RUN Dynamic and static 27-feedback-dialog.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/40-Dynamic-and-static-27-feedback-dialog.ppm-identical.log
+  Dynamic and static 27-feedback-dialog.ppm identical pass      0.0s  
+  RUN Dynamic and static 28-more-popover.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/41-Dynamic-and-static-28-more-popover.ppm-identical.log
+  RUN Dynamic and static 28-more-popover.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/gallery/.bosun/runs/1797947098-sync+build-38001/41-Dynamic-and-static-28-more-popover.ppm-identical.log
+  Dynamic and static 28-more-popover.ppm identical pass      0.0s  
+PASS: 41 passed, 0 failed, 0 could not be judged, in 16s; report in .bosun/runs/1797947098-sync+build-38001
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      1.2s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.1s  
+  RUN c++17: syntax check app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/04-c--17--syntax-check-app.c.log
+  RUN c++17: syntax check app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/04-c--17--syntax-check-app.c.log
+  c++17: syntax check app.c          pass      0.1s  
+  RUN mkdir: build/out-dynamic; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/05-mkdir--build-out-dynamic.log
+  RUN mkdir: build/out-dynamic  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/05-mkdir--build-out-dynamic.log
+  mkdir: build/out-dynamic           pass      0.0s  
+  RUN mkdir: build/out-static; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/06-mkdir--build-out-static.log
+  RUN mkdir: build/out-static  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/06-mkdir--build-out-static.log
+  mkdir: build/out-static            pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/07-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      1.0s  
+  RUN guest-checkin (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/08-guest-checkin--dynamic-.log
+  RUN guest-checkin (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/08-guest-checkin--dynamic-.log
+  guest-checkin (dynamic)            pass      0.5s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/09-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/09-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      1.0s  
+  RUN guest-checkin (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/10-guest-checkin--static-.log
+  RUN guest-checkin (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/10-guest-checkin--static-.log
+  guest-checkin (static)             pass      0.4s  
+  RUN Dynamic and static 01-arrivals.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/11-Dynamic-and-static-01-arrivals.ppm-identical.log
+  RUN Dynamic and static 01-arrivals.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/11-Dynamic-and-static-01-arrivals.ppm-identical.log
+  Dynamic and static 01-arrivals.ppm identical pass      0.0s  
+  RUN Dynamic and static 02-arabic-note.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/12-Dynamic-and-static-02-arabic-note.ppm-identical.log
+  RUN Dynamic and static 02-arabic-note.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/12-Dynamic-and-static-02-arabic-note.ppm-identical.log
+  Dynamic and static 02-arabic-note.ppm identical pass      0.0s  
+  RUN Dynamic and static 03-walk-in-typing.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/13-Dynamic-and-static-03-walk-in-typing.ppm-identical.log
+  RUN Dynamic and static 03-walk-in-typing.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/13-Dynamic-and-static-03-walk-in-typing.ppm-identical.log
+  Dynamic and static 03-walk-in-typing.ppm identical pass      0.0s  
+  RUN Dynamic and static 04-deutsch-menu.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/14-Dynamic-and-static-04-deutsch-menu.ppm-identical.log
+  RUN Dynamic and static 04-deutsch-menu.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/14-Dynamic-and-static-04-deutsch-menu.ppm-identical.log
+  Dynamic and static 04-deutsch-menu.ppm identical pass      0.0s  
+  RUN Dynamic and static 05-arabic-interface.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/15-Dynamic-and-static-05-arabic-interface.ppm-identical.log
+  RUN Dynamic and static 05-arabic-interface.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/15-Dynamic-and-static-05-arabic-interface.ppm-identical.log
+  Dynamic and static 05-arabic-interface.ppm identical pass      0.0s  
+  RUN Dynamic and static 06-arabic-menu.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/16-Dynamic-and-static-06-arabic-menu.ppm-identical.log
+  RUN Dynamic and static 06-arabic-menu.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/16-Dynamic-and-static-06-arabic-menu.ppm-identical.log
+  Dynamic and static 06-arabic-menu.ppm identical pass      0.0s  
+  RUN Dynamic and static 07-arabic-note-rtl.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/17-Dynamic-and-static-07-arabic-note-rtl.ppm-identical.log
+  RUN Dynamic and static 07-arabic-note-rtl.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/17-Dynamic-and-static-07-arabic-note-rtl.ppm-identical.log
+  Dynamic and static 07-arabic-note-rtl.ppm identical pass      0.0s  
+  RUN Dynamic and static 08-japanese.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/18-Dynamic-and-static-08-japanese.ppm-identical.log
+  RUN Dynamic and static 08-japanese.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/18-Dynamic-and-static-08-japanese.ppm-identical.log
+  Dynamic and static 08-japanese.ppm identical pass      0.0s  
+  RUN Dynamic and static 09-vietnamese-note.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/19-Dynamic-and-static-09-vietnamese-note.ppm-identical.log
+  RUN Dynamic and static 09-vietnamese-note.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/19-Dynamic-and-static-09-vietnamese-note.ppm-identical.log
+  Dynamic and static 09-vietnamese-note.ppm identical pass      0.0s  
+  RUN Dynamic and static 10-no-show.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/20-Dynamic-and-static-10-no-show.ppm-identical.log
+  RUN Dynamic and static 10-no-show.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/guest-checkin/.bosun/runs/1797947114-sync+build-38866/20-Dynamic-and-static-10-no-show.ppm-identical.log
+  Dynamic and static 10-no-show.ppm identical pass      0.0s  
+PASS: 20 passed, 0 failed, 0 could not be judged, in 5s; report in .bosun/runs/1797947114-sync+build-38866
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/04-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/04-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.2s  
+  RUN hello-c (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/05-hello-c--dynamic-.log
+  RUN hello-c (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/05-hello-c--dynamic-.log
+  hello-c (dynamic)                  pass      0.1s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/06-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/06-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN hello-c (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/07-hello-c--static-.log
+  RUN hello-c (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/07-hello-c--static-.log
+  hello-c (static)                   pass      0.0s  
+  RUN Dynamic and static frames identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/08-Dynamic-and-static-frames-identical.log
+  RUN Dynamic and static frames identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/hello-c/.bosun/runs/1797947119-sync+build-39115/08-Dynamic-and-static-frames-identical.log
+  Dynamic and static frames identical pass      0.0s  
+PASS: 8 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947119-sync+build-39115
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: syntax check app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/04-c--17--syntax-check-app.c.log
+  RUN c++17: syntax check app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/04-c--17--syntax-check-app.c.log
+  c++17: syntax check app.c          pass      0.1s  
+  RUN mkdir: build/out-dynamic; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/05-mkdir--build-out-dynamic.log
+  RUN mkdir: build/out-dynamic  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/05-mkdir--build-out-dynamic.log
+  mkdir: build/out-dynamic           pass      0.0s  
+  RUN mkdir: build/out-static; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/06-mkdir--build-out-static.log
+  RUN mkdir: build/out-static  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/06-mkdir--build-out-static.log
+  mkdir: build/out-static            pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/07-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.7s  
+  RUN home-climate (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/08-home-climate--dynamic-.log
+  RUN home-climate (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/08-home-climate--dynamic-.log
+  home-climate (dynamic)             pass      0.2s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/09-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/09-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.8s  
+  RUN home-climate (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/10-home-climate--static-.log
+  RUN home-climate (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/10-home-climate--static-.log
+  home-climate (static)              pass      0.3s  
+  RUN Dynamic and static 01-overview.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/11-Dynamic-and-static-01-overview.ppm-identical.log
+  RUN Dynamic and static 01-overview.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/11-Dynamic-and-static-01-overview.ppm-identical.log
+  Dynamic and static 01-overview.ppm identical pass      0.0s  
+  RUN Dynamic and static 02-lounge.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/12-Dynamic-and-static-02-lounge.ppm-identical.log
+  RUN Dynamic and static 02-lounge.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/12-Dynamic-and-static-02-lounge.ppm-identical.log
+  Dynamic and static 02-lounge.ppm identical pass      0.0s  
+  RUN Dynamic and static 03-bedroom-schedule.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/13-Dynamic-and-static-03-bedroom-schedule.ppm-identical.log
+  RUN Dynamic and static 03-bedroom-schedule.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/13-Dynamic-and-static-03-bedroom-schedule.ppm-identical.log
+  Dynamic and static 03-bedroom-schedule.ppm identical pass      0.0s  
+  RUN Dynamic and static 04-away.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/14-Dynamic-and-static-04-away.ppm-identical.log
+  RUN Dynamic and static 04-away.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/14-Dynamic-and-static-04-away.ppm-identical.log
+  Dynamic and static 04-away.ppm identical pass      0.0s  
+  RUN Dynamic and static 05-away-narrow.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/15-Dynamic-and-static-05-away-narrow.ppm-identical.log
+  RUN Dynamic and static 05-away-narrow.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/15-Dynamic-and-static-05-away-narrow.ppm-identical.log
+  Dynamic and static 05-away-narrow.ppm identical pass      0.0s  
+  RUN Dynamic and static 06-bedroom-meeting-ends.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/16-Dynamic-and-static-06-bedroom-meeting-ends.ppm-identical.log
+  RUN Dynamic and static 06-bedroom-meeting-ends.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/home-climate/.bosun/runs/1797947121-sync+build-39222/16-Dynamic-and-static-06-bedroom-meeting-ends.ppm-identical.log
+  Dynamic and static 06-bedroom-meeting-ends.ppm identical pass      0.0s  
+PASS: 16 passed, 0 failed, 0 could not be judged, in 3s; report in .bosun/runs/1797947121-sync+build-39222
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: generated C syntax check; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/04-c--17--generated-C-syntax-check.log
+  RUN c++17: generated C syntax check  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/04-c--17--generated-C-syntax-check.log
+  c++17: generated C syntax check    pass      0.1s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/05-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/05-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/06-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/06-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN mkdir: dynamic output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/07-mkdir--dynamic-output.log
+  RUN mkdir: dynamic output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/07-mkdir--dynamic-output.log
+  mkdir: dynamic output              pass      0.0s  
+  RUN lesson-01-first-app (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/08-lesson-01-first-app--dynamic-.log
+  RUN lesson-01-first-app (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/08-lesson-01-first-app--dynamic-.log
+  lesson-01-first-app (dynamic)      pass      0.1s  
+  RUN mkdir: static output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/09-mkdir--static-output.log
+  RUN mkdir: static output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/09-mkdir--static-output.log
+  mkdir: static output               pass      0.0s  
+  RUN lesson-01-first-app (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/10-lesson-01-first-app--static-.log
+  RUN lesson-01-first-app (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/10-lesson-01-first-app--static-.log
+  lesson-01-first-app (static)       pass      0.1s  
+  RUN Frame 01-start identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/11-Frame-01-start-identical.log
+  RUN Frame 01-start identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/11-Frame-01-start-identical.log
+  Frame 01-start identical           pass      0.0s  
+  RUN Frame 02-saved-twice identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/12-Frame-02-saved-twice-identical.log
+  RUN Frame 02-saved-twice identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-01-first-app/.bosun/runs/1797947124-sync+build-39440/12-Frame-02-saved-twice-identical.log
+  Frame 02-saved-twice identical     pass      0.0s  
+PASS: 12 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947124-sync+build-39440
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      1.2s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: generated C syntax check; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/04-c--17--generated-C-syntax-check.log
+  RUN c++17: generated C syntax check  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/04-c--17--generated-C-syntax-check.log
+  c++17: generated C syntax check    pass      0.1s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/05-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/05-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.2s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/06-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/06-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN mkdir: dynamic output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/07-mkdir--dynamic-output.log
+  RUN mkdir: dynamic output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/07-mkdir--dynamic-output.log
+  mkdir: dynamic output              pass      0.0s  
+  RUN lesson-02-actions (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/08-lesson-02-actions--dynamic-.log
+  RUN lesson-02-actions (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/08-lesson-02-actions--dynamic-.log
+  lesson-02-actions (dynamic)        pass      0.1s  
+  RUN mkdir: static output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/09-mkdir--static-output.log
+  RUN mkdir: static output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/09-mkdir--static-output.log
+  mkdir: static output               pass      0.0s  
+  RUN lesson-02-actions (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/10-lesson-02-actions--static-.log
+  RUN lesson-02-actions (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/10-lesson-02-actions--static-.log
+  lesson-02-actions (static)         pass      0.1s  
+  RUN Frame 01-start identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/11-Frame-01-start-identical.log
+  RUN Frame 01-start identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/11-Frame-01-start-identical.log
+  Frame 01-start identical           pass      0.0s  
+  RUN Frame 02-saved-twice identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/12-Frame-02-saved-twice-identical.log
+  RUN Frame 02-saved-twice identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-02-actions/.bosun/runs/1797947126-sync+build-39665/12-Frame-02-saved-twice-identical.log
+  Frame 02-saved-twice identical     pass      0.0s  
+PASS: 12 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947126-sync+build-39665
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: generated C syntax check; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/04-c--17--generated-C-syntax-check.log
+  RUN c++17: generated C syntax check  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/04-c--17--generated-C-syntax-check.log
+  c++17: generated C syntax check    pass      0.1s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/05-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/05-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/06-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/06-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN mkdir: dynamic output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/07-mkdir--dynamic-output.log
+  RUN mkdir: dynamic output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/07-mkdir--dynamic-output.log
+  mkdir: dynamic output              pass      0.0s  
+  RUN lesson-03-text-entry (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/08-lesson-03-text-entry--dynamic-.log
+  RUN lesson-03-text-entry (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/08-lesson-03-text-entry--dynamic-.log
+  lesson-03-text-entry (dynamic)     pass      0.1s  
+  RUN mkdir: static output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/09-mkdir--static-output.log
+  RUN mkdir: static output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/09-mkdir--static-output.log
+  mkdir: static output               pass      0.0s  
+  RUN lesson-03-text-entry (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/10-lesson-03-text-entry--static-.log
+  RUN lesson-03-text-entry (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/10-lesson-03-text-entry--static-.log
+  lesson-03-text-entry (static)      pass      0.1s  
+  RUN Frame 01-start identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/11-Frame-01-start-identical.log
+  RUN Frame 01-start identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/11-Frame-01-start-identical.log
+  Frame 01-start identical           pass      0.0s  
+  RUN Frame 02-error identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/12-Frame-02-error-identical.log
+  RUN Frame 02-error identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/12-Frame-02-error-identical.log
+  Frame 02-error identical           pass      0.0s  
+  RUN Frame 03-accepted identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/13-Frame-03-accepted-identical.log
+  RUN Frame 03-accepted identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-03-text-entry/.bosun/runs/1797947128-sync+build-40002/13-Frame-03-accepted-identical.log
+  Frame 03-accepted identical        pass      0.0s  
+PASS: 13 passed, 0 failed, 0 could not be judged, in 1s; report in .bosun/runs/1797947128-sync+build-40002
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.9s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: generated C syntax check; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/04-c--17--generated-C-syntax-check.log
+  RUN c++17: generated C syntax check  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/04-c--17--generated-C-syntax-check.log
+  c++17: generated C syntax check    pass      0.1s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/05-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/05-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/06-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/06-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN mkdir: dynamic output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/07-mkdir--dynamic-output.log
+  RUN mkdir: dynamic output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/07-mkdir--dynamic-output.log
+  mkdir: dynamic output              pass      0.0s  
+  RUN lesson-04-choices (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/08-lesson-04-choices--dynamic-.log
+  RUN lesson-04-choices (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/08-lesson-04-choices--dynamic-.log
+  lesson-04-choices (dynamic)        pass      0.1s  
+  RUN mkdir: static output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/09-mkdir--static-output.log
+  RUN mkdir: static output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/09-mkdir--static-output.log
+  mkdir: static output               pass      0.0s  
+  RUN lesson-04-choices (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/10-lesson-04-choices--static-.log
+  RUN lesson-04-choices (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/10-lesson-04-choices--static-.log
+  lesson-04-choices (static)         pass      0.1s  
+  RUN Frame 01-start identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/11-Frame-01-start-identical.log
+  RUN Frame 01-start identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/11-Frame-01-start-identical.log
+  Frame 01-start identical           pass      0.0s  
+  RUN Frame 02-changed identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/12-Frame-02-changed-identical.log
+  RUN Frame 02-changed identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/12-Frame-02-changed-identical.log
+  Frame 02-changed identical         pass      0.0s  
+  RUN Frame 03-restored identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/13-Frame-03-restored-identical.log
+  RUN Frame 03-restored identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-04-choices/.bosun/runs/1797947129-sync+build-40332/13-Frame-03-restored-identical.log
+  Frame 03-restored identical        pass      0.0s  
+PASS: 13 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947129-sync+build-40332
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: generated C syntax check; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/04-c--17--generated-C-syntax-check.log
+  RUN c++17: generated C syntax check  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/04-c--17--generated-C-syntax-check.log
+  c++17: generated C syntax check    pass      0.1s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/05-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/05-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/06-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/06-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.4s  
+  RUN mkdir: dynamic output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/07-mkdir--dynamic-output.log
+  RUN mkdir: dynamic output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/07-mkdir--dynamic-output.log
+  mkdir: dynamic output              pass      0.0s  
+  RUN lesson-05-keyed-lists (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/08-lesson-05-keyed-lists--dynamic-.log
+  RUN lesson-05-keyed-lists (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/08-lesson-05-keyed-lists--dynamic-.log
+  lesson-05-keyed-lists (dynamic)    pass      0.1s  
+  RUN mkdir: static output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/09-mkdir--static-output.log
+  RUN mkdir: static output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/09-mkdir--static-output.log
+  mkdir: static output               pass      0.0s  
+  RUN lesson-05-keyed-lists (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/10-lesson-05-keyed-lists--static-.log
+  RUN lesson-05-keyed-lists (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/10-lesson-05-keyed-lists--static-.log
+  lesson-05-keyed-lists (static)     pass      0.1s  
+  RUN Frame 01-start identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/11-Frame-01-start-identical.log
+  RUN Frame 01-start identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/11-Frame-01-start-identical.log
+  Frame 01-start identical           pass      0.0s  
+  RUN Frame 02-added identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/12-Frame-02-added-identical.log
+  RUN Frame 02-added identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/12-Frame-02-added-identical.log
+  Frame 02-added identical           pass      0.0s  
+  RUN Frame 03-toggled identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/13-Frame-03-toggled-identical.log
+  RUN Frame 03-toggled identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-05-keyed-lists/.bosun/runs/1797947131-sync+build-40628/13-Frame-03-toggled-identical.log
+  Frame 03-toggled identical         pass      0.0s  
+PASS: 13 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947131-sync+build-40628
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: generated C syntax check; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/04-c--17--generated-C-syntax-check.log
+  RUN c++17: generated C syntax check  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/04-c--17--generated-C-syntax-check.log
+  c++17: generated C syntax check    pass      0.1s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/05-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/05-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/06-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/06-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN mkdir: dynamic output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/07-mkdir--dynamic-output.log
+  RUN mkdir: dynamic output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/07-mkdir--dynamic-output.log
+  mkdir: dynamic output              pass      0.0s  
+  RUN lesson-06-tabs (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/08-lesson-06-tabs--dynamic-.log
+  RUN lesson-06-tabs (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/08-lesson-06-tabs--dynamic-.log
+  lesson-06-tabs (dynamic)           pass      0.1s  
+  RUN mkdir: static output; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/09-mkdir--static-output.log
+  RUN mkdir: static output  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/09-mkdir--static-output.log
+  mkdir: static output               pass      0.0s  
+  RUN lesson-06-tabs (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/10-lesson-06-tabs--static-.log
+  RUN lesson-06-tabs (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/10-lesson-06-tabs--static-.log
+  lesson-06-tabs (static)            pass      0.1s  
+  RUN Frame 01-start identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/11-Frame-01-start-identical.log
+  RUN Frame 01-start identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/11-Frame-01-start-identical.log
+  Frame 01-start identical           pass      0.0s  
+  RUN Frame 02-privacy identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/12-Frame-02-privacy-identical.log
+  RUN Frame 02-privacy identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/12-Frame-02-privacy-identical.log
+  Frame 02-privacy identical         pass      0.0s  
+  RUN Frame 03-private-off identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/13-Frame-03-private-off-identical.log
+  RUN Frame 03-private-off identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-06-tabs/.bosun/runs/1797947133-sync+build-40954/13-Frame-03-private-off-identical.log
+  Frame 03-private-off identical     pass      0.0s  
+PASS: 13 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947133-sync+build-40954
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      1.5s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/05-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/05-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/06-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/06-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/07-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/07-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN lesson-07-dialogs (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/08-lesson-07-dialogs--dynamic-.log
+  RUN lesson-07-dialogs (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/08-lesson-07-dialogs--dynamic-.log
+  lesson-07-dialogs (dynamic)        pass      0.1s  
+  RUN lesson-07-dialogs (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/09-lesson-07-dialogs--static-.log
+  RUN lesson-07-dialogs (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/09-lesson-07-dialogs--static-.log
+  lesson-07-dialogs (static)         pass      0.1s  
+  RUN Frame 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/10-Frame-01-start.ppm-identical.log
+  RUN Frame 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/10-Frame-01-start.ppm-identical.log
+  Frame 01-start.ppm identical       pass      0.0s  
+  RUN Frame 02-open.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/11-Frame-02-open.ppm-identical.log
+  RUN Frame 02-open.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/11-Frame-02-open.ppm-identical.log
+  Frame 02-open.ppm identical        pass      0.0s  
+  RUN Frame 03-discarded.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/12-Frame-03-discarded.ppm-identical.log
+  RUN Frame 03-discarded.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-07-dialogs/.bosun/runs/1797947135-sync+build-41174/12-Frame-03-discarded.ppm-identical.log
+  Frame 03-discarded.ppm identical   pass      0.0s  
+PASS: 12 passed, 0 failed, 0 could not be judged, in 3s; report in .bosun/runs/1797947135-sync+build-41174
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/05-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/05-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/06-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/06-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/07-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/07-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.4s  
+  RUN lesson-08-numbers (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/08-lesson-08-numbers--dynamic-.log
+  RUN lesson-08-numbers (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/08-lesson-08-numbers--dynamic-.log
+  lesson-08-numbers (dynamic)        pass      0.1s  
+  RUN lesson-08-numbers (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/09-lesson-08-numbers--static-.log
+  RUN lesson-08-numbers (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/09-lesson-08-numbers--static-.log
+  lesson-08-numbers (static)         pass      0.1s  
+  RUN Frame 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/10-Frame-01-start.ppm-identical.log
+  RUN Frame 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/10-Frame-01-start.ppm-identical.log
+  Frame 01-start.ppm identical       pass      0.0s  
+  RUN Frame 02-off-grid.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/11-Frame-02-off-grid.ppm-identical.log
+  RUN Frame 02-off-grid.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/11-Frame-02-off-grid.ppm-identical.log
+  Frame 02-off-grid.ppm identical    pass      0.0s  
+  RUN Frame 03-accepted.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/12-Frame-03-accepted.ppm-identical.log
+  RUN Frame 03-accepted.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/12-Frame-03-accepted.ppm-identical.log
+  Frame 03-accepted.ppm identical    pass      0.0s  
+  RUN Frame 04-maximum.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/13-Frame-04-maximum.ppm-identical.log
+  RUN Frame 04-maximum.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-08-numbers/.bosun/runs/1797947138-sync+build-41371/13-Frame-04-maximum.ppm-identical.log
+  Frame 04-maximum.ppm identical     pass      0.0s  
+PASS: 13 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947138-sync+build-41371
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.7s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/05-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/05-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/06-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/06-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/07-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/07-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN lesson-09-sliders (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/08-lesson-09-sliders--dynamic-.log
+  RUN lesson-09-sliders (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/08-lesson-09-sliders--dynamic-.log
+  lesson-09-sliders (dynamic)        pass      0.1s  
+  RUN lesson-09-sliders (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/09-lesson-09-sliders--static-.log
+  RUN lesson-09-sliders (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/09-lesson-09-sliders--static-.log
+  lesson-09-sliders (static)         pass      0.1s  
+  RUN Frame 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/10-Frame-01-start.ppm-identical.log
+  RUN Frame 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/10-Frame-01-start.ppm-identical.log
+  Frame 01-start.ppm identical       pass      0.0s  
+  RUN Frame 02-quarter.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/11-Frame-02-quarter.ppm-identical.log
+  RUN Frame 02-quarter.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/11-Frame-02-quarter.ppm-identical.log
+  Frame 02-quarter.ppm identical     pass      0.0s  
+  RUN Frame 03-keys.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/12-Frame-03-keys.ppm-identical.log
+  RUN Frame 03-keys.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-09-sliders/.bosun/runs/1797947140-sync+build-41611/12-Frame-03-keys.ppm-identical.log
+  Frame 03-keys.ppm identical        pass      0.0s  
+PASS: 12 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947140-sync+build-41611
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.9s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN c++17 syntax: kit_calendar.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/05-c--17-syntax--kit_calendar.c.log
+  RUN c++17 syntax: kit_calendar.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/05-c--17-syntax--kit_calendar.c.log
+  c++17 syntax: kit_calendar.c       pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/06-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/06-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/07-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.9s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/08-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/08-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      1.0s  
+  RUN lesson-10-calendar (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/09-lesson-10-calendar--dynamic-.log
+  RUN lesson-10-calendar (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/09-lesson-10-calendar--dynamic-.log
+  lesson-10-calendar (dynamic)       pass      0.2s  
+  RUN lesson-10-calendar (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/10-lesson-10-calendar--static-.log
+  RUN lesson-10-calendar (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/10-lesson-10-calendar--static-.log
+  lesson-10-calendar (static)        pass      0.1s  
+  RUN Frame 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/11-Frame-01-start.ppm-identical.log
+  RUN Frame 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/11-Frame-01-start.ppm-identical.log
+  Frame 01-start.ppm identical       pass      0.0s  
+  RUN Frame 02-selected.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/12-Frame-02-selected.ppm-identical.log
+  RUN Frame 02-selected.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/12-Frame-02-selected.ppm-identical.log
+  Frame 02-selected.ppm identical    pass      0.0s  
+  RUN Frame 03-months.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/13-Frame-03-months.ppm-identical.log
+  RUN Frame 03-months.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/13-Frame-03-months.ppm-identical.log
+  Frame 03-months.ppm identical      pass      0.0s  
+  RUN Frame 04-years.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/14-Frame-04-years.ppm-identical.log
+  RUN Frame 04-years.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-10-calendar/.bosun/runs/1797947142-sync+build-41804/14-Frame-04-years.ppm-identical.log
+  Frame 04-years.ppm identical       pass      0.0s  
+PASS: 14 passed, 0 failed, 0 could not be judged, in 3s; report in .bosun/runs/1797947142-sync+build-41804
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/05-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/05-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/06-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/06-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.4s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/07-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/07-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.4s  
+  RUN lesson-11-suggestions (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/08-lesson-11-suggestions--dynamic-.log
+  RUN lesson-11-suggestions (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/08-lesson-11-suggestions--dynamic-.log
+  lesson-11-suggestions (dynamic)    pass      0.1s  
+  RUN lesson-11-suggestions (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/09-lesson-11-suggestions--static-.log
+  RUN lesson-11-suggestions (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/09-lesson-11-suggestions--static-.log
+  lesson-11-suggestions (static)     pass      0.1s  
+  RUN Frame 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/10-Frame-01-start.ppm-identical.log
+  RUN Frame 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/10-Frame-01-start.ppm-identical.log
+  Frame 01-start.ppm identical       pass      0.0s  
+  RUN Frame 02-active.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/11-Frame-02-active.ppm-identical.log
+  RUN Frame 02-active.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/11-Frame-02-active.ppm-identical.log
+  Frame 02-active.ppm identical      pass      0.0s  
+  RUN Frame 03-accepted.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/12-Frame-03-accepted.ppm-identical.log
+  RUN Frame 03-accepted.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/12-Frame-03-accepted.ppm-identical.log
+  Frame 03-accepted.ppm identical    pass      0.0s  
+  RUN Frame 04-plum.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/13-Frame-04-plum.ppm-identical.log
+  RUN Frame 04-plum.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-11-suggestions/.bosun/runs/1797947145-sync+build-42221/13-Frame-04-plum.ppm-identical.log
+  Frame 04-plum.ppm identical        pass      0.0s  
+PASS: 13 passed, 0 failed, 0 could not be judged, in 2s; report in .bosun/runs/1797947145-sync+build-42221
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/05-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/05-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/06-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/06-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.4s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/07-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/07-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.5s  
+  RUN lesson-12-workspace (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/08-lesson-12-workspace--dynamic-.log
+  RUN lesson-12-workspace (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/08-lesson-12-workspace--dynamic-.log
+  lesson-12-workspace (dynamic)      pass      0.1s  
+  RUN lesson-12-workspace (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/09-lesson-12-workspace--static-.log
+  RUN lesson-12-workspace (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/09-lesson-12-workspace--static-.log
+  lesson-12-workspace (static)       pass      0.1s  
+  RUN Frame 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/10-Frame-01-start.ppm-identical.log
+  RUN Frame 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/10-Frame-01-start.ppm-identical.log
+  Frame 01-start.ppm identical       pass      0.0s  
+  RUN Frame 02-start-collapsed.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/11-Frame-02-start-collapsed.ppm-identical.log
+  RUN Frame 02-start-collapsed.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/11-Frame-02-start-collapsed.ppm-identical.log
+  Frame 02-start-collapsed.ppm identical pass      0.0s  
+  RUN Frame 03-resized.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/12-Frame-03-resized.ppm-identical.log
+  RUN Frame 03-resized.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-12-workspace/.bosun/runs/1797947147-sync+build-42444/12-Frame-03-resized.ppm-identical.log
+  Frame 03-resized.ppm identical     pass      0.0s  
+PASS: 12 passed, 0 failed, 0 could not be judged, in 3s; report in .bosun/runs/1797947147-sync+build-42444
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.7s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/05-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/05-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/06-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/06-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/07-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/07-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN lesson-13-theme-switching (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/08-lesson-13-theme-switching--dynamic-.log
+  RUN lesson-13-theme-switching (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/08-lesson-13-theme-switching--dynamic-.log
+  lesson-13-theme-switching (dynamic) pass      0.1s  
+  RUN lesson-13-theme-switching (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/09-lesson-13-theme-switching--static-.log
+  RUN lesson-13-theme-switching (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/09-lesson-13-theme-switching--static-.log
+  lesson-13-theme-switching (static) pass      0.1s  
+  RUN Frame 01-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/10-Frame-01-light.ppm-identical.log
+  RUN Frame 01-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/10-Frame-01-light.ppm-identical.log
+  Frame 01-light.ppm identical       pass      0.0s  
+  RUN Frame 02-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/11-Frame-02-dark.ppm-identical.log
+  RUN Frame 02-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/11-Frame-02-dark.ppm-identical.log
+  Frame 02-dark.ppm identical        pass      0.0s  
+  RUN Frame 03-light-again.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/12-Frame-03-light-again.ppm-identical.log
+  RUN Frame 03-light-again.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-13-theme-switching/.bosun/runs/1797947150-sync+build-42671/12-Frame-03-light-again.ppm-identical.log
+  Frame 03-light-again.ppm identical pass      0.0s  
+PASS: 12 passed, 0 failed, 0 could not be judged, in 1s; report in .bosun/runs/1797947150-sync+build-42671
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      1.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.1s  
+  RUN c++17 syntax: app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/04-c--17-syntax--app.c.log
+  RUN c++17 syntax: app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/04-c--17-syntax--app.c.log
+  c++17 syntax: app.c                pass      0.1s  
+  RUN Create frame directories; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/05-Create-frame-directories.log
+  RUN Create frame directories  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/05-Create-frame-directories.log
+  Create frame directories           pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/06-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/06-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      1.4s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/07-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/07-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      1.5s  
+  RUN lesson-14-notes-app (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/08-lesson-14-notes-app--dynamic-.log
+  RUN lesson-14-notes-app (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/08-lesson-14-notes-app--dynamic-.log
+  lesson-14-notes-app (dynamic)      pass      0.5s  
+  RUN lesson-14-notes-app (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/09-lesson-14-notes-app--static-.log
+  RUN lesson-14-notes-app (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/09-lesson-14-notes-app--static-.log
+  lesson-14-notes-app (static)       pass      0.5s  
+  RUN Frame 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/10-Frame-01-start.ppm-identical.log
+  RUN Frame 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/10-Frame-01-start.ppm-identical.log
+  Frame 01-start.ppm identical       pass      0.0s  
+  RUN Frame 02-search.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/11-Frame-02-search.ppm-identical.log
+  RUN Frame 02-search.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/11-Frame-02-search.ppm-identical.log
+  Frame 02-search.ppm identical      pass      0.0s  
+  RUN Frame 03-settings.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/12-Frame-03-settings.ppm-identical.log
+  RUN Frame 03-settings.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/12-Frame-03-settings.ppm-identical.log
+  Frame 03-settings.ppm identical    pass      0.0s  
+  RUN Frame 04-reopened.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/13-Frame-04-reopened.ppm-identical.log
+  RUN Frame 04-reopened.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/13-Frame-04-reopened.ppm-identical.log
+  Frame 04-reopened.ppm identical    pass      0.0s  
+  RUN Frame 05-phone-list.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/14-Frame-05-phone-list.ppm-identical.log
+  RUN Frame 05-phone-list.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/14-Frame-05-phone-list.ppm-identical.log
+  Frame 05-phone-list.ppm identical  pass      0.0s  
+  RUN Frame 06-phone-editor.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/15-Frame-06-phone-editor.ppm-identical.log
+  RUN Frame 06-phone-editor.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/15-Frame-06-phone-editor.ppm-identical.log
+  Frame 06-phone-editor.ppm identical pass      0.0s  
+  RUN Frame 07-phone-search.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/16-Frame-07-phone-search.ppm-identical.log
+  RUN Frame 07-phone-search.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/16-Frame-07-phone-search.ppm-identical.log
+  Frame 07-phone-search.ppm identical pass      0.0s  
+  RUN Frame 08-phone-settings.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/17-Frame-08-phone-settings.ppm-identical.log
+  RUN Frame 08-phone-settings.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/17-Frame-08-phone-settings.ppm-identical.log
+  Frame 08-phone-settings.ppm identical pass      0.0s  
+  RUN Frame 09-desktop-again.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/18-Frame-09-desktop-again.ppm-identical.log
+  RUN Frame 09-desktop-again.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/18-Frame-09-desktop-again.ppm-identical.log
+  Frame 09-desktop-again.ppm identical pass      0.0s  
+  RUN Frame 10-empty.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/19-Frame-10-empty.ppm-identical.log
+  RUN Frame 10-empty.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/lesson-14-notes-app/.bosun/runs/1797947151-sync+build-42814/19-Frame-10-empty.ppm-identical.log
+  Frame 10-empty.ppm identical       pass      0.0s  
+PASS: 19 passed, 0 failed, 0 could not be judged, in 6s; report in .bosun/runs/1797947151-sync+build-42814
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.8s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: syntax check app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/04-c--17--syntax-check-app.c.log
+  RUN c++17: syntax check app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/04-c--17--syntax-check-app.c.log
+  c++17: syntax check app.c          pass      0.1s  
+  RUN mkdir: build/out-dynamic; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/05-mkdir--build-out-dynamic.log
+  RUN mkdir: build/out-dynamic  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/05-mkdir--build-out-dynamic.log
+  mkdir: build/out-dynamic           pass      0.0s  
+  RUN mkdir: build/out-static; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/06-mkdir--build-out-static.log
+  RUN mkdir: build/out-static  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/06-mkdir--build-out-static.log
+  mkdir: build/out-static            pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/07-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.6s  
+  RUN notebook (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/08-notebook--dynamic-.log
+  RUN notebook (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/08-notebook--dynamic-.log
+  notebook (dynamic)                 pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/09-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/09-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.7s  
+  RUN notebook (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/10-notebook--static-.log
+  RUN notebook (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/10-notebook--static-.log
+  notebook (static)                  pass      0.2s  
+  RUN Dynamic and static 01-start.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/11-Dynamic-and-static-01-start.ppm-identical.log
+  RUN Dynamic and static 01-start.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/11-Dynamic-and-static-01-start.ppm-identical.log
+  Dynamic and static 01-start.ppm identical pass      0.0s  
+  RUN Dynamic and static 02-note-actions.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/12-Dynamic-and-static-02-note-actions.ppm-identical.log
+  RUN Dynamic and static 02-note-actions.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/12-Dynamic-and-static-02-note-actions.ppm-identical.log
+  Dynamic and static 02-note-actions.ppm identical pass      0.0s  
+  RUN Dynamic and static 03-pinned.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/13-Dynamic-and-static-03-pinned.ppm-identical.log
+  RUN Dynamic and static 03-pinned.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/13-Dynamic-and-static-03-pinned.ppm-identical.log
+  Dynamic and static 03-pinned.ppm identical pass      0.0s  
+  RUN Dynamic and static 04-archived-note-actions.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/14-Dynamic-and-static-04-archived-note-actions.ppm-identical.log
+  RUN Dynamic and static 04-archived-note-actions.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/14-Dynamic-and-static-04-archived-note-actions.ppm-identical.log
+  Dynamic and static 04-archived-note-actions.ppm identical pass      0.0s  
+  RUN Dynamic and static 05-archived-note.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/15-Dynamic-and-static-05-archived-note.ppm-identical.log
+  RUN Dynamic and static 05-archived-note.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/15-Dynamic-and-static-05-archived-note.ppm-identical.log
+  Dynamic and static 05-archived-note.ppm identical pass      0.0s  
+  RUN Dynamic and static 06-result.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/16-Dynamic-and-static-06-result.ppm-identical.log
+  RUN Dynamic and static 06-result.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/16-Dynamic-and-static-06-result.ppm-identical.log
+  Dynamic and static 06-result.ppm identical pass      0.0s  
+  RUN Dynamic and static 07-reset.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/17-Dynamic-and-static-07-reset.ppm-identical.log
+  RUN Dynamic and static 07-reset.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/notebook/.bosun/runs/1797947157-sync+build-43288/17-Dynamic-and-static-07-reset.ppm-identical.log
+  Dynamic and static 07-reset.ppm identical pass      0.0s  
+PASS: 17 passed, 0 failed, 0 could not be judged, in 3s; report in .bosun/runs/1797947157-sync+build-43288
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      2.5s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.1s  
+  RUN c++17: syntax check app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/04-c--17--syntax-check-app.c.log
+  RUN c++17: syntax check app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/04-c--17--syntax-check-app.c.log
+  c++17: syntax check app.c          pass      0.1s  
+  RUN mkdir: build/out-dynamic; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/05-mkdir--build-out-dynamic.log
+  RUN mkdir: build/out-dynamic  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/05-mkdir--build-out-dynamic.log
+  mkdir: build/out-dynamic           pass      0.0s  
+  RUN mkdir: build/out-static; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/06-mkdir--build-out-static.log
+  RUN mkdir: build/out-static  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/06-mkdir--build-out-static.log
+  mkdir: build/out-static            pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  5.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/07-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      9.1s  
+  RUN phone-support-desk (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/08-phone-support-desk--dynamic-.log
+  RUN phone-support-desk (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/08-phone-support-desk--dynamic-.log
+  phone-support-desk (dynamic)       pass      0.3s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/09-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/09-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      1.0s  
+  RUN phone-support-desk (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/10-phone-support-desk--static-.log
+  RUN phone-support-desk (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/10-phone-support-desk--static-.log
+  phone-support-desk (static)        pass      0.3s  
+  RUN Dynamic and static 01-phone-queue.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/11-Dynamic-and-static-01-phone-queue.ppm-identical.log
+  RUN Dynamic and static 01-phone-queue.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/11-Dynamic-and-static-01-phone-queue.ppm-identical.log
+  Dynamic and static 01-phone-queue.ppm identical pass      0.0s  
+  RUN Dynamic and static 02-queue.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/12-Dynamic-and-static-02-queue.ppm-identical.log
+  RUN Dynamic and static 02-queue.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/12-Dynamic-and-static-02-queue.ppm-identical.log
+  Dynamic and static 02-queue.ppm identical pass      0.0s  
+  RUN Dynamic and static 03-reason.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/13-Dynamic-and-static-03-reason.ppm-identical.log
+  RUN Dynamic and static 03-reason.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/13-Dynamic-and-static-03-reason.ppm-identical.log
+  Dynamic and static 03-reason.ppm identical pass      0.0s  
+  RUN Dynamic and static 04-call-notes.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/14-Dynamic-and-static-04-call-notes.ppm-identical.log
+  RUN Dynamic and static 04-call-notes.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/14-Dynamic-and-static-04-call-notes.ppm-identical.log
+  Dynamic and static 04-call-notes.ppm identical pass      0.0s  
+  RUN Dynamic and static 05-transfer-menu.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/15-Dynamic-and-static-05-transfer-menu.ppm-identical.log
+  RUN Dynamic and static 05-transfer-menu.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/15-Dynamic-and-static-05-transfer-menu.ppm-identical.log
+  Dynamic and static 05-transfer-menu.ppm identical pass      0.0s  
+  RUN Dynamic and static 06-end-call-dialog.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/16-Dynamic-and-static-06-end-call-dialog.ppm-identical.log
+  RUN Dynamic and static 06-end-call-dialog.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/16-Dynamic-and-static-06-end-call-dialog.ppm-identical.log
+  Dynamic and static 06-end-call-dialog.ppm identical pass      0.0s  
+  RUN Dynamic and static 07-on-hold.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/17-Dynamic-and-static-07-on-hold.ppm-identical.log
+  RUN Dynamic and static 07-on-hold.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/17-Dynamic-and-static-07-on-hold.ppm-identical.log
+  Dynamic and static 07-on-hold.ppm identical pass      0.0s  
+  RUN Dynamic and static 08-logged.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/18-Dynamic-and-static-08-logged.ppm-identical.log
+  RUN Dynamic and static 08-logged.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/18-Dynamic-and-static-08-logged.ppm-identical.log
+  Dynamic and static 08-logged.ppm identical pass      0.0s  
+  RUN Dynamic and static 09-phone-call.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/19-Dynamic-and-static-09-phone-call.ppm-identical.log
+  RUN Dynamic and static 09-phone-call.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/phone-support-desk/.bosun/runs/1797947161-sync+build-43614/19-Dynamic-and-static-09-phone-call.ppm-identical.log
+  Dynamic and static 09-phone-call.ppm identical pass      0.0s  
+PASS: 19 passed, 0 failed, 0 could not be judged, in 13s; report in .bosun/runs/1797947161-sync+build-43614
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      1.4s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: samples/page.xhtml to a flat document; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/03-jinnc--samples-page.xhtml-to-a-flat-document.log
+  RUN jinnc: samples/page.xhtml to a flat document  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/03-jinnc--samples-page.xhtml-to-a-flat-document.log
+  jinnc: samples/page.xhtml to a flat document pass      0.0s  
+  RUN mkdir: build/out-dynamic; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/04-mkdir--build-out-dynamic.log
+  RUN mkdir: build/out-dynamic  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/04-mkdir--build-out-dynamic.log
+  mkdir: build/out-dynamic           pass      0.0s  
+  RUN mkdir: build/out-static; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/05-mkdir--build-out-static.log
+  RUN mkdir: build/out-static  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/05-mkdir--build-out-static.log
+  mkdir: build/out-static            pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/06-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/06-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.2s  
+  RUN render (dynamic): hello.xhtml; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/07-render--dynamic---hello.xhtml.log
+  RUN render (dynamic): hello.xhtml  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/07-render--dynamic---hello.xhtml.log
+  render (dynamic): hello.xhtml      pass      0.0s  
+  RUN render (dynamic): hello.xhtml at 240x200, scale 2; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/08-render--dynamic---hello.xhtml-at-240x200--scale-2.log
+  RUN render (dynamic): hello.xhtml at 240x200, scale 2  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/08-render--dynamic---hello.xhtml-at-240x200--scale-2.log
+  render (dynamic): hello.xhtml at 240x200, scale 2 pass      0.0s  
+  RUN render (dynamic): wrong-style.xhtml renders with diagnostics; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/09-render--dynamic---wrong-style.xhtml-renders-with-diagnostics.log
+  RUN render (dynamic): wrong-style.xhtml renders with diagnostics  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/09-render--dynamic---wrong-style.xhtml-renders-with-diagnostics.log
+  render (dynamic): wrong-style.xhtml renders with diagnostics pass      0.0s  
+  RUN render (dynamic): compiled page, cupertino light, Kit; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/10-render--dynamic---compiled-page--cupertino-light--Kit.log
+  RUN render (dynamic): compiled page, cupertino light, Kit  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/10-render--dynamic---compiled-page--cupertino-light--Kit.log
+  render (dynamic): compiled page, cupertino light, Kit pass      0.0s  
+  RUN render (dynamic): compiled page, cupertino dark; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/11-render--dynamic---compiled-page--cupertino-dark.log
+  RUN render (dynamic): compiled page, cupertino dark  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/11-render--dynamic---compiled-page--cupertino-dark.log
+  render (dynamic): compiled page, cupertino dark pass      0.0s  
+  RUN render (dynamic): compiled page, no Kit; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/12-render--dynamic---compiled-page--no-Kit.log
+  RUN render (dynamic): compiled page, no Kit  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/12-render--dynamic---compiled-page--no-Kit.log
+  render (dynamic): compiled page, no Kit pass      0.0s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/13-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/13-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.2s  
+  RUN render (static): hello.xhtml; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/14-render--static---hello.xhtml.log
+  RUN render (static): hello.xhtml  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/14-render--static---hello.xhtml.log
+  render (static): hello.xhtml       pass      0.0s  
+  RUN render (static): hello.xhtml at 240x200, scale 2; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/15-render--static---hello.xhtml-at-240x200--scale-2.log
+  RUN render (static): hello.xhtml at 240x200, scale 2  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/15-render--static---hello.xhtml-at-240x200--scale-2.log
+  render (static): hello.xhtml at 240x200, scale 2 pass      0.0s  
+  RUN render (static): wrong-style.xhtml renders with diagnostics; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/16-render--static---wrong-style.xhtml-renders-with-diagnostics.log
+  RUN render (static): wrong-style.xhtml renders with diagnostics  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/16-render--static---wrong-style.xhtml-renders-with-diagnostics.log
+  render (static): wrong-style.xhtml renders with diagnostics pass      0.0s  
+  RUN render (static): compiled page, cupertino light, Kit; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/17-render--static---compiled-page--cupertino-light--Kit.log
+  RUN render (static): compiled page, cupertino light, Kit  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/17-render--static---compiled-page--cupertino-light--Kit.log
+  render (static): compiled page, cupertino light, Kit pass      0.0s  
+  RUN render (static): compiled page, cupertino dark; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/18-render--static---compiled-page--cupertino-dark.log
+  RUN render (static): compiled page, cupertino dark  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/18-render--static---compiled-page--cupertino-dark.log
+  render (static): compiled page, cupertino dark pass      0.0s  
+  RUN render (static): compiled page, no Kit; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/19-render--static---compiled-page--no-Kit.log
+  RUN render (static): compiled page, no Kit  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/19-render--static---compiled-page--no-Kit.log
+  render (static): compiled page, no Kit pass      0.0s  
+  RUN Dynamic and static hello.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/20-Dynamic-and-static-hello.ppm-identical.log
+  RUN Dynamic and static hello.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/20-Dynamic-and-static-hello.ppm-identical.log
+  Dynamic and static hello.ppm identical pass      0.0s  
+  RUN Dynamic and static hello2x.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/21-Dynamic-and-static-hello2x.ppm-identical.log
+  RUN Dynamic and static hello2x.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/21-Dynamic-and-static-hello2x.ppm-identical.log
+  Dynamic and static hello2x.ppm identical pass      0.0s  
+  RUN Dynamic and static wrong.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/22-Dynamic-and-static-wrong.ppm-identical.log
+  RUN Dynamic and static wrong.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/22-Dynamic-and-static-wrong.ppm-identical.log
+  Dynamic and static wrong.ppm identical pass      0.0s  
+  RUN Dynamic and static page-light.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/23-Dynamic-and-static-page-light.ppm-identical.log
+  RUN Dynamic and static page-light.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/23-Dynamic-and-static-page-light.ppm-identical.log
+  Dynamic and static page-light.ppm identical pass      0.0s  
+  RUN Dynamic and static page-dark.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/24-Dynamic-and-static-page-dark.ppm-identical.log
+  RUN Dynamic and static page-dark.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/24-Dynamic-and-static-page-dark.ppm-identical.log
+  Dynamic and static page-dark.ppm identical pass      0.0s  
+  RUN Dynamic and static page-nokit.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/25-Dynamic-and-static-page-nokit.ppm-identical.log
+  RUN Dynamic and static page-nokit.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/render/.bosun/runs/1797947174-sync+build-44134/25-Dynamic-and-static-page-nokit.ppm-identical.log
+  Dynamic and static page-nokit.ppm identical pass      0.0s  
+PASS: 25 passed, 0 failed, 0 could not be judged, in 3s; report in .bosun/runs/1797947174-sync+build-44134
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      0.9s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN mkdir: build; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/03-mkdir--build.log
+  RUN mkdir: build  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/03-mkdir--build.log
+  mkdir: build                       pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/04-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/04-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.2s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/05-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/05-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.3s  
+  RUN todo-c (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/06-todo-c--dynamic-.log
+  RUN todo-c (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/06-todo-c--dynamic-.log
+  todo-c (dynamic)                   pass      0.1s  
+  RUN todo-c (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/07-todo-c--static-.log
+  RUN todo-c (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/07-todo-c--static-.log
+  todo-c (static)                    pass      0.1s  
+  RUN Frame step-0 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/08-Frame-step-0-identical.log
+  RUN Frame step-0 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/08-Frame-step-0-identical.log
+  Frame step-0 identical             pass      0.0s  
+  RUN Frame step-1 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/09-Frame-step-1-identical.log
+  RUN Frame step-1 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/09-Frame-step-1-identical.log
+  Frame step-1 identical             pass      0.0s  
+  RUN Frame step-2 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/10-Frame-step-2-identical.log
+  RUN Frame step-2 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/10-Frame-step-2-identical.log
+  Frame step-2 identical             pass      0.0s  
+  RUN Frame step-3 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/11-Frame-step-3-identical.log
+  RUN Frame step-3 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/11-Frame-step-3-identical.log
+  Frame step-3 identical             pass      0.0s  
+  RUN Frame step-4 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/12-Frame-step-4-identical.log
+  RUN Frame step-4 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/12-Frame-step-4-identical.log
+  Frame step-4 identical             pass      0.0s  
+  RUN Frame step-5 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/13-Frame-step-5-identical.log
+  RUN Frame step-5 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/13-Frame-step-5-identical.log
+  Frame step-5 identical             pass      0.0s  
+  RUN Frame step-6 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/14-Frame-step-6-identical.log
+  RUN Frame step-6 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-c/.bosun/runs/1797947177-sync+build-44292/14-Frame-step-6-identical.log
+  Frame step-6 identical             pass      0.0s  
+PASS: 14 passed, 0 failed, 0 could not be judged, in 1s; report in .bosun/runs/1797947177-sync+build-44292
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      1.2s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: todo.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/03-jinnc--todo.xhtml-to-C.log
+  RUN jinnc: todo.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/03-jinnc--todo.xhtml-to-C.log
+  jinnc: todo.xhtml to C             pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/04-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/04-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.7s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/05-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/05-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.6s  
+  RUN todo-rc (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/06-todo-rc--dynamic-.log
+  RUN todo-rc (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/06-todo-rc--dynamic-.log
+  todo-rc (dynamic)                  pass      0.0s  
+  RUN todo-rc (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/07-todo-rc--static-.log
+  RUN todo-rc (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/07-todo-rc--static-.log
+  todo-rc (static)                   pass      0.1s  
+  RUN Patch logs identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/08-Patch-logs-identical.log
+  RUN Patch logs identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/08-Patch-logs-identical.log
+  Patch logs identical               pass      0.0s  
+  RUN Frame step-0 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/09-Frame-step-0-identical.log
+  RUN Frame step-0 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/09-Frame-step-0-identical.log
+  Frame step-0 identical             pass      0.0s  
+  RUN Frame step-1 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/10-Frame-step-1-identical.log
+  RUN Frame step-1 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/10-Frame-step-1-identical.log
+  Frame step-1 identical             pass      0.0s  
+  RUN Frame step-2 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/11-Frame-step-2-identical.log
+  RUN Frame step-2 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/11-Frame-step-2-identical.log
+  Frame step-2 identical             pass      0.0s  
+  RUN Frame step-3 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/12-Frame-step-3-identical.log
+  RUN Frame step-3 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/12-Frame-step-3-identical.log
+  Frame step-3 identical             pass      0.0s  
+  RUN Frame step-4 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/13-Frame-step-4-identical.log
+  RUN Frame step-4 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/13-Frame-step-4-identical.log
+  Frame step-4 identical             pass      0.0s  
+  RUN Frame step-5 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/14-Frame-step-5-identical.log
+  RUN Frame step-5 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/14-Frame-step-5-identical.log
+  Frame step-5 identical             pass      0.0s  
+  RUN Frame step-6 identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/15-Frame-step-6-identical.log
+  RUN Frame step-6 identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/todo-rc/.bosun/runs/1797947178-sync+build-44496/15-Frame-step-6-identical.log
+  Frame step-6 identical             pass      0.0s  
+PASS: 15 passed, 0 failed, 0 could not be judged, in 3s; report in .bosun/runs/1797947178-sync+build-44496
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      1.0s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.0s  
+  RUN c++17: syntax check app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/04-c--17--syntax-check-app.c.log
+  RUN c++17: syntax check app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/04-c--17--syntax-check-app.c.log
+  c++17: syntax check app.c          pass      0.1s  
+  RUN mkdir: build/out-dynamic; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/05-mkdir--build-out-dynamic.log
+  RUN mkdir: build/out-dynamic  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/05-mkdir--build-out-dynamic.log
+  mkdir: build/out-dynamic           pass      0.0s  
+  RUN mkdir: build/out-static; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/06-mkdir--build-out-static.log
+  RUN mkdir: build/out-static  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/06-mkdir--build-out-static.log
+  mkdir: build/out-static            pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/07-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.5s  
+  RUN trip-planner (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/08-trip-planner--dynamic-.log
+  RUN trip-planner (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/08-trip-planner--dynamic-.log
+  trip-planner (dynamic)             pass      0.2s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/09-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/09-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.6s  
+  RUN trip-planner (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/10-trip-planner--static-.log
+  RUN trip-planner (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/10-trip-planner--static-.log
+  trip-planner (static)              pass      0.2s  
+  RUN Dynamic and static 01-plan.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/11-Dynamic-and-static-01-plan.ppm-identical.log
+  RUN Dynamic and static 01-plan.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/11-Dynamic-and-static-01-plan.ppm-identical.log
+  Dynamic and static 01-plan.ppm identical pass      0.0s  
+  RUN Dynamic and static 02-booked.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/12-Dynamic-and-static-02-booked.ppm-identical.log
+  RUN Dynamic and static 02-booked.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/12-Dynamic-and-static-02-booked.ppm-identical.log
+  Dynamic and static 02-booked.ppm identical pass      0.0s  
+  RUN Dynamic and static 03-indoors.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/13-Dynamic-and-static-03-indoors.ppm-identical.log
+  RUN Dynamic and static 03-indoors.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/13-Dynamic-and-static-03-indoors.ppm-identical.log
+  Dynamic and static 03-indoors.ppm identical pass      0.0s  
+  RUN Dynamic and static 04-packing.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/14-Dynamic-and-static-04-packing.ppm-identical.log
+  RUN Dynamic and static 04-packing.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/14-Dynamic-and-static-04-packing.ppm-identical.log
+  Dynamic and static 04-packing.ppm identical pass      0.0s  
+  RUN Dynamic and static 05-phone-plan.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/15-Dynamic-and-static-05-phone-plan.ppm-identical.log
+  RUN Dynamic and static 05-phone-plan.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/15-Dynamic-and-static-05-phone-plan.ppm-identical.log
+  Dynamic and static 05-phone-plan.ppm identical pass      0.0s  
+  RUN Dynamic and static 06-phone-packing.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/16-Dynamic-and-static-06-phone-packing.ppm-identical.log
+  RUN Dynamic and static 06-phone-packing.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/16-Dynamic-and-static-06-phone-packing.ppm-identical.log
+  Dynamic and static 06-phone-packing.ppm identical pass      0.0s  
+  RUN Dynamic and static 07-desktop-again.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/17-Dynamic-and-static-07-desktop-again.ppm-identical.log
+  RUN Dynamic and static 07-desktop-again.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/trip-planner/.bosun/runs/1797947181-sync+build-44888/17-Dynamic-and-static-07-desktop-again.ppm-identical.log
+  Dynamic and static 07-desktop-again.ppm identical pass      0.0s  
+PASS: 17 passed, 0 failed, 0 could not be judged, in 3s; report in .bosun/runs/1797947181-sync+build-44888
+bosun sync
+  RUN Install the locked jinn SDK; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/01-Install-the-locked-jinn-SDK.log
+  RUN Install the locked jinn SDK  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/01-Install-the-locked-jinn-SDK.log
+  Install the locked jinn SDK        pass      1.2s  
+  RUN Verify installed packages; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/02-Verify-installed-packages.log
+  RUN Verify installed packages  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/02-Verify-installed-packages.log
+  Verify installed packages          pass      0.1s  
+bosun build
+  RUN jinnc: app.xhtml to C; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/03-jinnc--app.xhtml-to-C.log
+  RUN jinnc: app.xhtml to C  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/03-jinnc--app.xhtml-to-C.log
+  jinnc: app.xhtml to C              pass      0.1s  
+  RUN c++17: syntax check app.c; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/04-c--17--syntax-check-app.c.log
+  RUN c++17: syntax check app.c  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/04-c--17--syntax-check-app.c.log
+  c++17: syntax check app.c          pass      0.1s  
+  RUN mkdir: build/out-dynamic; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/05-mkdir--build-out-dynamic.log
+  RUN mkdir: build/out-dynamic  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/05-mkdir--build-out-dynamic.log
+  mkdir: build/out-dynamic           pass      0.0s  
+  RUN mkdir: build/out-static; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/06-mkdir--build-out-static.log
+  RUN mkdir: build/out-static  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/06-mkdir--build-out-static.log
+  mkdir: build/out-static            pass      0.0s  
+  RUN cc: dynamic libjinn; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/07-cc--dynamic-libjinn.log
+  RUN cc: dynamic libjinn  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/07-cc--dynamic-libjinn.log
+  cc: dynamic libjinn                pass      0.7s  
+  RUN workshop-signup (dynamic); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/08-workshop-signup--dynamic-.log
+  RUN workshop-signup (dynamic)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/08-workshop-signup--dynamic-.log
+  workshop-signup (dynamic)          pass      0.2s  
+  RUN cc: static libjinn.a; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/09-cc--static-libjinn.a.log
+  RUN cc: static libjinn.a  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/09-cc--static-libjinn.a.log
+  cc: static libjinn.a               pass      0.8s  
+  RUN workshop-signup (static); log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/10-workshop-signup--static-.log
+  RUN workshop-signup (static)  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/10-workshop-signup--static-.log
+  workshop-signup (static)           pass      0.2s  
+  RUN Dynamic and static 01-form.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/11-Dynamic-and-static-01-form.ppm-identical.log
+  RUN Dynamic and static 01-form.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/11-Dynamic-and-static-01-form.ppm-identical.log
+  Dynamic and static 01-form.ppm identical pass      0.0s  
+  RUN Dynamic and static 02-problems.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/12-Dynamic-and-static-02-problems.ppm-identical.log
+  RUN Dynamic and static 02-problems.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/12-Dynamic-and-static-02-problems.ppm-identical.log
+  Dynamic and static 02-problems.ppm identical pass      0.0s  
+  RUN Dynamic and static 03-filled.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/13-Dynamic-and-static-03-filled.ppm-identical.log
+  RUN Dynamic and static 03-filled.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/13-Dynamic-and-static-03-filled.ppm-identical.log
+  Dynamic and static 03-filled.ppm identical pass      0.0s  
+  RUN Dynamic and static 04-booked.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/14-Dynamic-and-static-04-booked.ppm-identical.log
+  RUN Dynamic and static 04-booked.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/14-Dynamic-and-static-04-booked.ppm-identical.log
+  Dynamic and static 04-booked.ppm identical pass      0.0s  
+  RUN Dynamic and static 05-phone.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/15-Dynamic-and-static-05-phone.ppm-identical.log
+  RUN Dynamic and static 05-phone.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/15-Dynamic-and-static-05-phone.ppm-identical.log
+  Dynamic and static 05-phone.ppm identical pass      0.0s  
+  RUN Dynamic and static 06-phone-summary.ppm identical; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/16-Dynamic-and-static-06-phone-summary.ppm-identical.log
+  RUN Dynamic and static 06-phone-summary.ppm identical  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/linux/c/workshop-signup/.bosun/runs/1797947184-sync+build-45334/16-Dynamic-and-static-06-phone-summary.ppm-identical.log
+  Dynamic and static 06-phone-summary.ppm identical pass      0.0s  
+PASS: 16 passed, 0 failed, 0 could not be judged, in 4s; report in .bosun/runs/1797947184-sync+build-45334

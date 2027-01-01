@@ -1,0 +1,13 @@
+RECORDED examples.builds-linux: run by observer record, not by this suite
+RECORDED examples.builds-macos: run by observer record, not by this suite
+FAIL examples.package
+  "package": expected exit 0, observed 1 — MISMATCH
+Evidence: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.observer/checks/3472cda5fcdc-dirty/35579-1797947081340878349/suite/runs/01
+Readiness: NOT EVALUATED
+FAIL examples.public
+  "public": expected exit 0, observed 1 — MISMATCH
+Evidence: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.observer/checks/3472cda5fcdc-dirty/35579-1797947081340878349/suite/runs/02
+Readiness: NOT EVALUATED
+SUITE FAIL
+Evidence: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.observer/checks/3472cda5fcdc-dirty/35579-1797947081340878349/suite
+Readiness: NOT EVALUATED

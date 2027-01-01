@@ -1,0 +1,8 @@
+bosun public
+  RUN No file names a private hub, profile or scope; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947082-public-36378/01-No-file-names-a-private-hub--profile-or-scope.log
+  RUN No file names a private hub, profile or scope  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947082-public-36378/01-No-file-names-a-private-hub--profile-or-scope.log
+  No file names a private hub, profile or scope FAIL      0.6s  exit 1: ../linux/c/lesson-13-theme-switching/README.md
+  RUN No shell script, Python file or makefile; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947082-public-36378/02-No-shell-script--Python-file-or-makefile.log
+  RUN No shell script, Python file or makefile  0.0s  0 bytes; log: /home/eldiablo/Code/Frogfish/jinn-demo-work/repo/bar/.bosun/runs/1797947082-public-36378/02-No-shell-script--Python-file-or-makefile.log
+  No shell script, Python file or makefile pass      0.0s  
+FAIL: 1 passed, 1 failed, 0 could not be judged, in 0s; report in .bosun/runs/1797947082-public-36378

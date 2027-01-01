@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: Copyright (C) Alexander R. Croft
+# SPDX-License-Identifier: MIT
+# What it takes for the jinn examples to be published, and what decides it.
+#
+# There is one definition for the whole repository. A candidate is the
+# repository at one commit. See README.md.
+format = "observer.definition-draft"
+generation = 1
+product_id = "jinn-demo"
+title = "The jinn examples, ready to publish"
+candidate = { command = ["git", "describe", "--always", "--dirty", "--abbrev=12"] }
+recorded_evidence = "recorded"
+verdicts = "verdicts"
+
+[[promise]]
+id = "examples.package"
+statement = "The repository is MIT under the owner's name. Every source file says so, every example has a README, a task file, a manifest and a lock, and every dependency is pinned at one exact version."
+targets = ["macos-arm64", "linux-x86_64"]
+coverage = { kind = "claim", claim_id = "examples.package" }
+
+[[promise]]
+id = "examples.public"
+statement = "Nothing in the repository names a private hub, profile or scope, and it holds no shell script, Python file or makefile."
+targets = ["macos-arm64", "linux-x86_64"]
+coverage = { kind = "claim", claim_id = "examples.public" }
+
+[[promise]]
+id = "examples.builds-linux"
+statement = "On Linux x86-64, every C example installs what its lock names, builds, runs and passes its own checks."
+targets = ["linux-x86_64"]
+coverage = { kind = "claim", claim_id = "examples.builds-linux" }
+
+[[promise]]
+id = "examples.builds-macos"
+statement = "On macOS arm64, every C example installs what its lock names, builds, runs and passes its own checks."
+targets = ["macos-arm64"]
+coverage = { kind = "claim", claim_id = "examples.builds-macos" }
+
+[[promise]]
+id = "examples.builds-other"
+statement = "The Rust, Android and iOS examples build and pass their own checks."
+targets = ["macos-arm64"]
+coverage = { kind = "uncovered", reason = "These examples are not built by the bar yet.", needed = "A recorded build of each on its own platform." }
+
+[[promise]]
+id = "examples.newcomer"
+statement = "Someone with nothing but an example's README got it built and running."
+targets = ["macos-arm64", "linux-x86_64"]
+coverage = { kind = "uncovered", reason = "No newcomer has tried it.", needed = "A recorded trial by someone who did not write the example." }
+
+[[promise]]
+id = "examples.contextual"
+statement = "Every example shows its components doing a real job in a whole screen, never on their own."
+targets = ["macos-arm64", "linux-x86_64"]
+coverage = { kind = "uncovered", reason = "Nobody has looked at each rendered screen.", needed = "A recorded review of every example's frame." }
+
+[[promise]]
+id = "examples.accepted"
+statement = "The owner accepted this exact commit."
+targets = ["macos-arm64", "linux-x86_64"]
+coverage = { kind = "uncovered", reason = "The owner has not accepted a commit.", needed = "The owner's recorded acceptance of the commit." }

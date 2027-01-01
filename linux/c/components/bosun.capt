@@ -19,31 +19,31 @@ export sync -> Text [
 ;; then check.c built per link mode; it loads that output, renders it and checks
 ;; what the compiler produced. A failed step skips everything that depends on it.
 export build -> Text [
-  checked := run named: "jinnc: check app.xhtml" program: "packages/jinn-sdk/bin/jinnc"
+  checked := run named: "jinnc: check app.xhtml" program: "packages/jinn-sdk/x86_64-unknown-linux-gnu/bin/jinnc"
     args: #( "check", "app.xhtml" ).
   (checked passed) ifTrue: [
-    page := run named: "jinnc: app.xhtml to static output" program: "packages/jinn-sdk/bin/jinnc"
+    page := run named: "jinnc: app.xhtml to static output" program: "packages/jinn-sdk/x86_64-unknown-linux-gnu/bin/jinnc"
       args: #( "build", "app.xhtml", "--out", "build/static-output" ).
     (page passed) ifTrue: [
       dynamic := run named: "cc: dynamic libjinn" program: "cc"
         args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-                 "-I", "packages/jinn-sdk/sdk/include", "check.c",
-                 "-L", "packages/jinn-sdk/sdk/lib", "-ljinn",
-                 "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/sdk/lib",
+                 "-I", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "check.c",
+                 "-L", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib", "-ljinn",
+                 "-Wl,-rpath,$ORIGIN/../packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib",
                  "-o", "build/components-check-dynamic" ).
       static := run named: "cc: static libjinn.a" program: "cc"
         args: #( "-std=c99", "-Wall", "-Wextra", "-Werror", "-pedantic", "-O2",
-                 "-I", "packages/jinn-sdk/sdk/include", "check.c",
-                 "packages/jinn-sdk/sdk/lib/libjinn.a",
+                 "-I", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/include", "check.c",
+                 "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/lib/libjinn.a",
                  "-lgcc_s", "-lm", "-lpthread", "-ldl",
                  "-o", "build/components-check-static" ).
       (dynamic passed) ifTrue: [
         ranDynamic := run named: "components check (dynamic)" program: "build/components-check-dynamic"
-          args: #( "build/static-output", "packages/jinn-sdk/sdk/share/jinn/fonts",
+          args: #( "build/static-output", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/fonts",
                    "build/components-dynamic.ppm" ).
         (static passed) ifTrue: [
           ranStatic := run named: "components check (static)" program: "build/components-check-static"
-            args: #( "build/static-output", "packages/jinn-sdk/sdk/share/jinn/fonts",
+            args: #( "build/static-output", "packages/jinn-sdk/x86_64-unknown-linux-gnu/sdk/share/jinn/fonts",
                      "build/components-static.ppm" ).
           ((ranDynamic passed) and: (ranStatic passed)) ifTrue: [
             same := run named: "Dynamic and static frames identical" program: "cmp"
