@@ -84,9 +84,10 @@ the amounts and keeps everything in a text file you can read.
 ## Things to know
 
 - **Back** goes from a recipe to the list, and from the list out of the app.
+  Android 16 sends Back to the app only because the manifest sets
+  `enableOnBackInvokedCallback` to `false`.
 - **The keyboard** sends key events to a NativeActivity: no predictive text, composition
   or voice input.
-- **Not yet run on a device or an emulator.** The check runs on the Mac and the APK builds
-  and is signed; the host is the one of the [stock count](../stock-count/), with Back added.
+- **Emulator only.** It ran on an arm64 Android 16 emulator, not on a physical phone.
 
 The recipes and the drawings were made for this example.

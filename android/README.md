@@ -43,8 +43,7 @@ installs and starts it on the connected device.
 
 - All the apps name SDK 1.0.4. They have been built into APKs with it and run on
   an arm64 Android 16 (API 36) emulator; they have not been run with it on a
-  physical device. The recipe box has only been built into an APK and checked on the Mac,
-  not run on an emulator. The build runs no test on a device.
+  physical device. The build runs no test on a device.
 - The SDK is for arm64 only: no 32-bit devices and no x86 emulators.
 - In the C, C++ and Rust apps the on-screen keyboard sends plain key events: no predictive text,
   composition or voice input.

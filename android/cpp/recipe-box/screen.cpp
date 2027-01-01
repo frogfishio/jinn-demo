@@ -191,7 +191,10 @@ std::string Screen::keyboard_kind() {
 
 bool Screen::wants_keyboard() { return !keyboard_kind().empty(); }
 
-void Screen::go_back() { app_on_back(page(), book_.get()); }
+void Screen::go_back() {
+  if (app_deleting(page())) app_on_keep(page(), book_.get());
+  else app_on_back(page(), book_.get());
+}
 
 // ---- drawing ----
 

@@ -14,7 +14,7 @@
     },
     {
       "path": "android/README.md",
-      "sha256": "6a6500da16f8d7a4e66cddbcc26be08a75fcbc8dde583cc1905abb4553fee41e"
+      "sha256": "b8fe89c3227f448769a3abf2aaaae476789fc227a3ab47282390287f376028ac"
     },
     {
       "path": "android/c/home-climate/AndroidManifest.xml",
@@ -122,11 +122,11 @@
     },
     {
       "path": "android/cpp/recipe-box/AndroidManifest.xml",
-      "sha256": "eaa0cbc6042e4e831bd4b68849e363645582e574744a5aca465b380e11466d67"
+      "sha256": "f9ba8c8c579075d5937239d41e4b1705a32b7920b94d6642765c2222ebe3c96e"
     },
     {
       "path": "android/cpp/recipe-box/README.md",
-      "sha256": "fd7c7ef8ea0a05fc404dab06689f7e3de1bc8ad547c53bb9de74dcca002f7b5a"
+      "sha256": "7b7351d8b7ff6283d986497066d358e438358c7df56d66c6fbe2a5748a43bae8"
     },
     {
       "path": "android/cpp/recipe-box/app.css",
@@ -150,7 +150,7 @@
     },
     {
       "path": "android/cpp/recipe-box/check.cpp",
-      "sha256": "9e6533fe1dbf7df160f5810d5129e829414be7975e00ff7a04a6ec2edb92f056"
+      "sha256": "b5ca9948f5b862247d8b79cdc06a8bc52b0ec700f84f70ba679600ea9beca176"
     },
     {
       "path": "android/cpp/recipe-box/components/dish-art/dish-art.css",
@@ -198,11 +198,11 @@
     },
     {
       "path": "android/cpp/recipe-box/screen.cpp",
-      "sha256": "4e2f1e711d62f385a1922347d8115846e2bfbe816ff4892654ca4e967453c547"
+      "sha256": "85f293907681c96f7958fc1c00e01048a052f8d19ffb7d894eaf6cad6fda2e87"
     },
     {
       "path": "android/cpp/recipe-box/screen.hpp",
-      "sha256": "a5aadf32005d213bc775ce7dd357f02a7af663ce1c0dca0ba861732d46d4e008"
+      "sha256": "d32e92c8e53ced04eba670d29e0f3d9ed509797d454678c6def3b408b1c00acd"
     },
     {
       "path": "android/cpp/stock-count/AndroidManifest.xml",
@@ -498,7 +498,7 @@
     },
     {
       "path": "ios/cpp/recipe-box/check.cpp",
-      "sha256": "9e6533fe1dbf7df160f5810d5129e829414be7975e00ff7a04a6ec2edb92f056"
+      "sha256": "b5ca9948f5b862247d8b79cdc06a8bc52b0ec700f84f70ba679600ea9beca176"
     },
     {
       "path": "ios/cpp/recipe-box/components/dish-art/dish-art.css",
@@ -530,11 +530,11 @@
     },
     {
       "path": "ios/cpp/recipe-box/screen.cpp",
-      "sha256": "4e2f1e711d62f385a1922347d8115846e2bfbe816ff4892654ca4e967453c547"
+      "sha256": "85f293907681c96f7958fc1c00e01048a052f8d19ffb7d894eaf6cad6fda2e87"
     },
     {
       "path": "ios/cpp/recipe-box/screen.hpp",
-      "sha256": "a5aadf32005d213bc775ce7dd357f02a7af663ce1c0dca0ba861732d46d4e008"
+      "sha256": "d32e92c8e53ced04eba670d29e0f3d9ed509797d454678c6def3b408b1c00acd"
     },
     {
       "path": "ios/cpp/stock-count/Info.plist",

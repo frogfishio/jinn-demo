@@ -64,7 +64,7 @@ public:
   void key(std::string_view name, double ms);
   // Whether a text field has the focus, so the keyboard should be up.
   bool wants_keyboard();
-  // Android's Back: from a recipe to the list.
+  // Android's Back: closes the question, or goes from a recipe to the list.
   bool can_go_back() const { return app_open(page_.get()); }
   void go_back();
 

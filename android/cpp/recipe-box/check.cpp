@@ -117,6 +117,11 @@ int main(int argc, char **argv) {
       const int frames = phone.frames;
       phone.pass(1000);
       expect(turns < 200 && phone.frames == frames, "glides on, and rests");
+      phone.tap("delete");
+      const bool asked = phone.reads("Delete this recipe?");
+      phone.screen.go_back();
+      phone.pass(16);
+      expect(asked && !phone.reads("Delete this recipe?") && phone.reads("1.2 kg"), "Back closes the question first");
       phone.screen.go_back();
       phone.pass(16);
       expect(phone.reads("Buttermilk") && !phone.screen.can_go_back(), "Back returns to the list");
